@@ -1,0 +1,769 @@
+\section{Strict price gaps and the boundary of the region}\label{sec:rational}
+
+Suppose there is an exception, and put $e=e_{[1:\lambda]}$.
+We have $h=\ell-2e>0$. The constructions on the $h$ scalar
+summands leave open the effect of mixing these summands with the
+other observations. We show that any saving from the inner total
+requires extra length at each pair. The key is to compare two
+linear combinations of the same independent changes in the readings.
+Their coefficients are determined by
+\[
+                         (c_1,c_2,c_3)=(-\lambda,1,\lambda-1).
+\]
+All three entries are nonzero and sum to zero.
+
+\subsection{The common space of changes}
+We first ensure that any two changes can be completed at the third
+sensor. Put $O=DN_1\cap DN_2\cap DN_3$ and
+\begin{equation}\label{eq:circ}
+ N^\circ=\{\nu\in N:D(\nu_1+\lambda\nu_2)\in DH,\ 
+                            D\nu_i\in O\ \text{for all }i\}.
+\end{equation}
+Here $\nu$ denotes a vector. Replace $C_{ij}$ by
+$C_{ij}^\circ=C_{ij}\cap D^{-1}O$ in the definitions of the pair
+copies $K_l$, their sum $K_H$, the spaces $H_i,H$ and the ranks
+$q_{ij},q_i,q$. Use superscript $\circ$ for the resulting objects.
+The triple intersection $C_0$ is unchanged. Set
+$t_i=\dim(DN_i+DH)-\kappa_i$ and $t_*=\sum_i t_i$. We have
+\begin{equation}\label{eq:circranks}
+\begin{aligned}
+ q_{jl}^\circ&=q_{jl}-t_i,& q_i^\circ&=q_i-t_j-t_l,&
+                   q^\circ&=q-t_*,\\
+ K_i^\circ&=K_i\cap N^\circ,&
+ K_H^\circ&=K_H\cap N^\circ,&
+              \codim_N N^\circ&=e+t_* .
+\end{aligned}
+\end{equation}
+Indeed, in the map from $DH$ to the three quotients modulo $DN_i$
+only $DC_{jl}$ contributes to output $i$. These maps have independent images in the product, and their
+combined kernel on $DH$ is $DH^\circ=DH\cap O$.
+The same calculation on $DH_i$ gives $q_i^\circ$. In a sum of
+pair copies only $K_i$ contributes to $D\nu_j\bmod DN_i$.
+This proves the two intersection identities and gives codimension
+$t_*$ in $K_H$. The first test in \eqref{eq:circ} has codimension
+$e$. The map $\nu\mapsto D(\nu_1+\lambda\nu_2)$ takes $K_H$ onto
+$DH$ since $\lambda\ne0,1$. Its kernel already satisfies the
+remaining tests, since on the kernel the three $D\nu_i$ are
+proportional to the $c_i$. This proves the last codimension.
+
+All three projections now give quotient maps onto the same space.
+\begin{equation}\label{eq:quot}
+ V^\circ=N^\circ/K_H^\circ,\qquad W_i^\circ=\pr_i N^\circ,\qquad
+        \pi_i:W_i^\circ\to V^\circ,\quad \nu_i\mapsto[\nu].
+\end{equation}
+They are well defined by \eqref{eq:circranks}, with kernels
+$H_i^\circ$. For the map $F_0:V^\circ\to DN_+/DH$ induced by
+$\nu\mapsto D\nu_2\bmod DH$ we obtain
+\begin{equation}\label{eq:physical}
+                 Dz\bmod DH=c_i F_0\pi_i z\qquad(z\in W_i^\circ).
+\end{equation}
+
+\subsection{The cost of a saving in total length}
+Here we allow a fixed change of input law with bounded density
+relative to the design Gaussian and use the original kernels.
+All comparisons $\loe,\goe,\equalc$ allow additive constants
+depending on this bound, the model and the fixed subspaces, uniformly
+in $b$ and the policy. In this section $R_i$ denotes expected length
+under the law in use. We may take $B_i^*=bn_i-R_i$ in
+\eqref{eq:alloc} and in the upper bound by $\phi(N)$ in
+\eqref{eq:budget} by \eqref{eq:payment}.
+
+Write $\theta_i^\circ=\phi(K_i^\circ)$. The calculations
+\eqref{eq:theta}--\eqref{eq:base} for pair copies hold with
+superscript $\circ$. In fact the same products of the smaller
+pair spaces yield the indicated cancellations by
+\eqref{eq:circranks}. Thus
+\begin{equation}\label{eq:omega}
+ \sigma=b(q^\circ+2q_0)-\sum_i\theta_i^\circ
+     \goe\omega=b(q^\circ+q_0)-\phi(K_H^\circ)\goe0 .
+\end{equation}
+Define the saving $s$ and compare the joint and local increments by
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+ s&=b(k+\tau+\mu)-\sum_i R_i,&
+ U&=\phi(N^\circ)-\phi(K_H^\circ),\\
+ a_i^*&=\phi_i(W_i^\circ)-\phi_i(H_i^\circ),&
+ d_i&=a_i^*-U .
+ \end{aligned}
+\end{equation}
+For a normal $z$ in Table~\ref{tab:rows} write
+$x_z=z\cdot R-b\,b_z(m_{\out})$, using sensor order $i,j,l$
+when specified. For example $x_{011}$ measures the excess for
+the pair $j,l$.
+
+\begin{lemma}\label{lem:slack}
+The quantities in \eqref{eq:increments} satisfy
+\begin{equation}\label{eq:slack}
+ s\loe U-\omega,\qquad d_i\goe0,\qquad
+                    \sum_i d_i\loe bh-2s .
+\end{equation}
+In the order $i,j,l$ we have
+\begin{equation}\label{eq:rowexcess}
+    x_{011}\goe d_i,\qquad x_{211}\goe d_j+d_l,\qquad
+                            x_{100}\goe s+d_j+d_l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\dim Y-q-q_0-e=k+\tau+\mu$ by Lemma~\ref{lem:rank}.
+Hence $\phi(N)\goe b(q+q_0+e)+s$ and
+$\phi(N^\circ)\ge\phi(N)-b(e+t_*)$, proving the first bound.
+Write $\delta_i=bt_i-\theta_i+\theta_i^\circ\ge0$ for the increase
+in conditional word entropy from $K_i^\circ$ to $K_i$.
+
+For nested subspaces the increase in joint word entropy is at least
+that of any single word, by the chain rule. From $K_H^\circ$ to
+$N^\circ$ the projection at $i$ has the same dimension increment.
+The projection comparison of Section~\ref{sec:entropy} gives
+$d_i\goe0$. Moreover
+\begin{align*}
+ d_i&=D_i(N^\circ)-D_i(K_H^\circ)\loe D_i(N^\circ),\\
+ D_i(N^\circ)-D_i(N)
+ &=\phi_i(W_i^\circ)-\phi_i(N_i)+\phi(N)-\phi(N^\circ)
+                           +\theta_i^\circ-\theta_i\loe\delta_i .
+\end{align*}
+For the last step apply the same comparison from $N^\circ$ to
+$N$, with dimension increment $e+t_*-t_i$ at $i$.
+
+Taking $A_i'=N_i$ and $I=\varnothing$ in \eqref{eq:restrict}
+gives $2\phi(N)+\sum_i D_i(N)\loe b\kappa+\sum_i\theta_i$.
+Adding $\sum_i\delta_i+\sigma$ to both sides yields
+\[
+     \sum_i(D_i(N)+\delta_i)+\sigma
+       \loe b(\kappa+q+2q_0)-2\phi(N)\loe bh-2s .
+\]
+This proves \eqref{eq:slack}. By the smaller pair bounds,
+\[
+ bq_{jl}-\theta_i\goe\delta_i,\qquad
+ b(q_i+q_0)-\theta_j-\theta_l\goe\delta_j+\delta_l .
+\]
+The pair estimate of \eqref{eq:alloc} now gives $x_{011}\goe d_i$,
+and the last singleton estimate there gives
+\[
+                 B_i^*\loe b(w_i+q_i-q-e)-s-d_j-d_l .
+\]
+By \eqref{eq:easy} and \eqref{eq:pairspan},
+$w_i-g_i\le e\le\kappa_i-q_i$. Thus $w_i+q_i$ is the minimum
+in \eqref{eq:savingrows}, and $w_i+q_i-q-e\le v_i$ since
+$DH_i\subseteq V_i\cap DH$. This proves both remaining assertions.
+\end{proof}
+
+For $p_i\ge p_j\ge p_l$ strictly balanced, substitution in
+\eqref{eq:price} gives
+\begin{equation}\label{eq:pricegain}
+ b C_{\inn}(p)-p\cdot R\loe
+       \alpha(p)s-(p_i-p_j)d_j-(p_i-p_l)d_l .
+\end{equation}
+To exploit these estimates we need a bound for $s$ when $d_i$
+is small. We first treat a pair of small increments.
+
+
+\subsection{Two linear combinations after observing the words}
+Let $\Lambda=(y^0,L)$ be a nonsingular Gaussian center on the
+original support in graph coordinates. A change of type $i$ is an
+independent centered Gaussian $\zeta_i$ with full support on
+$W_i^\circ$. Its word is drawn at the reading $y_i^0+\zeta_i,L_i$
+using the original kernel. We use independent copies of any of the
+changes and a fresh draw of the word for each copy. Write
+$\mathsf Z_i=\pi_i\zeta_i$ and use primes to distinguish copies.
+For linear combinations $A$ with values in $V^\circ$ put
+\begin{equation}\label{eq:actual}
+       H_b(A)=\diffh(A\mid\Lambda,\text{words of the changes})
+                                             +b\dim V^\circ .
+\end{equation}
+We use fixed coordinates and nonzero forms on the list of copies.
+Given the center and the words, the projected variables remain
+independent because the changes are independent and each word
+uses its own change and seed. Unused words do not affect \eqref{eq:actual}.
+
+At two distinct types $i,j$ complete the changes to a supported
+triple by a linear lift at $l$ in $N_l$ of $-D(\zeta_i+\zeta_j)$.
+Such a lift exists by the definition of $O$. Let $\rho^l$ be the input law
+of the sum of the center and the completed triple, with $L$
+unchanged. We require this law to have
+bounded density relative to the original input law. In particular
+all word entropies are finite. One can arrange $\rho^l=\gamma$
+on inputs for a specified pair. If the design covariance is
+$\Sigma_0$ and the completed change has covariance $B_l$, we take
+the independent center with covariance $\Sigma_0-B_l$. This is
+positive definite on the support for sufficiently small fixed
+covariances of the two changes.
+
+\begin{lemma}\label{lem:twoforms}
+For this experiment, evaluating \eqref{eq:increments} and
+\eqref{eq:omega} under $\rho^l$, we have
+\begin{align}
+ H_b(\mathsf Z_i)&\equalc U+d_i,\qquad H_b(\mathsf Z_j)\equalc U+d_j,
+                                                    \label{eq:letters}\\
+ H_b(\mathsf Z_i-\mathsf Z_j)&\loe H_b(\mathsf Z_j)+d_i,                     \label{eq:close}\\
+ H_b(c_i\mathsf Z_i+c_j\mathsf Z_j)&\goe H_b(\mathsf Z_i)+H_b(\mathsf Z_j)-\omega . \label{eq:far}
+\end{align}
+In \eqref{eq:letters} and \eqref{eq:far} one may instead use
+any fixed input law of bounded density relative to the design law
+with the same two separate marginals on $(y_i,L)$ and $(y_j,L)$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta=(\zeta_i,\zeta_j)$, $M^\zeta$ for their two words,
+$E=W_i^\circ\times W_j^\circ$, $\Pi=\pi_i\oplus\pi_j$ and
+\[
+ \psi(S)=b\dim S-\mi(\zeta;M^\zeta\mid\zeta\bmod S,\Lambda)
+                                                  \qquad(S\le E).
+\]
+It is supermodular up to $O(1)$ as in \eqref{eq:super}. Given
+$\Lambda$ the prior is a fixed full Gaussian on $E$. Thus for
+any fixed nonzero scalar row $R$ of length two,
+\begin{equation}\label{eq:psi}
+      H_b(R\Pi\zeta)\equalc\psi(E)-\psi(\ker(R\Pi)).
+\end{equation}
+This follows by subtracting the information in the words from
+the prior differential entropy, which is $O_R(1)$.
+
+For a local subspace $A'\le W_i^\circ$, the analogue of $\psi$
+using just $\zeta_i$ equals $\phi_i(A')+O(1)$. Indeed the extra
+conditioning on the center beyond $(y_i\bmod A',L)$ costs $O(1)$
+in word entropy. The prior differential entropy along $A'$ is
+finite both before that conditioning and after it, when the
+Gaussian change supplies the variation. The correction for the
+kernel given the exact reading is identical. The same argument
+holds for the pair with $S\le E$, comparing with word entropy
+given $(y_i,y_j)\bmod S,L$ under $\rho^l$. Singleton comparison
+and independence prove \eqref{eq:letters} and give
+\begin{equation}\label{eq:kerpi}
+    \psi(\ker\Pi)\equalc\phi_i(H_i^\circ)+\phi_j(H_j^\circ),
+\quad
+    \psi(E)-\psi(\ker\Pi)\equalc H_b(\mathsf Z_i)+H_b(\mathsf Z_j).
+\end{equation}
+
+Let $S=\pr_{ij}N^\circ$. Its image by $\Pi$ is the diagonal
+and $S\cap\ker\Pi=\pr_{ij}K_H^\circ$. Supermodularity gives
+\[
+ \psi(\ker((1,-1)\Pi))-\psi(\ker\Pi)
+       \goe\psi(S)-\psi(S\cap\ker\Pi)\goe U .
+\]
+For the second comparison use the pair projection under $\rho^l$
+and then the projection comparison of Section~\ref{sec:entropy}.
+The projection $\pr_{ij}$ is injective on $N$, and the entropy
+increment of two words is at most the increment of all three.
+Equations~\eqref{eq:psi} and~\eqref{eq:kerpi} now give
+\eqref{eq:close}.
+
+For $W'=\ker((c_i,c_j)\Pi)$, the image of $W'$ by
+$D(\zeta_i+\zeta_j)$ lies in $O\cap DH$ by \eqref{eq:physical}.
+Restricting to its kernel costs at most $bq^\circ$ in $\psi$.
+On that kernel the completing reading is fixed, so the third
+word provides no information beyond the quotient and center.
+The target change is $\zeta_i+\zeta_j$. Applying
+\eqref{eq:local} in this experiment, using bounded density for
+the error estimate, gives
+\begin{equation}\label{eq:sumkernel}
+ \psi(W')\loe bq^\circ+\psi(\{(z,-z):z\in C_{ij}^\circ\})
+                         \loe bq^\circ+\phi_i(C_{ij}^\circ).
+\end{equation}
+The displayed pair copy is the whole kernel of the sum on $W'$,
+and the second inequality retains only word $i$.
+
+The rest uses just the two local marginals on the right of
+\eqref{eq:kerpi} and \eqref{eq:sumkernel}. Under any law as in
+the last assertion of the lemma,
+\begin{align*}
+ \phi_i(H_i^\circ)-\phi_i(C_{ij}^\circ)
+ &\goe\phi_i(C_{il}^\circ)-\phi_i(C_0)
+                      \goe \theta_j^\circ-bq_0,\\
+ \phi_j(H_j^\circ)&\goe\phi(K_H^\circ)-\theta_j^\circ .
+\end{align*}
+In the first line use supermodularity, then compare the single
+word increment with that of the tuple on $K_j^\circ$ from its
+pair copy of $C_0$. The second line is \eqref{eq:loss}. Thus
+$\psi(W')-\psi(\ker\Pi)\loe\omega$, proving \eqref{eq:far}.
+\end{proof}
+
+
+\subsection{An exact range of prices}
+In the finite-field converse of \cite[Theorem~7]{Sun},
+Sun compares a difference with an integer combination by
+repeated addition and reflection \cite[Appendix~A.2, Lemma~1]{Sun}.
+Here we compare real changes conditional on the center and
+the words. In the notation of \eqref{eq:actual}, for $A,B,C$
+on disjoint copies,
+\begin{align}
+ 0\le H_b(A+B+C)-H_b(A+C)
+                    &\le H_b(A+B)-H_b(A),             \label{eq:diminish}\\
+ H_b(A-C)+H_b(B)&\le H_b(A-B)+H_b(B-C).               \label{eq:triangle}
+\end{align}
+Indeed the right increment in \eqref{eq:diminish} is the conditional
+information between $A+B$ and $B$, which decreases on adding
+independent noise to $A+B$. This also proves monotonicity on
+adding an independent summand. For the triangle inequality
+(cf.~\cite{Tao} and \cite[Theorem~3.1]{KMdiff}) we will use the more general
+observation
+\begin{equation}\label{eq:retain}
+ H_b(P_1')+H_b(P_2')\ge H_b(P_1'+P_2')+H_b(B)
+\end{equation}
+when the two forms in $A,B,C$ have coefficients $-1,1$ at $B$
+and a nonzero sum as a form. Their joint entropy is unchanged
+on replacing the first by the sum. Given the sum, further
+conditioning on $A,C$ leaves exactly the entropy of $B$ in the
+second. All these statements use conditional independence given
+the center and all the words. Scaling any one form by a fixed
+nonzero scalar changes its entropy by a constant.
+
+For an integer $n>1$ put $\mathfrak l(n)=\min(2n-1,5\lfloor\log n\rfloor)$,
+and set $\mathfrak l(1)=0$. For a pair $j,l$ write $|c_j/c_l|=u/v$ in
+lowest terms. Define
+\begin{equation}\label{eq:Kprice}
+     K_{jl}^*=\one_{\{c_jc_l>0\}}+\mathfrak l(u)+\mathfrak l(v),\qquad
+                        K^*=\min_{j<l}K_{jl}^* .
+\end{equation}
+No ratio is $-1$, so $K^*>0$.
+
+\begin{theorem}\label{th:price}
+At an exception every fixed $p\ge0$ satisfies
+\begin{equation}\label{eq:strictprice}
+ L_b(p)\ge b\left(C_{\out}(p)+
+                \frac{\alpha(p)h}{4K^*+2}\right)-O_p(1).
+\end{equation}
+For $p_i\ge p_j\ge p_l$ with
+$\alpha(p)K_{jl}^*\le p_i-p_j$, both price infima equal
+$b C_{\inn}(p)+O_p(1)$.
+\end{theorem}
+
+\begin{proof}
+For any one pair choose the center with $\rho^i=\gamma$ on
+inputs. Write $X=\mathsf Z_j$, $Y'=\mathsf Z_l$, and use subscripts on $Y'$
+for independent repetitions in the experiment. Put $E(u,v)=H_b(uX-vY')$ and
+$g=H_b(Y'-Y_1')-H_b(Y')$. Then
+\[
+  0\le g\le 2E(1,1)-H_b(X)-H_b(Y')\loe d_j+d_l
+\]
+by \eqref{eq:triangle} through $X$ and
+\eqref{eq:letters}--\eqref{eq:close}.
+
+We give the integer comparison for these posterior distributions,
+following the dilation argument in \cite[Appendix~C]{Lu}.
+For $P(n)=H_b(nY'-Y_1')-H_b(Y')$ one has $P(1)=g$,
+\[
+       P(n+1)\le P(n)+2g,\qquad P(2n)\loe P(n)+P(2).
+\]
+For the first bound use \eqref{eq:retain} with
+$nY'-Y_1'+Y_2'$ and $Y'-Y_2'$ for a new copy $Y_2'$.
+The cost of adding $Y_2'$ to the first difference is at most
+$g$ by \eqref{eq:diminish}. The second bound is
+\eqref{eq:triangle} through $2Y_2'$, using a fixed scaling.
+Starting at $2$ or $3$ and appending binary digits therefore
+gives $P(n)\loe \mathfrak l(n)g$ for each fixed $n>1$.
+A triangle through $uY_1'$ gives
+\[
+          E(u,v)-E(1,1)\loe H_b(uY_1'-vY')-H_b(Y').
+\]
+If $u,v>1$, a further triangle through $Y_2'$ bounds the right
+side by $P(u)+P(v)$. With just one coefficient exceeding one
+use its $P$ alone, and with $u=v=1$ the increment is zero.
+Finally $E(u,-v)\le E(u,v)+g$ by adding $-vY_1'$ to the sum
+and applying \eqref{eq:diminish} with initial variable $-vY_1'$.
+It follows that
+\begin{equation}\label{eq:paircost}
+ s\loe U-\omega\loe H_b(c_jX+c_lY')-E(1,1)
+                              \loe K_{jl}^*(d_j+d_l).
+\end{equation}
+The middle comparison uses both \eqref{eq:close} and
+\eqref{eq:far}.
+
+Taking the best pair and applying \eqref{eq:slack} gives
+$s\loe K^*(bh-2s)$. Thus the excess over the outer total is
+at least $bh/(4K^*+2)-O(1)$. The other nine bounds and
+\eqref{eq:price} prove \eqref{eq:strictprice}. Under the stated
+price condition, \eqref{eq:pricegain} and \eqref{eq:paircost}
+give the inner lower bound for strictly balanced prices.
+Theorem~\ref{th:rates}(2) supplies it in the other range and
+gives attainment to bounded error throughout.
+\end{proof}
+
+For pure cycles the order of the excess as a function of height
+was obtained in \cite[Theorem~13.1(3)]{Singular}. We give the
+dependence on $h$ in the general model. After permutation
+write $\lambda=P'/Q'>1$ as in \eqref{eq:radix}. For the total
+cost the lower and upper limits of $L_b(\one)/b-C_{\out}(\one)$
+are both of order $h/\log P'$ as $P'\to\infty$, with absolute
+comparison constants. The same holds for the uniform cost.
+Indeed $|c_i/c_j|$ has numerator and denominator at most $P'$,
+and in \eqref{eq:radix} one can take $l_1=P'$ and $l_2,l_3$
+balanced with sum $P'+1$. Then $B$ has order $(P')^2$ and
+$l_1l_2l_3$ has order $(P')^3$. Use \eqref{eq:split} for the
+remaining coordinates. The constants in the finite-precision
+remainders can depend on the system.
+
+
+
+\subsection{Two comparisons at a common sensor}
+To bound the saving by a single $d_i$ we need both
+\eqref{eq:close} estimates involving $i$ and the estimate
+\eqref{eq:far} on the other pair. The centers used for distinct
+pairs need not have the same law. We couple two of them.
+
+\begin{lemma}\label{lem:joint}
+Fix $i$ and write $X=\mathsf Z_i,Y_1=\mathsf Z_j,Y_2=\mathsf Z_l$. There is a joint
+experiment with conditionally independent changes and their
+words as in \eqref{eq:actual}, in which, for quantities evaluated
+under the original law,
+\begin{align}
+ H_b(\mathsf Z_a)&\equalc U+d_a \qquad(a=1,2,3),              \label{eq:sim1}\\
+ H_b(Y_a-X)&\loe H_b(Y_a)+d_i \qquad(a=1,2),         \label{eq:sim2}\\
+ H_b(c_jY_1+c_lY_2)&\goe H_b(Y_1)+H_b(Y_2)-\omega .
+                                                        \label{eq:sim3}
+\end{align}
+Independent repetitions of a change can be used throughout.
+\end{lemma}
+
+\begin{proof}
+For each $a$ set $R_a'=N_a\cap D^{-1}O$ and choose a section
+of $D$ on $O$ into $R_a'$. Fix the three small positive
+covariances on $W_a^\circ$. Use the center design before
+Lemma~\ref{lem:twoforms} separately for pairs $i,j$ and $i,l$,
+with completions using the sections. Call the respective centers
+$\Lambda^l,\Lambda^j$. Their projections to
+\[
+                       (L,y_i,y_j\bmod R_j',y_l\bmod R_l')
+\]
+have identical law. In fact the completed change in either
+projection has only the $i$ component. Draw a common projection,
+then draw the two centers independently given it. Their joint
+Gaussian support consists of all center pairs with equal projection,
+since both conditional laws are nonsingular on their fibers.
+In particular this support contains the diagonal.
+
+Use the common center at $i$, the $j$ component of $\Lambda^l$
+and the $l$ component of $\Lambda^j$ as local centers, and condition
+on both full centers. Independent changes and kernel draws give
+\eqref{eq:sim1}--\eqref{eq:sim2} by Lemma~\ref{lem:twoforms},
+since the additional center gives no further information about
+the changes of a pair given its own center and words.
+
+For $j,l$ the sum of the $D$ images of the three local centers
+belongs to $O$, by agreement modulo $R_l'$ and support of
+$\Lambda^l$. To complete these two changed readings, subtract
+at $i$ the section of this discrepancy plus the two changes
+in discrepancy. This is a Gaussian input on the original support.
+It is nonsingular because on the diagonal with changes zero the
+completion is the identity. Its relative entropy from the design
+is therefore a fixed finite constant, though a density upper
+bound is unnecessary here.
+
+Specifically, in the proof of \eqref{eq:sumkernel} the completing
+reading is fixed along the kernel being tested, and its word
+is needed only for the estimate. The expected log error bound
+follows from \eqref{eq:tilt} under finite divergence, by truncation.
+The completing word can be simulated from the known reading,
+so no entropy bound on it is needed. The two local comparisons
+in \eqref{eq:kerpi} and \eqref{eq:sumkernel} use the exact design
+marginals with $L$. The last two inequalities in the proof of
+Lemma~\ref{lem:twoforms} now use the original joint law.
+This proves \eqref{eq:sim3}.
+\end{proof}
+
+We summarize the laws used in Lemma~\ref{lem:joint}. Write
+$\gamma$ here for the design input law and $\widetilde\rho$
+for the last completion at $i$. A subscript $a$ on a law denotes
+its marginal on $(y_a,L)$. We condition on both full centers
+in $H_b$. The middle column identifies the local centers
+used to generate the words.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+ \text{Estimate} & \text{Local centers} & \text{Input law}\\
+\midrule
+ \eqref{eq:sim1} &
+ i\text{ common},\ j\text{ from }\Lambda^l,\ l\text{ from }\Lambda^j
+     & \gamma_i,\ \gamma_j,\ \gamma_l\ \text{separately}\\
+ \eqref{eq:sim2},\ a=1 & i,j\text{ from }\Lambda^l & \rho^l=\gamma\\
+ \eqref{eq:sim2},\ a=2 & i,l\text{ from }\Lambda^j & \rho^j=\gamma\\
+ \eqref{eq:sim3} & j\text{ from }\Lambda^l,\ l\text{ from }\Lambda^j
+     & \widetilde\rho_j=\gamma_j,\quad\widetilde\rho_l=\gamma_l\\
+\bottomrule
+\end{array}
+\]
+In the last row $\KL(\widetilde\rho\Vert\gamma)<\infty$ suffices
+for the log error estimate in \eqref{eq:sumkernel}. The two
+marginal identities let us use the original law $\gamma$ in
+the final comparison with $\omega$. Only the two difference
+estimates use a joint completion with the design law.
+
+\subsection{A bound when one pair approaches equality}
+For the rest of this section rescale $c_1,c_2,c_3$ to relatively
+prime integers. Fix a sensor $i$ as in Lemma~\ref{lem:joint} and put
+\begin{equation}\label{eq:depth}
+   t=\big\lceil\log\max(|c_j|,|c_l|)\big\rceil,\qquad
+                       R'=|c_j|+|c_l|.
+\end{equation}
+Thus $t=0$ occurs just at the harmonic coefficient when
+$|c_i|=2$. We call this the distinguished sensor there.
+
+For a nonnegative integer $n$ define
+\begin{equation}\label{eq:treeconstants}
+ P_n=\sum_{v=0}^{t-1}2^{-v}\binom nv+2^{-t}R'\binom nt,\qquad
+ Q_n=2^{-n}\sum_{v=0}^{t-1}\binom nv ,
+\end{equation}
+with empty sums zero and $\binom nv=0$ for $v>n$.
+A finite sequence of sum and conditional entropy calculations
+gives a family of inequalities. The basic chain rule is related
+to the modulo-two transformation in source polarization
+\cite[Section~II, Figures~1--2]{Arikan}. Here all sums are real,
+and the number of conditional steps depends on the fixed integer
+coefficients. Only independent variables in the converse are
+replicated.
+
+\begin{theorem}\label{th:tree}
+For every $n\ge t$, at the design law,
+\begin{equation}\label{eq:tree}
+       (1-Q_n)s\loe (P_n-1)d_i+Q_n\min(d_j,d_l).
+\end{equation}
+In this estimate the additive constant may depend on $n$.
+In particular $s\loe d_i$ at the distinguished harmonic sensor.
+\end{theorem}
+
+
+\begin{proof}
+Use the experiment of Lemma~\ref{lem:joint}, retaining the
+conditioning on centers and words in every entropy. For a vector
+of $v$ forms let $H_b$ include the correction $vb\dim V^\circ$.
+Use $\Delta=U-\omega$, $d_*'=\min(d_j,d_l)$ and
+$D'=d_i+C$ with $C$ large enough that $D'\ge0$ and each increment
+in \eqref{eq:sim2} is at most $D'$. By \eqref{eq:diminish},
+subtracting any sum of $a$ distinct copies of $X$ from either
+$Y_1$ or $Y_2$ costs at most $aD'$ in entropy. We will use this
+fact even when conditioning further on linear forms of those
+copies, by dropping that extra conditioning for the upper bound.
+
+\pa{Step 1. Conditional sums}
+A variable $W$ at level $v$ uses $L'=2^{u_0}$ copies of $X$ with
+$0\le u_0\le n$ and has linear side information $T'$. The copies can be
+partitioned into $2^v$ equal groups. The sum in each group
+equals $W$ or $-W$ up to a linear function of $T'$. The sign
+is fixed by the group, independently of the data.
+At level zero use $W=X$ with no side information. Put
+\[
+               J(W)=\frac{H_b(W\mid T')-\omega}{L'} .
+\]
+All conditional entropies of forms used here are finite. Before
+the words, the raw changes have full Gaussian variation, and
+each retained form has full variation given the stated linear
+data. This last fact also follows inductively from the invertible
+two-block transformation below. Each finite list of words has
+finite entropy.
+
+For $v<t$ take $m'=2^n/L'$ independent repetitions of this
+construction on fresh copies, conditionally on the centers.
+Give all the corresponding side data, denoted $T_{\rm all}$,
+and let $S_{m'}$ be the sum of the $m'$ variables $W$. Within
+each consecutive dyadic block of $2^a$ repetitions, $1\le a\le
+\log m'$, take the sum of its left half with the total on this
+block added to the side data of the block. Denote this conditional
+variable by $W_a$. Its law for entropy purposes is the same on
+each such block. Its size is $2^a L'$, and it has level $v+1$.
+Indeed combine corresponding groups of the repetitions in each
+half. The left groups give the left sum up to sign and known
+translation, and the right groups do so by the known total.
+
+The change from two half sums to the total and the left sum
+has determinant of magnitude one. Applying the chain rule at
+each height gives
+\begin{equation}\label{eq:recurse}
+      J(W)=\frac{H_b(S_{m'}\mid T_{\rm all})-\omega}{2^n}
+                                    +\sum_{a=1}^{\log m'} J(W_a).
+\end{equation}
+There are $m'/2^a$ blocks of size $2^a$, and
+$1+\sum_{a=1}^{\log m'}m'/2^a=m'$, so the subtractions of
+$\omega$ agree. At each height disjoint blocks use disjoint
+raw changes, and conditioning on the other blocks' words and
+side data leaves the entropy of a block unchanged.
+
+Using the same group in every repetition represents $S_{m'}$
+up to sign and translation by a sum of $2^{n-v}$ raw copies.
+We may add an independent $Y_1$ or $Y_2$ to the negative of
+this latter sum, then drop the side data. By \eqref{eq:sim1}
+the first term of \eqref{eq:recurse} is at most
+\begin{equation}\label{eq:branch}
+                  2^{-v}D'+2^{-n}(\Delta+d_*'+O(1)).
+\end{equation}
+
+\pa{Step 2. An integer combination at level $t$}
+Choose sums $E,F',G,I'$ of whole groups so that, modulo the
+known side data,
+\[
+                E-F'=c_l W,\qquad G-I'=-c_j W .
+\]
+Indeed for the first difference take $|c_l|$ distinct groups
+and assign each to the positive or negative side according to
+its sign. Do the same for the second difference, allowing reuse
+across the two choices. The total number of raw copies counted
+with multiplicity is $R'L'/2^t$. Compare the two pairs
+\[
+        V'=(Y_1-E,Y_2-G),\qquad V''=(Y_1-F',Y_2-I').
+\]
+Given $T'$, their linear combinations with coefficients $c_j,c_l$
+agree up to translation, since
+$c_j(E-F')+c_l(G-I')$ depends only on $T'$. Denote the first
+combination by $H'$.
+The two pairs together recover $Y_1,Y_2,W$. Subadditivity given
+$H',T'$ yields
+\begin{align*}
+ H_b(V'\mid T')+H_b(V''\mid T')\ \ge\
+       &H_b(Y_1)+H_b(Y_2)+H_b(W\mid T')\\
+       &+H_b(c_jY_1+c_lY_2).
+\end{align*}
+In detail, replace each pair by $H'$ and its first entry.
+The absolute determinant is $|c_l|$ per scalar coordinate.
+The three forms $H',Y_1-E,Y_1-F'$ have determinant of magnitude
+$|c_l|^2$ on $Y_1,Y_2,W$, so the corrections cancel. Finally
+$H_b(H'\mid T')\ge H_b(c_jY_1+c_lY_2)$ by conditioning also on
+$W$. On the other hand, dropping $T'$ and bounding the four
+individual shifts costs at most $R'L'D'/2^t$ above
+$2H_b(Y_1)+2H_b(Y_2)$. By \eqref{eq:sim3},
+\begin{equation}\label{eq:leaf}
+                         J(W)\le 2^{-t}R'D'+O(1/L').
+\end{equation}
+
+\pa{Step 3. Counting the terms}
+Starting from $X$ and iterating \eqref{eq:recurse}, each path
+to level $v$ chooses $v$ strictly increasing log sizes from
+$1,\ldots,n$. There are $\binom nv$ such paths. At levels
+$v<t$ use \eqref{eq:branch}, and at $t$ use \eqref{eq:leaf}.
+Since $J(X)\equalc\Delta+d_i$, we obtain
+\[
+                  \Delta+d_i\le P_n d_i+Q_n(\Delta+d_*')+O_n(1).
+\]
+For $n\ge t$ we have $Q_n<1$. Apply $s\loe\Delta$ from
+\eqref{eq:slack} for the saving in \eqref{eq:increments}.
+\end{proof}
+
+
+In particular, for prices $p_a\ge p_{a'}\ge p_i$ where $p_a,p_{a'}$
+are the two other prices, \eqref{eq:pricegain} and
+\eqref{eq:tree} give the exact cost $bC_{\inn}(p)+O_p(1)$
+for both criteria whenever some $n\ge t$ satisfies
+\begin{equation}\label{eq:cones}
+ (1-Q_n)(p_a-p_i)\ge\alpha(p)(P_n-1),\qquad
+ (1-Q_n)(p_a-p_{a'})\ge\alpha(p)Q_n .
+\end{equation}
+At the distinguished harmonic sensor this includes $p_i=z$,
+$p_j=p_l=1$ for $0\le z\le1/2$. At this coefficient
+\eqref{eq:paircost} also gives $s\loe d_j+d_l$ since
+$K_{jl}^*=1$. Thus $s\loe bh/4$ by \eqref{eq:slack} at all ranks.
+
+For $t>0$ there is a different consequence when the two larger
+prices tie. Write $p(z)$ for the price with $p_i=z$ and
+$p_j=p_l=1$, $0<z\le1$. There is a constant $\gamma_0>0$ depending
+only on the coefficient and order such that, for all sufficiently
+small $z>0$,
+\begin{equation}\label{eq:flat}
+ 0\le C_{\inn}(p(z))-\liminf_{b\to\infty}L_b(p(z))/b
+                      \le h\exp(-\gamma_0 z^{-1/t}) .
+\end{equation}
+Indeed the finite saving in price is at most
+$zs-(1-z)d_i+O(1)$. When $s\ge0$ the other $d$'s are at most
+$bh+O(1)$ by \eqref{eq:slack}. Choose
+$n=\lfloor c' z^{-1/t}\rfloor$ with $c'>0$ small enough that
+$P_n\le(2z)^{-1}$, and $z$ small enough for $Q_n\le1/2$.
+Using \eqref{eq:tree}, the coefficient of $d_i$ is then
+nonpositive. For $s<0$ the price
+saving is already at most $O(1)$. The upper limit of the normalized
+saving is thus at most $zhQ_n/(1-Q_n)$. Here $z$ and hence $n$
+are fixed as $b\to\infty$, so the constant in \eqref{eq:tree}
+is harmless. Now $Q_n=O_t(2^{-n}n^{t-1})$ by
+\eqref{eq:treeconstants}, proving \eqref{eq:flat}.
+
+Finally, if $d_i=o(b)$ along any sequence, $\limsup s/b\le0$.
+In fact on a subsequence with $s\ge0$ use $\min(d_j,d_l)\loe bh$
+in \eqref{eq:tree}, divide by $b$ at fixed $n$, and then let
+$n\to\infty$.
+
+
+\begin{proof}[Completion of Theorem~\ref{th:rates}(3)]
+At an exception the outer total is attained in $\cP_{\out}$
+by part (2), and \eqref{eq:strictprice} excludes this total
+operationally. It also proves \eqref{eq:strictclaim}.
+For any budget in $\cR_{\seq}\sm\cP_{\inn}$, the only violated
+inner inequality is the total, so its realizing policies have
+$s\ge\eta b$ for some $\eta>0$ eventually. Each $d_i/b$ has
+positive lower limit by \eqref{eq:slack} and Theorem~\ref{th:tree}.
+Equations~\eqref{eq:rowexcess} and~\eqref{eq:strictprice} give
+strictness of all ten inequalities for the budget. It is therefore
+interior both to $\cP_{\out}$ and to the larger cut polyhedron.
+The inclusions of part (1) give the asserted intersections.
+\end{proof}
+
+For instance, on $\cH_\lambda^1$ at a rational noncoordinate
+coefficient the budgets with $a_2+a_3=1$ are feasible precisely
+when $a_1\ge1$, for $a\ge0$. The budget $(3/4,1/2,1/2)$ is excluded
+even at coefficients admitting strict uniform savings.
+
+\subsection{The coefficient three}
+The three pair comparisons give a short illustration at the
+scalar example $X,Y',X+Y'$ with target $X+3Y'$. Here we need
+all three difference estimates. The two-center construction is
+unnecessary if one allows a vanishing loss in the normalized
+rate.
+
+\begin{proposition}\label{prop:three}
+At any exception with coefficient three up to permutation,
+\[
+                \liminf_{b\to\infty}L_b(\one)/b
+                              \ge k+\tau+\mu-h/3 .
+\]
+In particular the scalar lower bound is $5/3$.
+\end{proposition}
+
+\begin{proof}
+We have $c=(-3,1,2)$. Take a common Gaussian center of covariance
+$(1-\delta)$ times the original covariance in $(y,L)$ coordinates.
+For each change in Lemma~\ref{lem:twoforms} use the marginal
+of a centered Gaussian of small positive covariance on $N^\circ$.
+Let $\rho^0$ be the law of the center plus this joint change,
+and $\rho^a$ the law with independent changes completed at $a$.
+Given any fixed $0<\eps<1$, first take $\delta$ sufficiently small
+and then take still smaller changes. All four densities are at
+most $1+\eps$ times the original density. Indeed the covariances
+are between $1-\delta$ and one times the original in quadratic
+form order, so the maximum density ratios are bounded by the
+determinant factors.
+
+Use independent changes of all three types with this center
+and write $X=\mathsf Z_1,Y'=\mathsf Z_2,Z=\mathsf Z_3$. Denote $H_b$ by $H'$ and the
+sum of the three individual values by $G'$. Lemma~\ref{lem:twoforms}
+gives \eqref{eq:letters} and \eqref{eq:far} with quantities
+under $\rho^0$, since the corresponding local marginals agree.
+For the difference of types $i,j$ use \eqref{eq:close} under
+$\rho^l$. Superscripts on $s,d_i,\omega$ indicate these laws.
+By \eqref{eq:retain}, adding independent noise, and
+\eqref{eq:diminish}, respectively,
+\begin{align*}
+ G'-\omega^0
+ &\loe H'(Y'+2Z)+H'(X)\\
+ &\le H'(Y'+Z-X)+H'(X+Z)\\
+ &\le H'(Y'+Z-X)+H'(Y'-X-Z)\\
+ &\le 2H'(X-Y')+H'(X-Z)+H'(Y'-Z)-H'(X)-H'(Y')\\
+ &\loe H'(X)+H'(Z)+d_2^3+d_1^3+d_3^2+d_2^1 .
+\end{align*}
+For the last step take the two orientations for $X-Y'$ and
+use $H'(X)$ and $H'(Z)$ as the respective starting terms for
+the other two differences. Thus
+\[
+       s^0+d_2^0\loe H'(Y')-\omega^0\loe d_2^3+d_1^3+d_3^2+d_2^1 .
+\]
+
+The design law is a mixture with weight $t'=1/(1+\eps)$ on any
+one of the four laws and a residual law of bounded relative
+density. Each $d_i$ is affine up to $O(1)$ in such a mixture
+since each conditional word entropy changes by at most one bit
+on revealing the mixture label. By \eqref{eq:slack} on the
+residual law, $t'd_i^a\loe d_i$. Also, under any of these laws,
+$d_2$ is at most the total expected length. Indeed it is a joint
+word entropy increment minus a nonnegative local increment, with
+equal dimension terms. Thus $s+d_2\le b(k+\tau+\mu)$ on the
+residual law. Applying this to the mixture with $\rho^0$ gives
+\[
+          s\le\sum_i d_i+(1-t')b(k+\tau+\mu)+O_\eps(1).
+\]
+Use \eqref{eq:slack}, divide by $b$ and let $\eps\downarrow0$
+after the precision limit.
+\end{proof}

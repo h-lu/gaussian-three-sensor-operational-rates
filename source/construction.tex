@@ -1,0 +1,434 @@
+\section{Achieving the bounds}\label{sec:construction}
+
+We next compute the cost of a family of codes. Its rational rank
+conditions are those of \cite[Definition~2.3]{Lu}. We vary the
+set of allowable coefficient lines to separate the price calculation
+from the metric issue of distinguishing nearby real sums.
+
+\subsection{Eliminating the auxiliary weights}
+For $\mathcal L$ we take either the three lines
+$\xi_1,\xi_2,\xi_3$ in $\R^2$, all rational lines, or all real
+lines. Adjoining the zero subspace and the plane gives
+$\widehat{\mathcal L}$.
+For a member $B$ of this set use $E_B$ from \eqref{eq:pencil},
+with $E_0=0$ and $E_{\R^2}=DN_+$. Define
+\[
+ t_{\mathcal L}=\min\{\ell/2,\min_{\xi\in\mathcal L}e_\xi\},
+ \qquad m_{\mathcal L}=(\ell+c+f)/2-t_{\mathcal L}.
+\]
+Let $\cS$ be the seven nonempty subsets of $[3]$, and put
+$U_S=\bigcap_{i\in S}U_i$, using $U_{\{i\}}=U_i$.
+We seek eight nonnegative real weights $u,(z_S)_{S\in\cS}$ such that
+\begin{align}
+ B_i=n_i-a_i&\le u+\sum_{S\ni i}z_S,\label{eq:weights}\\
+ (\dim B)u+\sum_{S\in\mathcal A}z_S
+   &\le\dim\Big(E_B+\sum_{S\in\mathcal A}DU_S\Big)
+    \quad(B\in\widehat{\mathcal L},\ \mathcal A\subseteq\cS).
+       \label{eq:weightpoly}
+\end{align}
+For rational lines this is the earlier program, since the possible
+pairs of contributions whose sum belongs to $U_3$ are precisely
+$(\nu_1,\nu_2)$ for $\nu\in N$. In \cite[Proposition~B.1]{Lu}
+and \cite[Corollary~9.10, (9.47), pp.~65--66]{Singular} the
+same $z_*=u$ must work for all permutations of $100,110,211,111$
+at a given budget. At vertices of the three-sensor cut polyhedron,
+\cite[Theorem~9.9]{Singular} proves necessity of the program
+even for subsequential attainment. To eliminate $u$ we
+choose one value attaining all the bounds needed at a given
+price, as in \eqref{eq:uchoice}. We do this for each of the
+three choices of lines. The coordinate lines give $m_{\out}$
+and the rational lines give $m_{\inn}$ by Lemma~\ref{lem:rank}.
+
+\begin{proposition}\label{prop:eliminate}
+The budgets in \eqref{eq:weights}--\eqref{eq:weightpoly} form
+$\cP(m_{\mathcal L})$, with minimum price $C_{m_{\mathcal L}}(p)$
+for every $p\ge0$.
+\end{proposition}
+
+\begin{proof}
+At fixed $u$ put
+\[
+ [A]_u=\min_{B\in\widehat{\mathcal L}}
+              \big(\dim(DA+E_B)-u\dim B\big),\qquad
+ r_u(\mathcal A)=\Big[\sum_{S\in\mathcal A}U_S\Big]_u .
+\]
+Feasibility of $u$ alone means $[0]_u=0$. For such $u$ the function
+$r_u$ is increasing and submodular. Indeed, for two minimizing
+subspaces use their sum for the union of the collections and
+their intersection for the intersection of the collections.
+The image for the union is the sum of the two images, and the
+image for the intersection is contained in the intersection of
+the images. Dimensions of the subspaces $B$ satisfy the modular
+identity. This proves the assertion.
+
+Order $S$ by decreasing $p(S)=\sum_{i\in S}p_i$ and assign to
+$z_S$ the successive increments of $r_u$ on prefixes. Submodularity
+gives all subset inequalities, since each increment on a prefix
+is at most the corresponding increment restricted to a subset.
+All prefixes are tight. Summation by parts now proves optimality
+for the weighted savings. This is the greedy calculation used
+in \cite[Appendix~B]{Lu}. For $p_i\ge p_j\ge p_l$ the only further
+comparison needed to order the subsets is $p_i$ versus $p_j+p_l$.
+An order from the interior of either range remains valid on its
+closure.
+
+In the notation of \eqref{eq:savingrows} the fixed-$u$ maxima are
+as follows.
+\begin{equation}\label{eq:greedy}
+\begin{array}{c|l}
+ \text{saving}&\text{maximum}\\ \midrule
+ B_i&\min(v_i,w_i-u)\\
+ B_i+B_j&Q+[C_{ij}]_u\\
+ \beta+B_i&g_i+\min(u,w_i-g_i)+[H_i]_u+[C_0]_u\\
+ \beta&u+[H]_u+[C_0]_u
+\end{array}
+\end{equation}
+To verify the table, for an integer price sum the values of
+$r_u$ on $\{S:p(S)\ge d\}$ for $1\le d\le\sum_i p_i$, and add
+$u\sum_i p_i$. Two singletons give $Q-2u$.
+The thresholds with just one singleton in these computations
+span either $U_i$ or $U_i+H$. Their brackets are respectively
+$\min(v_i-u,w_i-2u)$ and $\min(g_i-u,w_i-2u)$, since $E_i\subseteq V_i$
+and every other line completes $V_i$ to $V_i+DN_+$ by
+\eqref{eq:pairspan}. The remaining thresholds for $110$ span
+$C_{ij}$, those for $211$ span $H_i,C_0$, and those for $111$
+span $H,C_0$. Subtraction of $Q$ where appropriate gives
+\eqref{eq:greedy}.
+
+The zero subspace gives $[A]_u\le\dim DA$. In addition,
+\[
+ [H_i]_u\le\min(q_i,\kappa_i-u),\qquad
+ u+[H]_u=q+\min\{u,\ell-u,\min_{\xi\in\mathcal L}e_\xi\}.
+\]
+Thus \eqref{eq:greedy} implies \eqref{eq:savingrows} for
+$t=t_{\mathcal L}$. It remains to attain the relevant three
+bounds simultaneously. Put
+\begin{equation}\label{eq:uchoice}
+ c_i^*=w_i-g_i,\qquad z=\min(c_i^*,\kappa_i-q_i),\qquad
+ u=\begin{cases}
+ z,&p_i\ge p_j+p_l,\\
+ \max(t,z),&p_i<p_j+p_l .
+ \end{cases}
+\end{equation}
+The relations $DH_i\subseteq E_i\cap DH$, $E_i\subseteq V_i$ and
+\eqref{eq:pairspan} imply
+\begin{equation}\label{eq:easy}
+ g_i\ge q+e_i,\quad e_i\le\kappa_i-q_i,\quad
+ c_i^*\le\ell-e_i,\quad c_i^*\le e_\xi\quad(\xi\ne\xi_i).
+\end{equation}
+For the last two inequalities add $DN_+$ to $V_i+DH$ and measure
+the dimension increase.
+
+\pa{Case 1. $u\le t$}
+Every $A\subseteq H$ has $[A]_u=\dim DA$, since the line
+images add at least $e_\xi$ modulo $DH$ and the plane adds $\ell$.
+This includes $[0]_u=0$. Also $\min(u,c_i^*)=z$, since
+$z<c_i^*$ would imply $z\ge e_i\ge t$. The $110$ and $211$
+maxima in \eqref{eq:greedy} therefore attain the corresponding
+bounds in \eqref{eq:savingrows}. If $p_i\ge p_j+p_l$ we have
+$u=z\le w_i-v_i$, giving the single bound. Otherwise $u=t$,
+giving the total bound.
+
+\pa{Case 2. $u>t$}
+By \eqref{eq:easy} necessarily $u=z$ and $t=e_i<\ell/2$.
+For every other line $e_\xi\ge\ell-e_i\ge u$, and
+\[
+        \kappa-2u\ge q+e_i-u\ge\kappa_i-u\ge q_i .
+\]
+Since $DH_i\subseteq E_i$, all brackets of subspaces of $H_i$
+are unmodified, including $[0]_u,[C_0]_u,[C_{ij}]_u$.
+Also $[H]_u=q+e_i-u$. Thus the same maxima are attained
+in both price ranges.
+
+The coefficients in \eqref{eq:price} decompose $p$ into the
+three indicated normals in either range. The common greedy order
+attains the needed bounds simultaneously, also in the presence
+of ties by using an order from the appropriate closed cone.
+The feasible weights are compact, since the constraints bound
+each weight and only finitely many different rank values occur.
+The corresponding budget set is closed, convex and upward closed.
+Equality of minima for all nonnegative normals proves equality of
+the two sets by separation.
+\end{proof}
+
+
+\subsection{From offsets to prefix words}
+We use finite sets $\mathcal A_i\subset U_i$ of offsets of norm
+$O(N_*)$, for a scale $N_*$ tending to infinity. For differences
+$\delta_i$ of two offsets at sensor $i$ require
+\begin{equation}\label{eq:separate}
+          \|D\textstyle\sum_i\delta_i\|>1
+                   \quad\text{or}\quad \sum_i\delta_i=0 .
+\end{equation}
+In particular distinct local offsets have distance bounded below
+by a positive constant. The translate construction of
+\cite[Section~3.1]{Lu} then gives uniform error $O(N_*^{-1})$ with
+\begin{equation}\label{eq:prefix}
+                  R_i\le n_i\log N_*-\log|\mathcal A_i|+O(1).
+\end{equation}
+We detail the argument because we will also use the code when the
+discrepancy $D\Sigma y$ is known to the decoder and can vary.
+
+The sensors use fixed coordinates. Each sends the integer floors
+by signs and unary magnitudes and quantizes the fractional parts by
+taking floors after multiplication by $N_*$. Dilate every offset by a common constant $C_1$ and
+round in local coordinates. For sufficiently large $C_1$ the
+rounded offsets are distinct. An integer translation from a box
+containing all differences between possible indices and rounded
+offsets hits a given index with probability at least
+$c_i|\mathcal A_i|N_*^{-n_i}$ for fixed $c_i>0$. A greedy choice
+of translations covers at least this fraction of the remaining
+mass each time. The index of the first hit, starting from zero,
+has mean $O(N_*^{n_i}/|\mathcal A_i|)$. The sensor transmits its
+quotient by a power of two comparable to
+$\max(1,N_*^{n_i}/|\mathcal A_i|)$ in unary with a terminator and
+the remainder in fixed width. This is a nonempty prefix word after
+concatenation with the integer report. Zero-mass indices can be
+covered at the end. Bounded first moments of the readings suffice
+for \eqref{eq:prefix}.
+
+At equal words a difference of readings, multiplied by $N_*$,
+has form $C_1(\delta_i)_i+O(1)$. If both discrepancies coincide,
+or differ by at most a prescribed constant times $N_*^{-1}$,
+then $\|D\sum\delta_i\|\le1$ by increasing $C_1$ once.
+Equation~\eqref{eq:separate} gives target diameter $O(N_*^{-1})$.
+One can quantize the given discrepancy at this same precision
+and choose one representative for each nonempty class, so only
+countably many choices are needed. With nonzero discrepancy we
+use the sum in $P$ and, if necessary, apply a fixed linear map to it.
+
+\subsection{A bounded overhead when the real ranks suffice}
+For all real lines a uniform lower bound on the relevant singular
+values is available by compactness. We use a fixed number of random
+generators, with alphabet sizes depending on $b$.
+
+\begin{lemma}\label{lem:offsets}
+Assume \eqref{eq:weights}--\eqref{eq:weightpoly} for all real lines.
+There are sets satisfying \eqref{eq:separate} at $N_*=2^b$ with
+\[
+     \log|\mathcal A_i|\ge b\Big(u+\sum_{S\ni i}z_S\Big)-O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix an integer $m>Q+3$ and a sufficiently large constant $A_*$.
+Take
+\[
+        L_S=\lfloor 2^{bz_S/m}/A_*\rfloor,\qquad
+        L_*=\lfloor 2^{bu/m}/A_*\rfloor,
+\]
+omitting any alphabet of size less than two.
+For each $S$ choose $m$ independent vectors in $U_S$, uniformly
+in a ball of radius $N_*/(mL_S)$. Each sensor in $S$ uses a
+separate digit from $0$ to $L_S-1$ on each vector. Independently
+choose $m$ vectors $\nu$ uniformly in the ball in $N$ of radius
+$N_*/(mL_*)$. Each sensor uses its own digits from $0$ to $L_*-1$
+on the corresponding components of these vectors. The offsets
+are the local sums of these contributions. We estimate the probability
+of a failure first for the subset generators, then in a quotient
+for the two possible positive ranks of the relation coefficients.
+
+In a difference of two offset sums the coefficients of type $S$
+form an integer list of length $m$ bounded by $3L_S$ in absolute
+value. For the relations we subtract the third coefficient from
+the other two, using $\nu_3=-\nu_1-\nu_2$. We obtain $m$ integer
+rows with two entries of magnitude at most $2L_*$. Zero lists
+and rows give zero total difference. A change of digits at a
+single sensor always gives at least one nonzero list or row.
+It suffices to bound by less than one the probability of any
+nonzero array with projected total in the unit ball.
+
+\pa{Step 1. The nonzero subset lists}
+Fix the collection $\mathcal A$ of types with nonzero lists,
+$W'=\sum_{S\in\mathcal A}DU_S$, $d=\dim W'$ and
+$w=\sum_{S\in\mathcal A}z_S$. Given all relation generators,
+the following bound for the sum of probabilities in $W'$ is
+uniform in the center of the ball.
+\begin{equation}\label{eq:subsets}
+         C N_*^{-d}\prod_{S\in\mathcal A}L_S^m
+             \le C A_*^{-m|\mathcal A|} N_*^{w-d}.
+\end{equation}
+Here and throughout the proof $C$ may change and is independent
+of $A_*,b$. To see the estimate, group the largest coefficient
+of each list in absolute value into $[s_S,2s_S)$ with $s_S$ dyadic.
+There are at most $\prod_S(C s_S)^m$ lists. Retain a generator at
+a largest coefficient of each type, conditioning on the others.
+Their combined linear map onto $W'$ from unit balls has least
+output singular value at least a constant times
+$N_*\min_S(s_S/L_S)$, by surjectivity before scaling.
+Integration in singular vector coordinates therefore bounds the
+probability by $C N_*^{-d}\prod_S(C L_S/s_S)^d$.
+Summing the geometric series gives \eqref{eq:subsets}, since
+$m>d$. The empty collection contributes one. If all rows vanish
+then $w\le d$ suffices.
+
+\pa{Step 2. Two independent rows}
+Project the relation contributions modulo $W'$ and put
+$k'=\dim((DN_++W')/W')$. For rows spanning the plane let
+$[s,2s)$ contain the largest absolute two-row determinant,
+again with $s$ dyadic. There are at most
+$C L_*^4(Cs)^{m-2}$ arrays of this kind. Indeed, after choosing
+a pair giving the largest determinant, all other rows have
+coordinates in $[-1,1]^2$ in its basis. The number of integer
+points in this parallelogram is at most nine times the determinant
+in absolute value, by counting cosets of the lattice generated by
+the pair. The product of the two singular values of the selected matrix
+is at least $s$ and the larger is $O(L_*)$. Thus the smaller
+is at least $c's/L_*$. The corresponding generators give
+probability at most
+$C(L_*^2/(sN_*))^{k'}$ in the quotient. Here we used the fixed
+surjection from two copies of $N$ induced by the first and
+second component maps. Since $m-2>k'$, summing for $s=O(L_*^2)$
+gives at most
+\[
+          C L_*^{2m}N_*^{-k'}\le
+                 C A_*^{-2m}N_*^{2u-k'}.
+\]
+Multiplication by \eqref{eq:subsets} is legitimate since we
+tested the quotient first and the latter bound is uniform in
+the translation in $W'$. Now $w+2u\le d+k'$ by
+\eqref{eq:weightpoly}.
+
+\pa{Step 3. Rows on a line}
+Let $\rho$ be the minimum over real unit directions $(s,t)$
+of the rank of $\nu\mapsto D(s\nu_1+t\nu_2)\bmod W'$.
+Then $w+u\le d+\rho$. For $\rho>0$ the $\rho$th singular value
+has a strictly positive minimum. Fix a primitive integer direction
+of maximum absolute entry $H'$ and group the largest absolute
+row multiplier in $[s,2s)$, now using $s$ for a dyadic magnitude.
+There are at most $(Cs)^m$ choices of multipliers. The row at
+that maximum gives probability at most
+$C(L_* /(sH'N_*))^\rho$, also valid for $\rho=0$.
+Since $s\le 2L_*/H'$ and $m>\rho$, summation gives
+$C (L_*/H')^m N_*^{-\rho}$ per direction. There are $O(H')$
+primitive directions at height $H'$. The total is at most
+$C A_*^{-m}N_*^{u-\rho}$. After \eqref{eq:subsets} this is
+$O(A_*^{-m})$.
+
+The number of choices of $\mathcal A$ is fixed. Each nonzero
+array falls under a bound with at least one factor $A_*^{-m}$,
+so a sufficiently large $A_*$ works. Distinctness of local digit
+strings gives the claimed logarithmic sizes, since omissions cost
+at most $m\log(2A_*)$ bits per type.
+\end{proof}
+
+
+\subsection{The irrational case and the inner inclusion}
+By Lemma~\ref{lem:rank} the real and rational choices in
+Proposition~\ref{prop:eliminate} differ only at a strictly dominant
+irrational point. In that case Corollary~\ref{cor:split} reduces the
+remaining construction to one scalar problem.
+
+\begin{lemma}\label{lem:irr}
+If $\lambda$ is irrational, every $a\ge0$ with $a_i+a_j\ge1$ for
+$i\ne j$ is attainable on $\cH_\lambda^1$ at every sufficiently
+large precision with uniform error and lengths $a_i b+o(b)$ or less.
+\end{lemma}
+
+\begin{proof}
+In the physical readings the discrepancy is $x'+y'-z'$.
+We need offsets for which a discrepancy difference of magnitude
+at most one implies zero target difference. The proof of
+\eqref{eq:prefix} applies in these coordinates.
+Set $d_i=(1-a_i)_+$ and order $d_i\ge d_j\ge d_l$.
+Take $u=d_j$ and $z=d_i-d_j$. Thus $z+2u\le1$.
+
+Fix $0<\eps<1$ and a large integer radix $B$. Use
+$\lfloor(1-\eps) z\log_B N_*\rfloor$ generators only at sensor $i$,
+and $\lfloor(1-\eps) u\log_B N_*\rfloor$ generators at all three
+sensors. Each generator is an independent uniform scalar on
+$[0,N_*/(B\log N_*)]$. At a shared generator the multipliers
+in the original order are $-\lambda,1,1-\lambda$. Each local
+digit ranges independently from $0$ to $B-1$. The offsets have
+size $O(N_*)$.
+
+For a shared generator with digit differences $a',b',c'$ the
+coefficient in the discrepancy is
+$-\lambda(a'-c')+(b'-c')$. It vanishes only for three equal
+differences, which give zero target change. At fixed $B$ all
+nonzero coefficients are bounded away from zero. Each nontrivial
+list of discrepancy coefficients therefore has probability at
+most $O_B((\log N_*)/N_*)$ of a sum of magnitude at most one.
+The number of lists is at most
+\[
+             (4B)^{(1-\eps)(z+2u)\log_B N_*}.
+\]
+Choose $B$ so that $(1-\eps)\log_B(4B)<1$. For all large $N_*$
+the union bound yields suitable generators, also giving injectivity
+of each local digit map. The savings in \eqref{eq:prefix} are at
+least $(1-\eps)d_i\log N_*-O_B(1)$ at each sensor, with the
+corresponding local $d_i$. A diagonal choice of $\eps\downarrow0$
+on successive precision intervals proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rates}, parts (1) and (2)]
+\partp{1} The lower bounds on lengths in Section~\ref{sec:entropy}
+give the outer inclusion even on sequences. For the inner inclusion,
+if the real and rational programs agree we use
+Proposition~\ref{prop:eliminate}, Lemma~\ref{lem:offsets} and
+\eqref{eq:prefix} at $b+O(1)$ precision. Otherwise we use the
+decomposition of Corollary~\ref{cor:split}, the same real construction
+on the remainder and Lemma~\ref{lem:irr} on the scalar summands,
+dividing each coordinate budget for those summands equally.
+These policies work on the whole support. The other inclusions follow
+from the definitions. Equality with the earlier program follows
+from the rational choice in Proposition~\ref{prop:eliminate}.
+
+\partp{2} The three-line and rational choices in that proposition
+give \eqref{eq:price} by Lemma~\ref{lem:rank}. Applying the length
+bounds to the corresponding price and the construction to a minimizing
+inner budget proves \eqref{eq:cost}, including the bounded remainder.
+\end{proof}
+
+Theorem~\ref{th:rates}(3) now holds in the absence of an
+exception. When the graph in \cite[(2.6)]{Lu} admits real
+algebraic matrices, \cite[Theorem~2.4]{Lu} gives bounded overhead even
+in the irrational case. For fixed real matrices our construction
+gives bounded overhead when the rational and real choices of lines
+give the same $t_{\mathcal L}$. The converse at an exception will
+depend on relations between integer multiples of two posterior
+samples.
+
+\subsection{A strict uniform improvement at nonharmonic points}
+The same reduction to one scalar cycle exhibits a difference between
+the two kinds of rational exception. Write the coefficient after
+permutation as $\lambda=P'/Q'>1$ in lowest terms, with $Q'>0$.
+This is possible by the transformations preceding
+Proposition~\ref{prop:factor}. Exactly the harmonic coefficients
+give $P'=2$.
+
+For $P'\ge3$ take integers $l_i\ge2$ with $l_2+l_3\le P'+1$ and put
+\begin{equation}\label{eq:radix}
+            B=1+P'(l_1-1)+Q'(l_2-1)+(P'-Q')(l_3-1).
+\end{equation}
+The scalar construction in the proof of
+\cite[Theorem~13.1(3), (13.5)--(13.6)]{Singular} uses this radix
+to bound the total length. Keeping the three digit counts
+separate gives the uniform budgets
+\begin{equation}\label{eq:digits}
+                      a_i=1-\log_B l_i .
+\end{equation}
+Here is the verification for use with \eqref{eq:prefix}. The offsets
+have $n$ base-$B$ digits from $\{0,\ldots,l_i-1\}$ and respective
+multipliers $P',Q',P'-Q'$. With single digit differences $a',b',c'$,
+\[
+         P'a'+Q'b'-(P'-Q')c'\equiv0\pmod B
+\]
+implies equality to zero by \eqref{eq:radix}. Hence $P'$ divides
+$b'+c'$, whose absolute value is less than $P'$. It follows that
+$a'=c'=-b'$ and the target difference vanishes at this digit.
+Successive reductions modulo $B$ give the same conclusion for
+all digits at zero discrepancy. Nonzero integer discrepancies
+are separated by a fixed dilation. Taking $n\log B=b+O(1)$
+sufficiently large proves \eqref{eq:digits} with bounded overhead.
+
+Choosing $l_2,l_3$ as equal as possible with sum $P'+1$ gives
+$l_2l_3>P'$. For sufficiently large $l_1$ we obtain
+$l_1l_2l_3>B$ and $a_\Sigma<2$. For example, the choice
+$(4,2,2)$ at $\lambda=3$ gives $3-\log_{13}16$. This upper bound
+and the lower bound $21/13$ for the scalar problem appear in
+both \cite[Section~3.3 and Proposition~3.2]{Lu} and
+\cite[p.~110]{Singular}. Using the $h$ cycles in \eqref{eq:split}
+and a minimum-total code on the remainder proves the strict
+improvement in Theorem~\ref{th:threshold}(1).
+

@@ -1,0 +1,612 @@
+\section{A necessary condition at each individual sensor}\label{sec:posterior}
+
+The preceding section constrains the lengths of a code improving
+on the inner total. We now ask what the readings consistent with
+a single word must look like. The result concerns the original
+stochastic encoders. It applies also to a selected part of the input
+distribution, for example the samples on which the total payment
+is small.
+
+\subsection{A Gaussian test and a coupling on a grid}
+Fix any sensor order, called $1,2,3$ in this section. Let
+$\lambda\in\R\sm\{0,1\}$, $A=Z_{[1:\lambda]}$, $\mu=\dim A$,
+$a=\mu-f$ and $d=f-\tau$. There is no dominance requirement yet.
+Choose bases respecting $P_0\subseteq J\subseteq A$ and denote
+the three injections, in descending order of these layers, by
+\[
+       B_a:\R^a\to A,\qquad B_d:\R^d\to J,\qquad B_\tau:\R^\tau\to P_0 .
+\]
+Their images sum directly to $A$. Consider the following table
+of independent Gaussian parameters before taking the indicated sums.
+All of $X,Y',R,S,T',V,U_1,U_2,U_3$ are standard Gaussian vectors,
+the first two of dimension $a$, the next four of dimension $d$,
+and the last three of dimension $\tau$.
+\begin{equation}\label{eq:test}
+\begin{array}{c|ccc|c}
+ &1&2&3&\text{target coordinates}\\ \midrule
+ A/J & X& Y'& X+Y'& D'=X+\lambda Y'\\
+ J/P_0 &(R,S)&(T',V)&(R+T',S+V)& G=R+V\\
+ P_0 & U_1& U_2& U_3& W=U_1+U_2+U_3
+\end{array}
+\end{equation}
+There is a fixed local linear map from the table into the original
+support giving target $B_aD'+B_dG+B_\tau W$. Use \eqref{eq:lift}
+on each basis vector of the first row. For the second row use
+the two coordinate pairs in $J^2\subseteq K$ with respective
+targets $R,V$ in the chosen coordinates. For the last row lift
+each private contribution separately. All lifts can have $L=0$
+by using the sections of Section~\ref{sec:graph}.
+
+Write $Z$ for the full list of independent parameters and
+$\mathsf T Z$ for this lift. Realize the original input by
+\begin{equation}\label{eq:testcenter}
+                       x=\Gamma+\delta\mathsf T Z ,
+\end{equation}
+with $\delta>0$ fixed small and $\Gamma$ an independent nonsingular
+Gaussian center on $\cX$, subtracting the test covariance from
+the given one. This represents exactly the original experiment.
+The center is used in the proof alone. In particular $L$ is a
+function of $\Gamma$.
+
+Let $\gamma$ include this representation and the original kernels.
+Allow any law $\nu$ of bounded density relative to this extended
+law and put $d_*=\KL(\nu\Vert\gamma)$. For $0\le t\le b$ set
+\[
+           \eta=(\Gamma,M_1),\qquad A_t=\lfloor 2^t X\rfloor
+\]
+with componentwise floor. We use the following choice of an auxiliary
+variable. Given $A_t,\eta$, draw $A_t^\sharp$ so that the conditional
+laws of the two endpoints given $\eta$ are identical under $\nu$.
+In other words we choose any measurable coupling of this discrete
+posterior with itself. Use the label
+\begin{equation}\label{eq:label}
+  B=\lfloor A_t-\lambda A_t^\sharp\rfloor
+   \quad\text{or, for }\lambda=p'/q'\in\Q,\quad
+             B=q'A_t-p'A_t^\sharp
+\end{equation}
+with fixed coprime integers $p',q'$ and $q'>0$. Draw the second endpoint independently
+of the rest given $A_t,\eta$. All these grid variables have finite
+entropy by their second moments at each precision.
+
+\begin{theorem}\label{th:posterior}
+For every policy, change of law and coupling just specified,
+\begin{equation}\label{eq:posterior}
+ \mi_\nu(y;M\mid L)
+ \ge b(k+\tau+\mu)-a(b-t)-\mi_\nu(A_t;B\mid\eta)
+                         -O(1+d_*).
+\end{equation}
+The constant depends only on the fixed model, coefficient and test.
+In particular at a rational exception, for every price $p\ge0$,
+\begin{equation}\label{eq:postprice}
+ p\cdot\E_\nu(\ell_i)_i\ \ge\
+ bC_{\inn}(p)-\alpha(p)\big[a(b-t)+\mi_\nu(A_t;B\mid\eta)\big]
+                         -O_p(1+d_*).
+\end{equation}
+The latter bound holds also with the $j_i$ of any chain order
+in place of lengths.
+\end{theorem}
+
+Only the posterior on the stated grid enters the loss.
+In particular there is no regularity assumption on the kernel
+inside a grid cell. The proof uses a second possible input at
+sensor 1. We keep the second word and give the new sum readings to
+a decoder. With the quantized original target, the new estimate
+then resolves the first reading in the $A/J$ row.
+
+\begin{proof}
+Write $Q_b z=\lfloor 2^b z\rfloor$, $\bar D=Q_bD'$,
+$\mathcal B=(\Gamma,\bar D,G,W)$ and
+$\mathcal L=\mi_\nu(A_t;B\mid\eta)$. In the proof all entropies
+are under $\nu$ and its specified extensions, and comparisons
+allow additive $O(1+d_*)$ uniformly in $t$.
+
+\pa{Step 1. The target and the first word}
+The quantized target $Q_bFx$ in fixed target coordinates has
+conditional entropy at least $kb-O(1+d_*)$ given $L$, by the
+prior differential entropy and the volume of a grid cube.
+Given $M,L$ its entropy is $O(1+d_*)$ by the integer error
+estimate of Section~\ref{sec:entropy}, including the cost of
+giving the decoder output. Also $\mathcal B$ determines
+$Q_bFx$ to a bounded list, by \eqref{eq:testcenter}. Thus
+\begin{equation}\label{eq:postreduce}
+     \mi(y;M\mid L)\goe kb+\mi(Z;M_1,M_2\mid\mathcal B).
+\end{equation}
+Indeed in the information remaining after $Q_bFx$ we may replace
+$y$ by $(\Gamma,Z)$ at cost at most $d_*$, by the design kernel
+given the actual input. Conditioning also on $\mathcal B$, a
+function of this enlarged input, can only decrease that information.
+Dropping $Q_bFx$ then costs at most its bounded list entropy.
+
+For $i=1,2$ let $Z_i'$ be the column in \eqref{eq:test} without
+$U_i$. We will use
+\begin{equation}\label{eq:privatebound}
+                 \diffh(U_i\mid Z_i',\Gamma,M_i)\loe-\tau b .
+\end{equation}
+In fact giving all parameters outside that column, the remaining
+words and the estimate, we can estimate $U_i$ by the $P_0$
+coordinate of the target, subtracting the other contributions.
+Use \eqref{eq:errorent} and the fixed factor $\delta^{-1}$.
+Under the design law these extra data are independent of $U_i$
+given $Z_i',\Gamma,M_i$, since $U_i$ enters only sensor $i$.
+Their conditional information about $U_i$ under $\nu$ is at most
+$d_*$, proving \eqref{eq:privatebound}.
+
+The first column has full conditional Gaussian variation given
+$\Gamma,D',G,W$ in the design. Its differential entropy under
+$\nu$ given $\mathcal B$ is therefore bounded below by $-O(1+d_*)$.
+Taking its information in the first word and dropping target
+conditions from the posterior gives
+\begin{equation}\label{eq:firstpost}
+     \mi(Z;M_1\mid\mathcal B)\goe
+              -\diffh(X,R,S\mid\eta)+\tau b .
+\end{equation}
+
+
+\pa{Step 2. A second reading with the same first word}
+After drawing $A_t^\sharp$ restore
+$(X^\sharp,R^\sharp,S^\sharp,U_1^\sharp)$ from the conditional
+law of the first column given $\eta,A_t=A_t^\sharp$, using fresh
+randomness. Thus the new first column together with $\eta$ has
+its original marginal under $\nu$. Keep the second column and
+$M_2$. Put
+\begin{align*}
+ C^\sharp&=(X^\sharp+Y',R^\sharp+T',S^\sharp+V),\\
+ D^\sharp&=X^\sharp+\lambda Y',\qquad G^\sharp=R^\sharp+V .
+\end{align*}
+Given $\eta,M_2,C^\sharp$ one can simulate a fresh standard
+$U_3^\sharp$, the third kernel at the new reading, and the decoder.
+This estimates $D^\sharp,G^\sharp$ with expected
+$\log(1+2^b\|\mathrm{error}\|)$ bounded by $O(1+d_*)$.
+
+Here is the law comparison. Under the design, given $\Gamma$,
+the first column with its word and the second column with its
+word form a product. The divergence of the restored first marginal
+with center and word from its design marginal is at most $d_*$.
+The mean conditional divergence of the second column and word
+from their design law given the center is also at most $d_*$
+when conditioning on the old first column and word. Adding the
+fresh draws at that column does not alter this latter conditional
+law. Forgetting the old column and auxiliary labels can only
+decrease the mean divergence by convexity. Thus the new experiment
+with the two words has divergence at most $2d_*$ from the design,
+also after applying the unchanged third and decoder kernels.
+The assertion follows by \eqref{eq:tilt}. No success condition
+is imposed on a particular translated point.
+
+Set $\mathcal E'=(\mathcal B,M_1,B,C^\sharp)$. Given
+$\mathcal E',M_2$, the simulated estimate of $D^\sharp$ and the
+first entry of $C^\sharp$ determine $Y'$ to the same accuracy,
+since $\lambda\ne1$. Now $\bar D$ gives $X$ to that accuracy.
+Independent simulation given the available data supplies no
+further information about the unknowns. Hence
+\begin{equation}\label{eq:sharpupper}
+          \diffh(X,G^\sharp\mid\mathcal E',M_2)\loe-(a+d)b .
+\end{equation}
+
+\pa{Step 3. Entropy before the second word}
+We claim
+\begin{equation}\label{eq:sharplower}
+ \diffh(X,G^\sharp\mid\mathcal E')\goe
+           \diffh(X,R,S\mid\eta)-\mathcal L-a(b-t).
+\end{equation}
+First, the identity
+\[
+            D'=\lambda(X^\sharp+Y')+X-\lambda X^\sharp
+\]
+and the label in \eqref{eq:label} locate $D'$ to within
+$O(2^{-t})$ given $B,C^\sharp$. Conditioning on $\bar D$ thus
+costs at most $a(b-t)+O(1)$. The joint differential entropy of
+$G,W,C^\sharp$ given $\eta,B$ is bounded above by $O(1+d_*)$
+by the second moments, including the restored marginal.
+It remains to lower bound the entropy of $X,G^\sharp,G,W,C^\sharp$
+given $\eta,B$.
+
+Replace the three entries $(G,G^\sharp,S^\sharp+V)$ by
+$(G,S^\sharp-R,S^\sharp-R^\sharp)$, with absolute determinant
+one. Given $\eta,B$ the entropy of $X$ is
+$\diffh(X\mid\eta)-\mathcal L$, since the conditional law of $B$
+given $X,\eta$ depends only on $A_t,\eta$. For the next two entries
+we have
+\begin{align*}
+ \diffh(S^\sharp-R^\sharp\mid X,\eta,B)
+       &\ge \diffh(S-R\mid X,\eta),\\
+ \diffh(S^\sharp-R\mid X,\eta,B,S^\sharp-R^\sharp)
+       &\ge \diffh(R\mid X,\eta).
+\end{align*}
+For the first bound we condition also on $A_t^\sharp,X^\sharp$.
+Given these variables and $\eta$, the law of $(R^\sharp,S^\sharp)$
+does not depend on $X,B$, and the new column has the restored
+marginal. For the second bound we give all fresh draws, which
+are independent of the old $(R,S)$ given $X,\eta$.
+The sum on the right is at least $\diffh(R,S\mid X,\eta)$ by
+conditioning also on $R$ in the first term. For the remaining
+entries
+\[
+                  (G,W,X^\sharp+Y',R^\sharp+T')
+\]
+condition further on both first columns. Their variable parts
+are $V,U_2+U_3,Y',T'$. These have full independent Gaussian
+variation before the change of law, even given the old first
+column, center and first word. The mean conditional divergence
+is at most $d_*$ and the draws use only first-column data.
+This proves \eqref{eq:sharplower}. The lower bounds also justify
+the differential entropy calculations for possibly irregular
+posterior densities. They use only finite word and grid entropies,
+fixed prior Gaussian densities and conditional draws with the
+restored marginal.
+
+\pa{Step 4. The second word}
+The fresh first column and labels are conditionally independent
+of $M_2$ given $Z,\Gamma,M_1$. We may therefore include them on
+the input side of the second information in \eqref{eq:postreduce}.
+Revealing $B,C^\sharp$ first and then using the chain rule gives
+\begin{align*}
+ \mi(Z;M_2\mid\mathcal B,M_1)
+ &\ge \mi(X,G^\sharp;M_2\mid\mathcal E')\\
+ &\quad+\mi(U_2;M_2\mid\mathcal E',X,G^\sharp,Y',T',V).
+\end{align*}
+The prior entropy of $U_2$ in the last term is bounded below by
+$-O(1+d_*)$. Indeed, after revealing both first columns as well,
+the only constraint on $U_2,U_3$ under the design is their sum.
+Use the same conditional divergence comparison as in Step 3.
+The posterior entropy is at most $-\tau b+O(1+d_*)$ by
+\eqref{eq:privatebound}. Combining with
+\eqref{eq:sharpupper}--\eqref{eq:sharplower}, the entropy
+$\diffh(X,R,S\mid\eta)$ cancels with that in \eqref{eq:firstpost}.
+Since $a+d+2\tau=\mu+\tau$, \eqref{eq:postreduce} proves
+\eqref{eq:posterior}.
+
+For \eqref{eq:postprice} use the other nine rows of
+Theorem~\ref{th:charges} on the original variables under the
+marginal of $\nu$, whose divergence is at most $d_*$. The total
+has price multiplier $\alpha(p)$ by \eqref{eq:price}.
+Equation~\eqref{eq:payment} proves both claims.
+\end{proof}
+
+The argument survives revelation of all four private seeds to the
+analyst for the purpose of bounding actual lengths. In this version
+adjoin them to $\Gamma$ in conditioning and in $\eta$, and keep
+them fixed in the simulation. Under the design the independent
+Gaussian columns still have their product law given this enlarged
+center. For the total use $\mi(y;M\mid L,\text{seeds})$ in the
+proof. For the other nine inequalities with lengths one can
+condition throughout Section~\ref{sec:entropy} on the seeds,
+using the Gaussian priors given them and the same mean divergence
+bound. We use this version below at the design law only.
+
+
+\subsection{A matching problem on the posterior}
+At rational $\lambda=p'/q'$ take the integer label in
+\eqref{eq:label}. For a discrete law $\pi$ of finite entropy on
+$\mathcal A\subseteq\Z^a$ with positive masses, define
+\begin{equation}\label{eq:costcouple}
+    g_\lambda(\pi)=\inf\{\mi(A';q'A'-p'A''):
+                     A',A''\text{ each have law }\pi\}.
+\end{equation}
+This is a problem about one distribution. The following dual
+description will turn the information requirement into restrictions
+on sets of possible readings.
+
+\begin{proposition}\label{prop:dual}
+The infimum in \eqref{eq:costcouple} is attained, and
+\begin{equation}\label{eq:dual}
+ g_\lambda(\pi)=\max_{f_1,f_2}
+       \sum_{x\in\mathcal A}\pi_x
+                   \log\frac{f_1(x)f_2(x)}{\pi_x},
+\qquad
+ \sup_z\sum_{q'x-p'y=z} f_1(x) f_2(y)\le1 ,
+\end{equation}
+where $0<f_i\le1$ on $\mathcal A$ and $f_i=0$ elsewhere.
+The cost adds on independent products of the endpoint laws. For $\lambda=-1$ the
+cost is zero precisely for centrally symmetric distributions.
+\end{proposition}
+
+\begin{proof}
+On a fixed label either endpoint determines the pair. Thus the
+cost is $\HH(\pi)$ minus the maximum conditional entropy of
+the pair given the label. Couplings of fixed marginals are tight.
+A pointwise convergent subsequence of a minimizing sequence retains
+both marginals, and mutual information is lower semicontinuous
+by taking finite partitions. For any feasible weights, the product
+$f_1(x)f_2(y)$ on each label is a subprobability. Comparing the
+conditional law to it bounds its entropy from above, proving
+the lower bound by every objective in \eqref{eq:dual}.
+
+On finite support consider the maximum conditional entropy at
+arbitrary two marginal laws $u,v$. This is a finite concave
+function of $(u,v)$, by mixing couplings and giving the mixture
+index. At the relative interior point $(\pi,\pi)$ it has a
+supporting affine majorant
+$\sum_x u_x\alpha_x+\sum_y v_y\beta_y$ with equality there.
+For a distribution on a single label this majorant must bound
+its entropy. Applying it to masses proportional to
+$2^{-\alpha_x-\beta_y}$ on that label shows their unnormalized
+sum is at most one. Thus $f_1(x)=2^{-\alpha_x}$,
+$f_2(y)=2^{-\beta_y}$ attain equality. Since every pair product
+is at most one we can rescale reciprocally to make $f_i\le1$.
+
+For finite $D\subseteq\mathcal A$ with mass $v>0$ write $\pi_D$
+for the normalized restriction. Extending a coupling by the identity
+off $D$ gives
+\[
+      g_\lambda(\pi)\le\HH(\pi)-v\big(\HH(\pi_D)-g_\lambda(\pi_D)\big).
+\]
+Extend the finite dual weights by $\pi_x$ off $D$ and divide
+both by $\sqrt{1+2(1-v)}$. Each label is a matching, so the
+additional weight before division is at most $2(1-v)$. The
+extended objective falls short of the last upper bound by
+\[
+               2\sum_{x\notin D}\pi_x\log(1/\pi_x)+\log(1+2(1-v)).
+\]
+This tends to zero on exhaustion. Take a pointwise subsequence
+in $[0,1]$ and use Fatou's lemma on both the matching sums and
+the negative logarithms. The limit attains the maximum and is
+positive at every point of positive mass.
+
+For product distributions take independent couplings for the
+upper bound and products of dual weights for the lower bound.
+For the sum label, if the cost is zero then the first endpoint
+is independent of the label. The two endpoint entropies conditional
+on it agree, so the second endpoint is independent of it as well.
+Any label of positive probability now gives a reflection preserving
+$\pi$. Conversely reflection about a center of symmetry gives
+a constant label.
+\end{proof}
+
+These optimizations can be used conditionally on $\eta$. To see
+measurability, exhaust the lattice by finite boxes. Within each box
+use the normalized positive support, treating a box of zero mass
+by the identity coupling. Rational dual weights rounded down are
+dense for the finite supremum. For couplings take rational tables
+of mass at most one, reduce excessive rows proportionally and then
+excessive columns, and fill the two missing marginals by their
+product divided by the common deficit if positive. These operations
+are measurable and the resulting tables are dense by approximation
+from below. Finite entropy objectives on the finite tables are
+continuous. Extend by the formulas in the proof and take the
+first trial within any fixed positive accuracy of the countable
+optimum. Consequently in \eqref{eq:posterior} one can use
+$\E_\nu g_\lambda(\nu_{A_t\mid\eta})$.
+
+\subsection{Restrictions on samples with small payments}
+Take an exception and a strictly balanced price. For $v\ge0$ let
+\begin{equation}\label{eq:payevent}
+ \mathcal E_v=\{p\cdot(\ell_i)_i\le b C_{\inn}(p)-\alpha(p)v\},
+ \qquad h_x(\eta)=\Prb_\gamma(\mathcal E_v,A_b=x\mid\eta).
+\end{equation}
+Consider any measurable array $\pi_\eta(x,y)\ge0$ whose row
+and column sums are the same numbers $w_x(\eta)\le h_x(\eta)$.
+Suppose that at each $\eta$ the array uses at most $L_*\ge1$
+distinct labels $q'x-p'y$. Then
+\begin{equation}\label{eq:matched}
+             w:=\E_\gamma\sum_x w_x(\eta)
+                 \le C_1\,2^{-c_1(v-\log L_*)}
+\end{equation}
+for positive constants independent of the policy and $b,v,L_*$.
+Indeed if $w>0$, change the law by the density
+$\one_{\mathcal E_v} w_{A_b}(\eta)/(w h_{A_b}(\eta))$, with
+zero at a zero denominator. Its divergence is at most $\log(1/w)$.
+The normalized array is now a coupling of the new conditional
+law, with label entropy at most $\log L_*$. Apply
+\eqref{eq:postprice}. For $\lambda=-1$ and one label this gives
+\begin{equation}\label{eq:reflect}
+   \E_\gamma\sup_z\sum_x\min\{h_x(\eta),h_{z-x}(\eta)\}
+                                     \le C_1\,2^{-c_1v}
+\end{equation}
+by using the smaller mass in both directions. The countable
+supremum can be approached measurably. In \eqref{eq:reflect}
+one must use the selected subprobabilities, since the comparison
+concerns the samples with low payment.
+
+We next show what a saving of positive order requires at each
+of the six sensor orders. In each order take the corresponding
+coefficient and a fixed test \eqref{eq:testcenter}. The centers
+for the six tests can be drawn conditionally independently given
+the same original input, using the Gaussian conditional laws.
+The encoders and their words remain unchanged.
+
+\begin{corollary}\label{cor:sparse}
+Fix $0<\eps<\beta$ and set $v=\beta b$. At each sensor order
+write $\pi_x(\eta)=\Prb_\gamma(A_b=x\mid\eta)$. For all large $b$
+one can choose, measurably in $\eta$, a family of $O_\eps(b)$
+finite nonempty sets $S\subseteq[-b2^b,b2^b]^a\cap\Z^a$ satisfying
+\begin{equation}\label{eq:sparse}
+ \begin{aligned}
+ \pi(S\mid\eta)&\ge 2^{-\eps b},&
+       \max_{x,y\in S}\pi_x(\eta)/\pi_y(\eta)&\le2^{\eps b},\\
+ \max_z|\{(x,y)\in S^2:q'x-p'y=z\}|&\le
+                        2^{-(\beta-\eps)b}|S| .
+ \end{aligned}
+\end{equation}
+Except on a set of absolute probability $O(2^{-c_\eps b})$,
+every sample in $\mathcal E_v$ has its $A_b$ in the corresponding
+union at all six orders. If the design probability of $\mathcal E_v$
+is bounded below by a positive constant, a single set at each
+order suffices on a common subevent of probability bounded away
+from zero, and the mass lower bound there can be taken constant.
+\end{corollary}
+
+
+\begin{proof}
+Fix one order. For a subevent $\mathcal B'\subseteq\mathcal E_v$
+of probability at least $2^{-\kappa b}$, let $\nu$ be the
+conditional law on it. Its marginal on the variables of this
+test has divergence at most $\kappa b$. By \eqref{eq:postprice}
+and Proposition~\ref{prop:dual},
+\[
+                 \E_\nu g_\lambda(\nu_{A_b\mid\eta})
+                            \ge(\beta-C\kappa)b-O(1).
+\]
+Take $0<10\sigma<\eps$ and then $\kappa<\sigma/4$ sufficiently
+small. Choose measurable dual weights within one bit of the
+optimum at the new posterior, denoted $\nu_x$ given $\eta$.
+Then
+\[
+    T_*=\log\frac{f_1(A_b)f_2(A_b)}{\nu_{A_b}}
+         \le -\log\nu_{A_b},\qquad \E_\nu T_*\ge(\beta-\sigma)b
+\]
+for all large $b$.
+
+The contribution to $\E_\nu[-\log\nu_{A_b}]$ from points outside
+the stated box or with $-\log\nu_{A_b}>(a+1)b$ is $o(1)$,
+uniformly in the subevent. Inside the box this follows by summing
+at most $O((b2^b)^a)$ terms each at most
+$(a+1)b2^{-(a+1)b}$. Outside the box, the Gaussian tail even
+after multiplication by $2^{\kappa b}$ is $O(2^{-c b^2})$ for
+some $c>0$. Compare the conditional masses there to trial masses
+proportional to $(1+\|x\|)^{-a-1}$ on the lattice. This costs
+at most the binary entropy of the outside probability plus the
+outside expectation of $O(1+b+\log(1+\|X\|))$, also $o(1)$.
+Consequently a fixed positive fraction under $\nu$ is in the
+box with
+\[
+          T_*\ge(\beta-2\sigma)b,\qquad
+                      -\log\nu_{A_b}\le(a+1)b .
+\]
+If the expectation bound precludes such a subevent altogether,
+the exceptional probability assertion already holds.
+
+On a still positive fraction we may require
+$|\log(\nu_{A_b}/\pi_{A_b})|\le\sigma b$. Indeed the likelihood
+ratio is
+$\Prb_\gamma(\mathcal B'\mid A_b,\eta)/\Prb_\gamma(\mathcal B'\mid\eta)$.
+The probability under $\nu$ of denominator below $2^{-\sigma b}$
+is at most $2^{-(\sigma-\kappa)b}$. The opposite tail of the
+ratio costs at most $2^{-\sigma b}$ by integration.
+
+At each $\eta$ group the retained grid points according to
+$-\log f_1,-\log f_2,-\log\nu_x$ in intervals of width $\sigma b$.
+All three range from $0$ to $(a+1)b$, so the number of groups
+is bounded. Choose one of largest conditional $\nu$-mass, using
+a fixed order for ties. Discard choices of mass below a sufficiently
+small fixed $c_2>0$. The resulting sets still cover a fixed
+positive fraction under $\nu$. On each such $S$ the design mass
+is at least $c_2 2^{-\sigma b}$ and its point masses vary by
+a factor at most $2^{3\sigma b}$. Moreover, for $x,y\in S$,
+\[
+ f_1(x)f_2(y)\ge 2^{-\sigma b} f_1(x)f_2(x)
+                    \ge c_2\,2^{(\beta-4\sigma)b}/|S| .
+\]
+Now \eqref{eq:dual} gives \eqref{eq:sparse}.
+
+Starting with $\mathcal E_v$, remove the covered part and apply
+the construction to the remainder. Its probability falls below
+$2^{-\kappa b}$ in $O_\eps(b)$ steps. A union bound covers the
+six orders. For a positive probability lower bound, keep the
+covered part instead and repeat on it for the next order. There
+are only six steps. At each step the likelihood ratio comparison
+can use a sufficiently large constant factor since the conditioning
+probability has a fixed lower bound. This gives constant design
+mass for the chosen sets.
+\end{proof}
+
+For example, if the expected price is at most
+$b C_{\inn}(p)-\alpha(p)\beta_0 b$ for $\beta_0>\beta$, the
+event in Corollary~\ref{cor:sparse} has probability bounded below
+by nonnegativity of the payments. Counting possible labels in
+the box of \eqref{eq:sparse} also gives
+\[
+        2^{(\beta-\eps)b}\le |S|\le
+                        C(b2^b)^a 2^{-(\beta-\eps)b}.
+\]
+The sets are properties of the conditional laws. Their selection
+does not have to be possible at the encoders.
+
+
+\subsection{A geometric obstruction at just one sensor}
+The coupling also gives a condition directly on the encoder.
+The other two encoders and the decoder remain arbitrary.
+
+\begin{corollary}\label{cor:convex}
+Suppose at one sensor each word cell at fixed seed is a union
+of at most $K_b\ge1$ convex Borel sets, with a measurable choice
+of these sets. The condition may hold up to marginal null sets
+for almost every seed. For any fixed noncoordinate real coefficient
+in the corresponding order,
+\begin{equation}\label{eq:convex}
+               \sum_i R_i\ge b(k+\tau+\mu)-2\log K_b-O(1).
+\end{equation}
+Suppose $\log K_b=o(b)$. At a rational exception the restriction
+precludes any leading improvement on $\cP_{\inn}$. At a strictly
+dominant irrational point it precludes attaining the outer total.
+For a pure $\cH_\lambda^s$, the optimal leading cost under the
+restriction at every price is $s$ times the sum of the two
+smallest prices.
+\end{corollary}
+
+\begin{proof}
+Take the specified sensor first, expose the seeds as described
+after Theorem~\ref{th:posterior}, and set $t=b$. Partition the
+first column of \eqref{eq:test} by its unit cube index $z$.
+The index has bounded entropy. Given the center, seeds, first
+word and cube, the column has its standard Gaussian density
+restricted to a union of at most $K_b$ bounded convex sets by
+affine inverse image. Null exceptions remain null by integration.
+Partition this union by the first containing set, calling that
+index $I$. Couple two independent samples within the same part,
+averaging over the conditional law of $(z,I)$ given the enlarged
+$\eta$. This gives an admissible coupling on the grid using its
+conditional table given the first endpoint. Although the two
+samples share the part index, we use only their joint grid law
+given $\eta$ to draw the second endpoint in Theorem~\ref{th:posterior}.
+The cost is at most
+\[
+ \HH(z,I\mid\eta)+\mi(A_b;B\mid\eta,z,I).
+\]
+The first term is at most $\log K_b+O(1)$.
+
+Here are the volume estimates for the second. Work in a part
+of positive probability and write $K'$ for the untrimmed convex
+set inside its cube, $V'$ for its projection on $X$ and $\theta$
+for the Gaussian mass fraction of $K'$ retained in the part.
+The density of $X$ on this part is bounded above by
+\[
+                     2^{O(1+\|z\|)}/(\theta\,|V'|),
+\]
+where $|\cdot|$ denotes volume. Indeed the Gaussian density ratio
+on the cube is at most $2^{O(1+\|z\|)}$. For uniform volume on
+$K'$ any fiber of volume $w$ gives fibers of volume at least
+$2^{-\dim(\text{fiber})}w$ on the half-sized copy of $V'$ toward
+its base point, by convexity. Integration gives the asserted bound.
+
+Set $\delta'=2^{-b}$, $Q'=[-1,1]^a$ and $D'=V'+\delta'Q'$.
+For every $z'$ one has
+\[
+    |V'\cap(z'-\delta'Q')|\,|D'|\le 4^a |V'|\,|\delta'Q'| .
+\]
+Indeed the intersection volume as a function of the translation
+is at least $2^{-a}$ times its value at $z'$ on $(z'+D')/2$,
+again by convexity. Its integral is $|V'|\,|\delta'Q'|$.
+The largest mass in a grid cell is consequently at most
+$2^{O(1+\|z\|)}(\delta')^a/(\theta |D'|)$. In particular
+\[
+        \HH(A_b\mid\text{part})\ge
+             \log\big(|D'|/(\delta')^a\big)+\log\theta-O(1+\|z\|).
+\]
+
+The label in \eqref{eq:label} has at most
+$C |D'|/(\delta')^a$ possible values on this part. Indeed the
+disjoint cubes of side $\delta'$ at the scaled labels lie in a
+translate of a fixed multiple of $D'-D'$, by the formula for the
+label and rounding. The volume of $D'-D'$ is at most $C_a |D'|$.
+For this last fact take a simplex of maximum volume in the closure
+of $D'$. In its affine coordinates every barycentric coefficient
+has absolute value at most one, by replacing a vertex, so the
+claim follows by comparison with a fixed box. Given $A_b,B$,
+the other endpoint has only a bounded list of values since
+$\lambda\ne0$. Thus within the part $\HH(B\mid A_b,\text{part})\ge
+\HH(A_b\mid\text{part})-O(1)$ by independence. The conditional
+information there is at most $-\log\theta+O(1+\|z\|)$.
+The zero-dimensional case has zero cost directly.
+
+On each cube the untrimmed masses total at most $K_b$ times the
+union mass. Hence the average of $-\log\theta$ with the trimmed
+mass weights is at most $\log K_b$ by Jensen's inequality.
+The cube index has bounded first moment. This proves
+\eqref{eq:convex} by \eqref{eq:posterior}. For the pure system
+one has $\mu=k=s$, $\tau=0$, and all pair lower bounds are $s$.
+With the total bound $2s$ these give the asserted minimum.
+Sending two cheapest readings by ordinary box quantization
+achieves it with convex cells and bounded overhead.
+\end{proof}
+

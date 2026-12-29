@@ -1,0 +1,562 @@
+\section{Joint coding and the dependence on prices}\label{sec:separation}
+
+We now construct mean squared error codes that improve on the
+inner total in large dimension, including at the harmonic coefficient.
+Throughout this section there is a rational exception.
+The number of scalar summands $r$ available for the construction
+can greatly exceed the number $h$ accounting for the gap between
+the two polyhedra. We use all $r$ summands at fine precision.
+This will also show that no uniform bound on algebraic complexity
+is possible for the price functions.
+
+\subsection{Moving digits between scalar coordinates}
+Write $\lambda=v/u$ with coprime integers $u>0,v$ and use
+the rescaled scalar target $ux'+vy'$. A bounded version of
+the coding problem has readings $a_1,a_2,a_3\in[-1,1]^r$,
+demand $ua_1+va_2$ and discrepancy $a_1+a_2-a_3$ available
+at the decoder. We use this version only on digits whose
+discrepancy the original decoder can calculate.
+
+\begin{lemma}\label{lem:pack}
+Suppose that for every law on these bounded readings, deterministic
+mean squared error codes are available at all large precisions
+$B'$ with separate lengths at most
+$r L_i B'+o(B')$ and root mean squared error $O(2^{-B'})$,
+uniformly over the laws. The codes may depend on the law.
+Then for each $p\ge0$ the original model admits an all-precision
+budget $a\in\cR$ satisfying
+\begin{equation}\label{eq:pack}
+ p\cdot a\le C_{\inn}(p)-
+            h\left(\textstyle\sum_i p_i-\max_i p_i-\sum_i p_iL_i\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split off the $r$ scalar summands of Proposition~\ref{prop:factor},
+with readings $x',y',x'+y'$. Putting back $s'=r-h$ summands
+gives the remainder with polyhedron $\cP'$ in
+Corollary~\ref{cor:split}. We use $s'$ positions of coarse
+digits to fill these $s'$ summands, and $h$ positions of fine
+digits for the bounded code.
+
+Fix an integer $D'>|u|+|v|+1$ and take a large integer radix $M'$
+coprime to $D'$. For each scalar entry $w$ transmit $\lfloor w\rfloor$
+and the residues $\lfloor (M')^j w\rfloor\bmod D'$ for
+$1\le j\le s'$, at bounded expected cost. Thus the decoder knows
+all the carries
+\[
+ c_{ij}=\lfloor(M')^j(x'_i+y'_i)\rfloor
+          -\lfloor(M')^jx'_i\rfloor-\lfloor(M')^jy'_i\rfloor
+               \in\{0,1\}\qquad(0\le j\le s')
+\]
+and all digits
+$d_j(w)=\lfloor(M')^j w\rfloor-M'\lfloor(M')^{j-1}w\rfloor$
+modulo $D'$.
+
+For each $j=1,\ldots,s'$ we put the $j$th digits of the $r$
+coordinates into one number
+\[
+    V_j(x')=\sum_{i=1}^r(M')^{-i}d_j(x'_i),
+\]
+and likewise at the other two sensors. The decoder knows
+\[
+  V_j(x'+y')-V_j(x')-V_j(y')
+       =\sum_{i=1}^r (M')^{-i}(c_{ij}-M' c_{i,j-1}).
+\]
+We give these triples together with the unsplit readings to the
+remainder code at scale $C(M')^r$, with a fixed minimum-price
+budget of $\cP'$. The real rank construction
+applies on this remainder, since no point is strictly dominant.
+For the $j$th triple, subtracting the known difference from
+the third reading alone would restore the support and leave
+the packed demand unchanged. This changes the sum in $P$ of
+\eqref{eq:graph} by a vector known at the decoder. Hence the
+decoder can use \eqref{eq:separate}--\eqref{eq:prefix} on the
+shifted inputs, since two tuples with the same shifts and words
+have supported difference.
+The expected lengths still obey \eqref{eq:prefix}, by bounded
+first moments and the use of the actual marginal laws in the
+covering step.
+
+For sufficiently large fixed $C$ this recovers
+$uV_j(x')+vV_j(y')$ exactly since it belongs to $(M')^{-r}\Z$.
+Multiplying by $(M')^r$ gives the last digit combination
+$ud_j(x'_r)+vd_j(y'_r)$ modulo $M'$. Its residue modulo $D'$
+is already known. The possible interval has width less than
+$M'D'$, so the combination is unique by coprimality.
+We subtract it and divide by $M'$ to recover the previous
+combination, continuing down to $i=1$. Together with the floors
+sent initially, this recovers
+$u\lfloor(M')^{s'}x'\rfloor+v\lfloor(M')^{s'}y'\rfloor$,
+also when $s'=0$.
+
+Finally the fractional parts at scale $(M')^{s'}$ have
+discrepancy $(c_{i,s'})_i$. Apply the bounded code at
+$B'=h\log M'$ and rescale by $(M')^{-s'}$. The total root
+mean squared error is $O((M')^{-r})$, including the unsplit
+target. The reports concatenate in prefix order. Dividing
+lengths by $r\log M'$, the budget is the fixed remainder budget
+plus $(h L_i)_i$. The scalar inner price per copy in
+\eqref{eq:split} is $\sum_i p_i-\max_i p_i$. This proves
+\eqref{eq:pack}, taking at every precision the next admissible
+$M'$ with $r\log M'\ge b+C'$ for a fixed sufficiently large
+$C'$. Its excess in precision is bounded since gaps between
+admissible radices are bounded.
+\end{proof}
+
+
+\subsection{Real projections of finite alphabets}
+The proof of \cite[Theorem~14.1, pp.~114--115]{Singular} uses
+the coding criterion of \cite[Theorem~14.3]{Singular} with a
+parity test on digits in base $2^{16}$ and a ternary sum.
+Here we project finite sets of strings by a common real matrix
+and use a ternary measurement when the projected sum leaves
+an ambiguity. We bound each of the three rates for every input
+law in the bounded problem of Lemma~\ref{lem:pack}. The parameter
+$n$ indexes digits of one sample.
+
+Take three fixed finite sets of distinct integers and independent
+letters $w_i$ in them with positive rational probabilities on their
+supports. Set
+\begin{equation}\label{eq:letters2}
+       S=w_1+w_2-w_3,\qquad T'=uw_1+vw_2,\qquad H_i'=\HH(w_i).
+\end{equation}
+For each sensor use either all strings of length $n$ of the
+prescribed empirical distribution, or, for uniform probabilities,
+the full product. Denote these sets by $\mathcal W_i$. We take
+$n$ through multiples of the denominators.
+Then $\log|\mathcal W_i|=n H_i'+O(\log n)$ by the multinomial
+formula. Uniform strings in these sets have the distribution of
+independent letters conditioned on the specified counts when
+imposed. This conditioning costs only a polynomial factor in
+probability, by Stirling's bounds.
+
+In the applications either $T'$ is determined by $S$, or we
+recover an auxiliary $D'$ taking three consecutive integer values
+such that $S,D'$ determine $T'$. In the latter case $D'$ is a
+sum or difference of two local integer functions. Each of the
+two corresponding sensors sends a linear measurement of its
+function string modulo three. The matrix is common to both,
+so its product with the desired string is known. This use of
+a common linear code for a function is related to the modulo-two
+construction of K\"orner and Marton \cite{KM}.
+
+\begin{lemma}\label{lem:score}
+Choose $g>\max_i H_i'$, and a rate $R>0$ for each of the two
+measurements if used. Otherwise take $R=0$. Write $R_i'$ for
+the measurement rate paid at sensor $i$, zero if unused.
+For $0<\beta\le1$ let
+\[
+  L_S(\beta)=\beta^{-1}\log\E\,\Prb(S)^{-\beta},\qquad
+  L_D(\beta)=\beta^{-1}\log\E\,\Prb(D'\mid S)^{-\beta},
+\]
+where each mass is evaluated at the sampled letters. If
+\begin{equation}\label{eq:exponents}
+ \beta_1(g-L_S(\beta_1))>2g/r,\qquad
+              \beta_2(R-L_D(\beta_2))>2g/r
+\end{equation}
+for some $0<\beta_1,\beta_2\le1$, omitting the second test when
+unused, the hypothesis of Lemma~\ref{lem:pack} holds with
+\begin{equation}\label{eq:letterrates}
+                 L_i=1-(H_i'-R_i')/g .
+\end{equation}
+In each expectation one may multiply the integrand by any
+positive function of the letters whose product over the $n$
+positions is one on the chosen sets.
+\end{lemma}
+
+\begin{proof}
+We first choose random translations, then analyze the probability
+of decoding the needed integer combination. All randomness will
+be fixed at design time.
+
+\pa{Step 1. The translation lists}
+Set $N_*=\lceil 2^{ng/r}\rceil$. Choose a real $r$ by $n$ matrix
+$G_*$ with independent entries uniform on
+$[-N_*/n^3,N_*/n^3]$. For any nonzero integer vector $z$ and
+fixed $C$,
+\begin{equation}\label{eq:probmat}
+      \Prb\{\|G_*z\|_\infty\le C\}\le n^{O(1)}2^{-ng}
+\end{equation}
+by conditioning on all but one column. For a string $w_i^n$
+use its rounded offset $[G_*w_i^n]$ in $[-N_*,N_*]^r$, for all
+large $n$. The expected number of pairs colliding at a sensor
+is $o(|\mathcal W_i|)$ by \eqref{eq:probmat} since $g>H_i'$.
+With probability tending to one all rounded images therefore
+have size $M_i'\ge|\mathcal W_i|/2$. Keep one representative
+per image point.
+
+Conditional on such a matrix take independent lists at the sensors
+of $\lceil n^2(4N_*+1)^r/M_i'\rceil$ independent uniform integer
+translations in $[-2N_*,2N_*]^r$. The sensor sends the index of
+the first translation $A_i'$ with
+\[
+                 \lfloor N_*a_i\rfloor=A_i'+[G_*w_i^n].
+\]
+The index costs $n(g-H_i')+O(\log n)$ bits in fixed width,
+where $r$ is fixed as $n$ increases.
+A specified grid point is missed with probability at most
+$\exp(-n^2)$, so complete coverage at all sensors has probability
+tending to one by a union bound over the grid.
+
+For fixed readings and matrix the offset at the first hit,
+conditional on a hit, is uniform on the image. Thus on the large
+image event, counting only three hits, the subprobability of
+any triple of representative strings is bounded by eight times
+the product of the uniform probabilities on $\mathcal W_i$.
+This comparison is made before conditioning on complete coverage.
+It allows us to bound the mean failure probability using independent
+uniform strings and an independent projection matrix.
+
+\pa{Step 2. Decoding the sums}
+Rounding to nearest integers in $[\,\cdot\,]$ and taking the
+floors of the scaled readings imply
+\[
+     y_*=N_*(a_1+a_2-a_3)-(A_1'+A_2'-A_3'),\qquad
+                         \|y_*-G_*S^n\|_\infty\le5 .
+\]
+Among possible strings passing this test choose one of highest
+product mass for the letter $S$, resolving ties by a fixed order.
+For fixed $S^n$, a rival of mass at least its mass must be one
+of at most
+$\prod_{j=1}^n\Prb(S_j)^{-1}$ strings. For a different string
+$S^{\prime n}$ to pass requires
+$\|G_*(S^n-S^{\prime n})\|_\infty\le10$. This necessary condition
+depends only on the strings and the matrix. Use the union bound
+with \eqref{eq:probmat}, capped at one, and then
+$\min(1,x)\le x^{\beta_1}$. Averaging over strings as justified
+in Step 1 gives the failure bound
+\[
+                         n^{O(1)}2^{-n\beta_1(g-L_S(\beta_1))}.
+\]
+In passing from prescribed counts to the independent letter
+expectation we may insert the indicated multiplicative weight,
+since it has product one before removing the count constraint.
+
+When needed, use $\lceil nR/\log 3\rceil$ independent uniform
+rows over $\F_3$ for the two measurements, independently of the
+other design choices. With $S^n$ correct, maximize the product
+conditional mass for $D'$ subject to the measured residue.
+Distinct feasible strings differ modulo three, so a given false
+string passes with probability at most $2^{-nR}$. Testing rivals
+at the true $S^n$ without conditioning on first-stage success
+gives the same calculation with bound
+$n^{O(1)}2^{-n\beta_2(R-L_D(\beta_2))}$. Each measurement costs
+$nR+O(1)$ bits. Both reports and translations use nonempty
+fixed-length words, padding if necessary.
+
+Correct recovery gives the estimate
+$(uA_1'+vA_2'+G_*T^{\prime n})/N_*$ to error $O(N_*^{-1})$.
+We clip the estimate to the bounded target box. The probability estimates and
+\eqref{eq:exponents} bound the mean squared error on the event
+of large images and complete coverage by $O(N_*^{-2})$ after
+averaging over designs. This event has probability tending to
+one, so some fixed design has that error bound for the given
+input law. The constants are uniform in the law. Choosing the
+next admissible $n$ with $\log N_*\ge B'$ gives
+$\log N_*=B'+O(1)$ and the rates \eqref{eq:letterrates}.
+\end{proof}
+
+
+\subsection{Savings with one cheap sensor}
+We return to the prices $p_i=z$, $p_j=p_l=1$ of
+\eqref{eq:flat}. The distinction between $t=0$ and $t>0$
+in \eqref{eq:depth} has operational consequences.
+
+\begin{theorem}\label{th:cheap}
+Fix a rational noncoordinate coefficient and an order with $t>0$.
+For each fixed $0<z\le1$ there are $\delta_z>0$ and $r_z<\infty$
+such that every exceptional system at that coefficient with
+$r\ge r_z$ has an all-precision mean squared error budget $a$
+with
+\[
+                    p(z)\cdot a\le C_{\inn}(p(z))-h\delta_z .
+\]
+The constants can be chosen independently of the coefficient.
+\end{theorem}
+
+\begin{proof}
+Use independent bits $B_1,B_2,B_3$ with probabilities of one
+equal to $\rho$ at $i$ and $1-q$ at the other two sensors.
+Take offset letters
+\[
+         (w_1,w_2,w_3)=(-vB_1,uB_2,(u-v)B_3).
+\]
+Then $S=\sum_l c_lB_l$ with $c=(-v,u,v-u)$, and
+$T'=uv(B_2-B_1)$. The eight patterns have outputs zero twice
+and $\pm c_l$ once each, counted with multiplicities.
+The entropy lost by combining the two constant patterns is
+\begin{equation}\label{eq:Jbits}
+ J'=(a'+b')H_2(a'/(a'+b')),\qquad
+       a'=(1-\rho)q^2,\quad b'=\rho(1-q)^2 ,
+\end{equation}
+where $H_2$ is binary entropy. Both constant patterns have
+$T'=0$.
+
+For a nonharmonic coefficient the three absolute coefficients
+are distinct, so $S$ gives $T'$ and we put $A'=0$. For the
+harmonic case take $\lambda=-1$ and $i=1$ by symmetry, as
+$t>0$ excludes the distinguished sensor. Now $c=(1,1,-2)$.
+The ambiguity at $S=\pm1$ can be resolved by the two measurements
+at sensors $1,2$ of Lemma~\ref{lem:score} for $D'=B_1-B_2$.
+Writing $m'=(1-\rho)(1-q)+\rho q$, its conditional entropy is
+\[
+                  A'=\HH(D'\mid S)=m'H_2(\rho q/m').
+\]
+Indeed the ambiguity occurs when $B_1\ne B_2$, and the sign of
+$S$ in this case specifies $B_3$. In both cases
+$\HH(S)=\sum_l H_l'-J'-A'$.
+
+Conditioning on all letters but one shows
+$\HH(S)\ge\max_l H_l'$. By differentiation at zero the two
+moment expressions in Lemma~\ref{lem:score} tend to
+$\HH(S)$ and $A'$ as their arguments decrease to zero.
+Thus for any fixed $g>\HH(S)$ and, if needed, $R>A'$, the
+code works for all sufficiently large $r$. Taking $g,R$ down
+to their respective thresholds, the saving per $h$ in
+\eqref{eq:pack} tends to
+\begin{equation}\label{eq:margin}
+                \frac{J'-(1-z)H_2(\rho)-z A'}{\HH(S)} .
+\end{equation}
+Here the two measurements when used have combined price $1+z$.
+
+Take $\rho=2^{-l'}$, $q=1/l'$ for a large positive integer $l'$.
+Then
+\[
+ H_2(\rho)\sim \rho l',\qquad J'\sim\rho l',\qquad
+                             A'=o(\rho l').
+\]
+These follow directly from $H_2(x)=x\log(1/x)+O(x)$ at zero
+and $b'/a'\to0$ in \eqref{eq:Jbits}. The numerator in
+\eqref{eq:margin} is therefore asymptotic to $z\rho l'$.
+For fixed $z$ choose $l'$ and then $g,R$ with positive margin.
+There are only the two coincidence patterns just considered.
+The information densities in Lemma~\ref{lem:score} depend on
+these patterns and the bit probabilities, so a common rank
+threshold and positive margin suffice.
+\end{proof}
+
+Taking $z=1$ gives a strict saving for sufficiently large $r$.
+For every fixed $0<z\le1/2$, the inner price can remain exact
+at arbitrarily large splitting rank only for a harmonic coefficient
+with the distinguished sensor cheapest. In that case it is exact
+at every rank by \eqref{eq:cones}.
+
+
+\subsection{An explicit rank bound for the harmonic coefficient}
+Here is a finite choice for use in examples, without an optimization
+of the rank threshold. At $\lambda=-1$ take
+\[
+    w_1=B_1,\quad w_2=-B_2,\quad w_3=-2W,\qquad
+              S=B_1-B_2+2W,\quad D'=T'=B_1+B_2 .
+\]
+The two independent bits each have probability $p'=1/10$ of one.
+Use the exact counts for both. The independent $W$ is uniform on
+$0,\ldots,M'-1$ with $M'=16$, using the full product.
+Write $e'=p'(1-p')$, $a'=1-2e'$. Use
+\[
+      \beta_1=1/2,\quad \beta_2=1/10,\quad
+      z_1=1/2,\quad z_2=19/20,\quad g=4.718,\quad R=0.108.
+\]
+In the two moment bounds multiply by $z_i^{B_1+B_2-2p'}$ for
+$i=1,2$, respectively. The two modified expectations are
+\begin{equation}\label{eq:witness}
+\begin{aligned}
+ E_S={}&z_1^{-2p'}\bigg[
+ ((1-p')^2+(p'z_1)^2)(M'/a')^{\beta_1}\\
+ &\hspace{3em}+2e'z_1\left(
+     \frac{(M'/e')^{\beta_1}}{M'}+
+     \left(1-\frac1{M'}\right)(M'/(2e'))^{\beta_1}\right)\bigg],\\
+ E_D={}&z_2^{-2p'}\big[
+    (p'^2)^{1-\beta_2}(a')^{\beta_2} z_2^2
+     +((1-p')^2)^{1-\beta_2}(a')^{\beta_2}+2e'z_2\big].
+\end{aligned}
+\end{equation}
+In fact an even $S$ has mass $a'/M'$ and leaves two possibilities
+for $D'$. An odd $S$ determines $D'$ and has mass $2e'/M'$
+except at the two endpoints of mass $e'/M'$.
+The inequalities needed are
+\begin{equation}\label{eq:exactcert}
+       E_S^{1000}<2^{2357},\qquad E_D^{10000}<2^{91},\qquad
+                              4+2H_2(p')>4.937 .
+\end{equation}
+For a direct integer check replace each positive rational power
+$x^{a/b'}$ in \eqref{eq:witness} by
+$10^{-12}\min\{m'\in\Z_{\ge0}:(m')^{b'}\ge10^{12b'}x^a\}$
+before testing the first two inequalities. The third is equivalent
+to $(10^{10}/9^9)^{200}>2^{937}$. The supplied exact check
+\texttt{tests/witness.py} also enumerates the one-letter masses.
+
+Thus $L_S<4.714$, $L_D<0.091$ for the modified moments.
+Both exponents in \eqref{eq:exponents} exceed $2g/6000$ and
+$g+2R<4+2H_2(p')$. By \eqref{eq:letterrates},
+$\sum_i L_i<2$. Consequently $r\ge6000$ is one explicit
+sufficient condition for a strict saving at unit prices, proving
+Theorem~\ref{th:threshold}(3). The saving divided by $h$ exceeds
+$3/4718$ since $4.937-g-2R=0.003$.
+
+
+\subsection{Equal bounds on the same observations}
+The following two targets show why the decision at a harmonic
+exception needs more data than the inequalities in
+Table~\ref{tab:rows}. They even have the same target dimension.
+Take $1\le H\le8$, $R\ge6000$, $L'=R-H$, and $n=H+2L'$.
+Let $X,Y'$ be $n$-vectors and $A_1,A_2,A_3$ be $L'$-vectors.
+Use a nonsingular centered joint Gaussian law, for instance
+independent standard coordinates. Both problems have readings
+\[
+                    (X,A_1),\quad(Y',A_2),\quad(X+Y',A_3).
+\]
+Use blocks $0,-,+$ of sizes $H,L',L'$, and set
+$\Gamma'=\diag(-I_H,-I_{L'},3I_{L'})$ and $T'=X+\Gamma'Y'$.
+Compare the two demands
+\begin{equation}\label{eq:twins}
+ \begin{aligned}
+    F_{\rm I}&=(T',A_1,A_2,A_3),\\
+    F_{\rm II}&=(T',Y'_- -Y'_+,A_1-A_3,A_2-A_3).
+ \end{aligned}
+\end{equation}
+
+For both, $k=n+3L'$ and the single and pair cut ranks are $L'$
+and $n+2L'$. Indeed when one reading is zero the remaining free
+nonprivate parameter is mapped injectively into $T'$, since
+$\Gamma'$ and $I-\Gamma'$ are invertible. The private changes
+at any two sensors are independent as target directions. Thus
+$\tau=0$ and the $S_i$ have pairwise zero intersections.
+
+We compute $C,J,A$ at $\lambda=-1$ by separating the nonprivate
+and private target coordinates. In the nonprivate part the
+coefficient relation for I is the graph of $\Gamma'$. For II
+its pairs are
+\[
+                 ((z,0),(\Gamma'z,z_- -z_+)),\qquad z\in\R^n .
+\]
+This follows from the common scalar multipliers of a cycle map
+in the proof of Theorem~\ref{th:simulation}. In either case
+$J=0$ on this part. For I the three pair spaces are full and
+$A$ has dimension $R$. For II a vector in $C$ has form $(z,0)$
+and must satisfy
+\[
+          -z_- -z_+/3=0,\qquad z_-/2+z_+/2=0
+\]
+by the other two pair spaces, using $\Gamma'^{-1}$ and
+$(I-\Gamma')^{-1}$, respectively. Hence $C=A$ on this part
+and has dimension $H$.
+
+In the private part $K=K_0$ and $J=0$ in both cases, since
+the $S_i$ have pairwise zero intersections. For I both $C$ and $A$ are
+zero here. For II all three pair spaces are the entire private
+target of dimension $2L'$, and
+$\cD=\{((w,0),(0,w),(-w,-w)):w\in\R^{L'}\}$ in private
+target coordinates. Consequently $A=L_0$ on this part, of
+dimension $L'$, by solving $(z,-z)\in K_0$.
+
+In total both systems have $c=n$, $f=0$, $\mu=R$ and $h=H$.
+For each $i$ the two incident pair spaces together span the full
+target, so their intersection has dimension $n+L'$.
+By the comparison of the two $211$ terms in the proof of
+Corollary~\ref{cor:split}, writing $a_i'=a_i-L'$, the common
+outer polyhedron is
+\[
+                    a_i'\ge0,\qquad a_i'+a_j'\ge n\quad(i\ne j).
+\]
+The common inner polyhedron adds only $\sum_i a_i'\ge2n-L'$.
+For II we found $m_0=j_0=H$, so all four regions equal that
+inner polyhedron by Theorem~\ref{th:threshold}(2). For I the
+first two blocks split off $R$ scalar cycles and $r=R$, so
+both mean squared error regions strictly contain it. The
+uniform regions coincide for the two targets. In particular,
+even with $H=1$ the mean squared error decision differs.
+
+There is also strict subadditivity. In I take independent blocks,
+separate the $H$ harmonic coordinates, and keep the other
+coordinates together. The first system has exact inner cost by
+the low-dimensional converse. The remainder has no exception
+by Corollary~\ref{cor:split}. Their unit prices add to the inner
+total in \eqref{eq:twins}, which the combined system strictly
+improves. This explains why achievability on summands alone
+does not determine the optimum.
+
+
+\subsection{No bound on the algebraic degree of prices}
+We finish the comparison of prices near $z=0$. By
+\eqref{eq:flat} the normalized improvement tends to zero
+faster than any power of $z$. By Theorem~\ref{th:cheap}, for
+each fixed positive $z$ the same improvement stays positive
+uniformly as $r$ increases. A compactness argument turns these
+two facts into a restriction on any exact description of the prices.
+
+\begin{theorem}\label{th:degree}
+Fix a rational noncoordinate coefficient and an order with
+$t>0$ in \eqref{eq:depth}. For a model with this exception,
+let $C(z)$ denote any of the following costs at $p(z)$.
+\begin{itemize}
+\item the infimum of the linear price over $\cR$ or $\cR_{\seq}$,
+\item $c^-(p(z))$ or $c^+(p(z))$.
+\end{itemize}
+For every integer $D\ge1$ there exists $r_D$ such that, whenever
+$r\ge r_D$, none of these graphs on $0<z\le1$ satisfies any
+nonzero real polynomial equation of total degree $\le D$.
+The same holds for $L_b(p(z))/b$ at every sufficiently large
+$b$ in each such model. These conclusions apply even with
+$h=1$ fixed.
+\end{theorem}
+
+\begin{proof}
+On this interval $C_{\inn}(p(z))$ is affine by \eqref{eq:price}.
+Subtract $C(z)$ from it and divide by $h$, calling the result
+$G(z)$. This invertible affine change of the two graph coordinates
+preserves the degree question. All four choices satisfy, for
+sufficiently small fixed $z>0$,
+\begin{equation}\label{eq:twobounds}
+               \delta_z\le G(z)\le \exp(-\gamma_0 z^{-1/t})
+                         \qquad(r\ge r_z).
+\end{equation}
+Indeed the budget of Theorem~\ref{th:cheap} bounds all four costs
+from above. The lower limiting price bounds them from below by the definitions.
+Indeed $c^-(p(z))$ even equals the infimum over $\cR_{\seq}$.
+Positivity of all prices bounds each normalized length on an
+asymptotically minimizing sequence, and any convergent subsequence
+realizes its limit as a budget. For the finite-precision function the same
+bounds hold with $\delta_z/2$ and $\gamma_0/2$ for sufficiently
+large $b$ at any fixed finite list of these prices.
+
+Suppose graphs of degree at most $D$ in the stated sense exist
+for arbitrarily large $r$. Choose a sequence $z_l\downarrow0$
+in the indicated range. At step $n$ choose a counterexample
+with $r\ge\max_{l\le n}r_{z_l}$, and in the finite-precision
+case also take a violating precision large enough for the
+relaxed bounds at the first $n$ points. This last choice is
+possible under failure of eventual exclusion. Normalize the
+coefficient vector of each polynomial to Euclidean norm one.
+Pass to a subsequence on which the vectors converge and the
+values of $G$ at every $z_l$ converge. The nonzero limiting
+polynomial $P$ vanishes at $(z_l,y_l)$, with
+\[
+                  0<y_l\le\exp(-\gamma_0 z_l^{-1/t}/2).
+\]
+Remove all factors of the second variable. The resulting
+polynomial $P_0'$ still vanishes at these points and
+$P_0'(z,0)$ is a nonzero univariate polynomial. Yet
+$|P_0'(z_l,0)|=O(y_l)$, impossible by its first nonzero
+coefficient at zero.
+
+For existence at fixed $h=1$ take $r$ copies of the specified
+scalar cycle and $r-1$ copies at a different noncoordinate
+coefficient, with separate demands. Then $c=2r-1$, $f=0$,
+$\mu=r$ and the splitting rank is $r$ by
+Proposition~\ref{prop:factor}.
+\end{proof}
+
+In particular no uniformly bounded number of affine functions
+can give these prices by taking their minimum. Otherwise the
+product of the corresponding affine equations would vanish
+on each graph. More generally a description of the graph by a
+Boolean combination of boundedly many polynomial sign tests of
+bounded degree is impossible. After deleting identically zero
+tests, at every point of the graph at least one test must vanish,
+since the graph has empty interior. Again take the product.
+The theorem concerns a family in increasing dimension. It does
+not decide whether a particular fixed model has a polyhedral
+region.
+

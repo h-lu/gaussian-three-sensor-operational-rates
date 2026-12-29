@@ -1,0 +1,5 @@
+# Python packages for the exact matrix and PDF checks in the recorded environment.
+# The LaTeX build, integer certificate and finite identity tests do not require them.
+sympy==1.14.0
+pypdf==6.18.0
+Pillow==12.3.0

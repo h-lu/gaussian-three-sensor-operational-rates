@@ -1,0 +1,398 @@
+\section{The harmonic coefficient and mean squared error}\label{sec:harmonic}
+
+At a harmonic exception we take an order for which the scalar
+target is a difference. Given two inputs, we exchange the readings
+of sensor 2 between them. The resulting sums can agree while the
+two new targets are far apart. This is the crossing used in the finite-field problem
+of \cite[Theorem~4]{Sun} and in \cite[Proposition~2.6]{Lu}.
+Uniform error bounds the separation of such points directly.
+For mean squared error we need to control how often the crossed
+points have large error, allowing the error to be concentrated
+on a small subset.
+
+\subsection{An integer experiment on the supported directions}
+Use $\cD,P_i,L_0$ of \eqref{eq:private}, and put $m=m_0$,
+$j=j_0$, $r_i=\dim P_i$. Let $B:\R^m\to A$ identify $\R^m$
+with a complement of $L_0$. Then $B$ modulo $P_{\mathrm s}$
+has rank $j$ and for a constant $c_*>0$,
+\begin{equation}\label{eq:lowerdiff}
+ \|2Bz+n_1-n_2\|\ge c_*\|z\|_\infty\qquad
+                            (z\in\R^m,\ n\in\cD).
+\end{equation}
+Indeed $(n_1-n_2)/2$ belongs to $L_0$. This explains why the
+dimension in this section can differ from the dimension in
+Theorem~\ref{th:posterior}.
+
+We replace the test in \eqref{eq:testcenter} by the following
+one, displaying the three readings and the target.
+\begin{equation}\label{eq:harmtest}
+      (a,u_1),\quad (a',u_2),\quad (a+a',u_3),
+      \qquad B(a-a')+u_1+u_2+u_3 .
+\end{equation}
+Here $a,a'\in\R^m$ and $u_i\in P_i$. The first part lifts by
+\eqref{eq:lift} with $\lambda=-1$, and each variable $u_i$
+lifts at its sensor alone. Take independent standard Gaussian
+coordinates in fixed bases of the parameter spaces before lifting.
+We choose the bases of $P_i$ to give a rational kernel $\cD$
+for the sum map. In fact the kernels of the three projections on
+$\cD$ are pair copies of $S_j\cap S_l$. A relation among these
+three copies has cyclic signs on a common element of $P_0$,
+by comparing components. Extend the same basis of $P_0$ in
+the three intersections, taking two of the three pair copies
+on each common vector and all the other basis vectors.
+The resulting independent family extends to a basis of $\cD$
+in which all three projection kernels are rational. The quotient
+bases on the three images give the assertion. In these coordinates
+the integer image of the private sum map is a lattice in its
+span. Indeed a rational matrix of full row rank with this kernel
+followed by an injection represents the map.
+
+We condition on the center and all four seeds, denoting them
+by $\Lambda$. The words are now deterministic. Since the seeds
+are independent of the input, the prior target entropy and the
+mean squared error imply
+\begin{equation}\label{eq:hstart}
+ \sum_i R_i\ge\HH(M\mid\text{seeds})
+          \ge kb-O(1)+\HH(M\mid Fx,\text{seeds}).
+\end{equation}
+We next condition further in the last term, to obtain independent
+uniform integer coordinates. This avoids any assumption that a
+word is constant on a small cube.
+
+We express the Gaussian density $g$ of the parameters in
+\eqref{eq:harmtest} as a mixture on dyadic cubes. Set $g_{-1}=0$
+and let $g_l$ equal the infimum of $g$ on each half-open dyadic
+cube of side $2^{-l}$ for $l\ge0$. Choose a cube $D$ of level
+$l$ with probability $\int_D(g_l-g_{l-1})$ and sample uniformly
+there. This gives density $g$ since $g_l\uparrow g$ pointwise.
+The random level $J'$ satisfies
+$\Prb(J'>l)=\int(g-g_l)=O(2^{-l})$. Indeed the supremum of
+$\|\nabla g\|$ in a fixed neighborhood of each point is integrable
+as a function of that point.
+
+For a chosen cube put $N_b=2^{(\lfloor b\rfloor-J')_+}$.
+The parameter is an offset plus $2^{-\lfloor b\rfloor}$ times
+independent uniform integers from $0$ through $N_b-1$. The offset
+is uniform in the first subcube of side $2^{-\lfloor b\rfloor}$
+if $J'\le\lfloor b\rfloor$, and equals the parameter itself
+otherwise. Write $\Xi$ for $\Lambda$ together with the selected
+cube and offset. Use $a,a',u_i$ henceforth for the integer
+coordinates, identifying private coordinates with their images.
+Then $\E\log N_b=b-O(1)$. Given $\Xi$ the remaining target in
+units of $\delta 2^{-\lfloor b\rfloor}$ has the form in
+\eqref{eq:harmtest}. In these units the mean squared error is
+bounded, and the error is bounded almost surely for uniform accuracy.
+
+Write
+\[
+       D_0=a-a',\qquad U_0=u_1+u_2+u_3,\qquad
+                                     V_0=(a,a',u_1,u_2,u_3).
+\]
+We call $D_0,U_0$ the two marks. Together with $\Xi$ they
+determine the target. They take
+at most $C N_b^{m+\sum_i r_i-d_0}$ values by the lattice property
+and the dimension of the private sum image. Since $V_0$ is
+uniform on the product given $\Xi$, \eqref{eq:hstart} implies
+\begin{equation}\label{eq:crosschain}
+       \sum_i R_i\ge (k+m+d_0)b-O(1)
+                           -\HH(V_0\mid\Xi,D_0,U_0,M).
+\end{equation}
+Indeed $\HH(M\mid Fx,\text{seeds})\ge\HH(M\mid\Xi,D_0,U_0)$.
+The latter is the decrease in the entropy of $V_0$ on giving $M$,
+since $M$ is determined by $\Xi,V_0$. Before giving $M$, the
+entropy left in $V_0$ is at least $(m+d_0)\E\log N_b-O(1)$.
+By \eqref{eq:chi}, $m+d_0=\mu+\tau$.
+
+\subsection{Exchanging readings at fixed words}
+Given $\Xi$, let $F_1(a,u_1)$ and $F_2(a',u_2)$ be the first
+two words. The third depends only on $a+a',u_3$.
+From $F_1,F_2,a+a'$ we can predict
+\begin{equation}\label{eq:predict}
+                         B(a-a')+u_1+u_2
+\end{equation}
+with bounded mean squared error, averaged over $\Xi$ as well.
+Indeed we can simulate $u_3$, run the decoder, subtract the
+known terms and average over this simulation. Likewise, given $F_1,a$ we average over $(a',u_2,u_3)$,
+subtracting the contributions of $a,a',u_2,u_3$. Projection
+onto $P_1$ gives an estimate of $u_1$. The same construction
+estimates $u_2$ given $F_2,a'$. Denote the norms of
+the three errors by $E,E_1,E_2$, using private coordinate norms
+for the latter two. All are uniformly bounded in the uniform
+problem. Conditional on almost every $\Xi$, an almost sure error
+bound holds throughout the finite grid.
+
+Give a pair of first and second entries the label
+\begin{equation}\label{eq:crosslabel}
+                    (a-a',\ (u_1+u_2)\bmod P_3).
+\end{equation}
+Two pairs of equal label differ by $(z,n_1,z,n_2)$ in the
+order $(a,u_1,a',u_2)$, with $n\in\cD$. Suppose also that the
+first two words agree. The original pairs lie on the diagonal
+of the array below. Each entry gives the change in
+\eqref{eq:predict} from the top left value.
+\[
+\begin{array}{c|cc}
+ & (a',u_2)&(a'+z,u_2+n_2)\\ \midrule
+ (a,u_1)&0&-Bz+n_2\\
+ (a+z,u_1+n_1)& Bz+n_1&n_1+n_2
+\end{array}
+\]
+The off-diagonal pairs have the same two words and sum $a+a'+z$.
+By \eqref{eq:lowerdiff},
+\begin{equation}\label{eq:large}
+           \max\{E\text{ on the two off-diagonal pairs}\}
+                                        \ge c_*\|z\|_\infty/2 .
+\end{equation}
+
+For uniform error all such $z$ are bounded. Equality of the marks
+in \eqref{eq:crosschain} implies equality of \eqref{eq:crosslabel}.
+Given $a$ the difference specifies $a'$, and the two private
+predictions leave only boundedly many possibilities for $u_1,u_2$.
+The sum $U_0$ specifies $u_3$. Thus the last entropy in
+\eqref{eq:crosschain} is $O(1)$. The nine remaining bounds and
+the inner construction prove uniform equality at harmonic points,
+completing Theorem~\ref{th:threshold}(1).
+
+Under mean squared error the two private prediction errors still
+give a bounded entropy cost for $u_1,u_2$ once $a,a'$ are known,
+by rounding the estimates and using the integer error bound of
+Section~\ref{sec:entropy}. Thus it remains to bound the conditional
+entropy of $a$ in \eqref{eq:crosschain}. When $m=0$ it vanishes.
+
+
+\subsection{Lists of five pairs with prescribed crosses}
+A point with a large prediction error can occur in many exchanges.
+For small products of word cells we use an entropy argument for
+ordered lists. It is related to the use of missing edges in
+induced matchings in \cite[Section~3.2]{AMS}. We need only one
+direction of each cross.
+
+\begin{lemma}\label{lem:five}
+Let $\mathcal A,\mathcal B$ be finite sets and
+$\mathcal E\subseteq\mathcal A\times\mathcal B$. Suppose $K'>0$
+ordered lists of five pairs $(A_i',B_i')_{i=1}^5$ have all
+$5K'$ listed pairs distinct, and in each list
+$(A_i',B_j')\in\mathcal E$ for $i<j$. Then, writing
+$P=|\mathcal A||\mathcal B|$, $w=\log(P/K')$ and
+$r'=\log(P/|\mathcal E|)$, we have
+\begin{equation}\label{eq:five}
+                         14r'\le \tfrac92\log P+21w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a list uniformly. Write $s=\log|\mathcal A|$,
+$t=\log|\mathcal B|$ and $l'=s+t$. Each pair has entropy $l'-w$,
+so its entries have entropies at least $s-w$ and $t-w$.
+For $i<j$, the cross has joint entropy at most $l'-r'$,
+whence
+\[
+      \HH(A_i'\mid B_j')\le s-r'+w,\qquad
+      \HH(B_j'\mid A_i')\le t-r'+w .
+\]
+For $i<j<k'$ this gives
+\begin{align*}
+ \HH(A_i',A_j')&\ge\HH(A_j',B_j')-\HH(B_j'\mid A_i')
+                                                   \ge s+r'-2w,\\
+ \HH(A_i',A_j',B_{k'}')&\le t+2(s-r'+w).
+\end{align*}
+Put $E'=l'-3r'+4w$. It follows that
+$\HH(B_{k'}'\mid A_i',A_j')\le E'$ and
+$\HH(A_i',A_j')\le s+r'+E'$. Reversing the order and interchanging
+the sides gives $\HH(A_i'\mid B_j',B_{k'}')\le E'$. Thus
+\begin{align*}
+ l'-w&=\HH(A_3',B_3')\\
+ &\le \HH(A_1',A_2')+\sum_{k'=3}^5\HH(B_{k'}'\mid A_1',A_2')
+                              +\HH(A_3'\mid B_4',B_5')\\
+ &\le s+r'+5E'.
+\end{align*}
+The same estimate holds with $t$ in place of $s$. Taking the
+average and substituting for $E'$ proves \eqref{eq:five}.
+\end{proof}
+
+\subsection{The two counts at a fixed scale}
+Assume $m>0$ and $2m-j\le8$. We show that at every large
+dyadic scale $R$ we can remove a set of probability $O(R^{-c'})$
+for some $c'>0$. In each pair of cubes of side $R$, a bounded
+number of smaller cubes will then contain all remaining possibilities
+for $a$ at fixed marks and words.
+Lemma~\ref{lem:five} will apply to products of size at most
+$R^\theta$, and a count using the third word will apply above
+that size. The two ranges overlap precisely as needed here.
+Choose
+\[
+ 6<\theta<56/9,\qquad c_0=j+\sum_i r_i ,
+\]
+and a sufficiently small $\eta>0$ so that
+\begin{equation}\label{eq:eta}
+ 14(2-4\eta)>\tfrac92\theta+21\eta,\qquad
+           2m-j-2+(c_0+5)\eta<\theta .
+\end{equation}
+
+At scale $R$ we remove nothing when $R>N_b$. All probability
+estimates at this scale are unconditional and include the test
+$R\le N_b$ in the event being bounded. For $R\le N_b$ we
+partition the ranges of $a,a'$ separately into aligned cubes of
+side $R$. Fix $\Xi$ and a pair of these cubes,
+called a parent. Write $x'=(a,u_1)$, $y'=(a',u_2)$ and
+$T_i=N_b^{r_i}$. The full domain $(x',y',u_3)$ in the parent
+consists of $R^{2m}T_1T_2T_3$ equiprobable points.
+On the first side retain only $x'$ for which
+\begin{equation}\label{eq:tests}
+ E_1(x')\le R^{\eta/(1+r_1+r_2)},\qquad
+           \frac{\sum_{y'}E(x',y')^2}{R^m T_2}\le R^\eta ,
+\end{equation}
+summing over the full second side. Use the corresponding tests
+on the second side, summing over the full first side.
+The probability removed, averaged over $\Xi$ and parents, is
+$O(R^{-c'})$ by the second moment bounds. Here and below $c'$
+can decrease while remaining positive. At fixed first two words
+the survivors form a product $\mathcal A\times\mathcal B$.
+Discard products in which the mean of $E^2$ exceeds $R^\eta$,
+at a further probability cost $O(R^{-\eta})$. We call two points
+separated if their $a$ coordinates differ by at least $R^{1-\eta}$
+in maximum norm.
+
+\pa{Products of size at most $R^\theta$}
+For $P=|\mathcal A||\mathcal B|>0$ let $\mathcal E$ consist of
+pairs with $E\ge c_*R^{1-\eta}/2$. Then
+$|\mathcal E|\le CP R^{-2+3\eta}$.
+Choose a maximal family of disjoint lists as in Lemma~\ref{lem:five},
+requiring also that each list have a common label
+\eqref{eq:crosslabel} and pairwise separated points.
+If there were at least $P R^{-\eta}$ lists, then
+$r'\ge(2-4\eta)\log R$ for large $R$ and $w\le\eta\log R$.
+This contradicts \eqref{eq:five} by \eqref{eq:eta}. Remove
+the listed pairs with all their $u_3$ extensions, a relative
+cost of at most $5R^{-\eta}$.
+
+At a given label, any $16$ mutually separated pairs would admit
+an orientation of each edge toward a large-error cross by
+\eqref{eq:large}. More precisely, direct the edge from one pair
+to the other if the first entry of the former and the second
+entry of the latter give a pair in $\mathcal E$, resolving
+ties arbitrarily. A tournament on $2^{l-1}$ vertices contains
+$l$ vertices ordered with every edge forward. This follows by
+induction on the larger of the in- and out-neighborhoods of
+one vertex. Taking $l=5$ contradicts maximality. Thus at most
+$15$ balls of radius $R^{1-\eta}$ cover all the $a$ coordinates
+at any one label, by a maximal separated selection.
+
+\pa{Products of size greater than $R^\theta$}
+In this range retain only full points whose actual decoder
+error in grid units is at most $R^\eta$. This costs probability
+$O(R^{-2\eta})$ overall. We now count separated pairs with
+equal $D_0,U_0$ and all three words equal.
+
+Fix a displacement $z$ with $\|z\|_\infty\ge R^{1-\eta}$.
+Consider $x',\widetilde x'$ on the first side with parameters
+$a,a+z$ and the same first word, and $y',\widetilde y'$ on
+the second side with parameters $a',a'+z$ and the same second
+word. Here the individual entries need only pass the respective
+tests \eqref{eq:tests}. Write
+\[
+  U=Bz+\widetilde u_1-u_1,\qquad V=-Bz+\widetilde u_2-u_2 .
+\]
+We claim that at most
+\begin{equation}\label{eq:shiftcount}
+                         C R^{m-2+4\eta}T_1
+\end{equation}
+first entries $x'$ can occur with some choices of the other
+three entries for which $\|U-V\|\ge c_*R^{1-\eta}$. This separation
+holds in particular for the full pairs being counted, by
+\eqref{eq:lowerdiff}.
+
+For fixed $y',\widetilde y'$ the crosses
+$(\widetilde x',y')$ and $(x',\widetilde y')$ have the same
+two words and sum. Their true values in \eqref{eq:predict}
+differ by $U-V$. Even for a fixed positive multiple of the
+claimed separation, one error must be at least a constant times
+$R^{1-\eta}$. The two column tests on the second side bound the
+number of such $\widetilde x'$ or $x'$ by
+$O(R^{m-2+3\eta}T_1)$. At fixed $\widetilde x'$ we know $a$
+and the first word, so \eqref{eq:tests} leaves $O(R^\eta)$
+choices for $u_1$. Indeed $u_1$ lies within
+$R^{\eta/(1+r_1+r_2)}$ of a fixed prediction in its integer
+coordinates. To account for all possible second entries we
+choose a minimizing and a maximizing pair for each coordinate
+of $V$ among second-side pairs passing their tests with the
+specified displacement and equal second words. If any pair witnesses separation, one
+of these finitely many extrema does so up to a fixed norm factor.
+The comparison of the crosses requires no equality of marks at
+the extrema. This proves \eqref{eq:shiftcount}.
+
+
+For each third word $w$ write $c_w$ for the number of entries
+$(a+a',u_3)$ in the parent sum range giving $w$. We have
+$\sum_w c_w\le C R^m T_3$. Fix two such entries. Since $D_0$
+is unchanged, $z$ is half the difference of their sums.
+For a separated pair, \eqref{eq:shiftcount} bounds the number
+of $x'$. Then $a'$ is fixed by the first sum and there are at
+most $T_2$ possibilities for $u_2$. The two other private
+coordinates $\widetilde u_1,\widetilde u_2$ have together
+$O(R^\eta)$ choices by \eqref{eq:tests}. The number of ordered
+separated pairs at $w$ with equal words and marks is therefore
+at most
+\begin{equation}\label{eq:fullpairs}
+                  C c_w^2 R^{m-2+5\eta}T_1T_2 .
+\end{equation}
+
+At this $w$ group the points by their first two words and the
+two marks $D_0,U_0$. The number of groups is at most
+\begin{equation}\label{eq:groups}
+              C R^{2m-\theta}T_1T_2\, R^{m-j+c_0\eta}.
+\end{equation}
+Indeed the disjoint products each use more than $R^\theta$
+pairs. At fixed words the target is within $R^\eta$ of the
+decoder output. Projection modulo $P_{\mathrm s}$ restricts
+$j$ independent linear coordinates of $D_0$ to this accuracy
+up to a constant. By an invertible minor there are at most
+$O(R^{m-j+j\eta})$ choices for $D_0$ in its range. For each
+choice there are at most $O(R^{\eta\sum_i r_i})$ possibilities
+for $U_0$ by the lattice property.
+
+In a group of size $v$ with $f'$ ordered separated pairs, a ball
+of radius $R^{1-\eta}$ about one of its $a$ coordinates covers
+all but at most $f'/v\le\sqrt{f'}$ points, by averaging over
+the center. Discard the uncovered points. By Cauchy--Schwarz,
+\eqref{eq:fullpairs} and \eqref{eq:groups}, the loss at $w$ is
+at most
+\[
+              C c_w T_1T_2 R^{(4m-j-\theta-2+(c_0+5)\eta)/2}.
+\]
+Summing in $w$ and dividing by $R^{2m}T_1T_2T_3$ gives a negative
+power of $R$ by \eqref{eq:eta}. This proves the claimed per-scale
+estimate in both ranges.
+
+\subsection{Conditional entropy across the scales}
+It remains to count the possible readings of a sample that
+survives above a given scale. We fix a threshold beyond which
+the preceding estimates hold and break ties on finite sets in
+a fixed order to ensure measurability. For a sampled point let $J_*$ be
+the largest $\log R$ above the threshold at which it was removed,
+or zero if there is none. Summing the probability bounds over
+dyadic scales gives an exponential tail for $J_*$, and hence
+$\E J_*+\HH(J_*)=O(1)$.
+
+Given $\Xi,D_0,U_0,M,J_*$, we start with the full pair of cubes
+of side $N_b$. At a current side $R$ above the threshold with
+$\log R>J_*$, all candidates have survived this scale. In each
+parent the first two words specify one product. For a small
+product the marks specify the label \eqref{eq:crosslabel}, and
+for a large one the marks and words specify the group used in
+\eqref{eq:groups}. Thus the $a$ coordinates lie in at most
+$15$ balls of radius $R^{1-\eta}$. The same knowledge determines $a'=a-D_0$ from
+$a$. Thus only a bounded number of pairs of dyadic cubes of side
+$2^{\lceil(1-\eta)\log R\rceil}$ need be followed per parent.
+Taking the fixed threshold sufficiently large, there are
+$O(\log(2+\log N_b))$ generations. Each terminal cube costs
+$O(1+J_*)$ bits to specify $a$ within it. The resulting conditional
+entropy bound is
+\[
+       \HH(a\mid\Xi,D_0,U_0,M)=O(\log(2+b)).
+\]
+Adding the private prediction costs and using \eqref{eq:crosschain}
+proves the inner lower bound on the sum up to $O(\log(2+b))$.
+Applying the nine other inequalities and \eqref{eq:price}
+completes Theorem~\ref{th:threshold}(2).
+

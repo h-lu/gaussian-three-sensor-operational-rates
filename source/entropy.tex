@@ -1,0 +1,327 @@
+\section{A converse for the stochastic encoders}\label{sec:entropy}
+
+A word may distinguish many inputs with the same target. The
+converse compares the information spent in these directions with
+the information in each of the three words. We retain the stochastic
+kernels, so that bits of private randomization are accounted for
+separately. We also allow conditioning on an event of small probability.
+
+\subsection{Changes of law and information in a word}
+Fix a policy and write $\gamma$ for its joint law, including the
+input and decoder output. Let $\nu$ have bounded density relative to
+$\gamma$ and write $d_*=\KL(\nu\Vert\gamma)$ in bits. There is no
+fixed upper bound on the density in this notation. Fix any order
+of the sensors, and let $M_{<i}$ denote the preceding words. Use
+\begin{equation}\label{eq:charges}
+ \begin{aligned}
+   R_i^\nu&=\mi_\nu(y;M_i\mid M_{<i},L),\\
+   j_i&=\log\frac{q_i^{\rm enc}(M_i\mid x_i)}
+                       {\gamma(M_i\mid M_{<i},L)},
+ \end{aligned}
+\end{equation}
+where $q_i^{\rm enc}$ is the original encoding kernel. In particular
+$\sum_i R_i^\nu=\mi_\nu(y;M\mid L)$ and $\E_\gamma j_i=R_i^\gamma$.
+The arguments allow the decoder to use any independent private
+randomness in the original experiment.
+
+We first record how divergence controls each error term.
+For a nonnegative variable $Z$ with $\E_\gamma 2^Z<\infty$,
+\begin{equation}\label{eq:tilt}
+               \E_\nu Z\le d_*+\log\E_\gamma 2^Z ,
+\end{equation}
+by Jensen's inequality with the density ratio.
+All fixed Gaussian coordinates have second moments $O(1+d_*)$
+under $\nu$. Every fixed linear image of the input, expressed on
+its support, has differential entropy of absolute value
+$O(1+d_*)$. For the lower bound subtract the divergence from the
+Gaussian cross entropy, and for the upper bound use the second
+moment. The same bounds hold on linear fibers given other linear
+images, using linear coordinates there. When Gaussian conditional
+covariances are nonsingular we use Lebesgue measure on the
+variable coordinates. A space of dimension zero contributes zero
+entropy.
+
+Under \eqref{eq:mse} the expected value of
+$\log(1+2^b\|\widehat v-Fx\|)$ under $\nu$ is $O(1+d_*)$ by
+\eqref{eq:tilt}. Consequently in $s$ variable coordinates the
+differential entropy of the projected estimation error, also
+conditionally on any available data, is at most
+\begin{equation}\label{eq:errorent}
+                         -sb+O(1+d_*) .
+\end{equation}
+Indeed nonnegativity of divergence to the trial density
+proportional to $2^{sb}(1+2^b\|z\|)^{-s-1}$ gives this bound.
+For this upper bound a singular conditional law contributes
+$-\infty$. For an integer error in mesh units,
+the corresponding trial masses give an entropy bound $O(1+d_*)$.
+Whenever the actual estimate is used under $\nu$ we allow a further
+cost $d_*$ for its conditional information about the input given
+the words and any input data. Indeed its design kernel depends
+only on the words, and the conditional divergence from that
+kernel is at most $d_*$ on average. In particular
+\begin{equation}\label{eq:targetinfo}
+                \mi_\nu(Fx;M\mid L)\ge kb-O(1+d_*).
+\end{equation}
+
+\begin{theorem}\label{th:charges}
+For all $z$ in Table~\ref{tab:rows} and every order in
+\eqref{eq:charges},
+\begin{equation}\label{eq:robust}
+                     z\cdot R^\nu\ge b\,b_z(m_{\out})-O(1+d_*).
+\end{equation}
+There are constants $C,\eta>0$ depending only on the fixed model
+such that for all $u\ge0$
+\begin{equation}\label{eq:tails}
+ \Prb_\gamma\{z\cdot j<b\,b_z(m_{\out})-u\}
+   +\Prb_\gamma\{z\cdot(\ell_i)_i<b\,b_z(m_{\out})-u\}
+                                  \le C2^{-\eta u}.
+\end{equation}
+\end{theorem}
+
+We give the proof in the next two subsections. In this section
+$X\loe Y$ means $X\le Y+O(1+d_*)$, $X\goe Y$ means $Y\loe X$,
+and $X\equalc Y$ means both inequalities. With the original law they allow $O(1)$, uniformly in
+the policy and $b$. All subspaces in this calculation are fixed.
+
+\subsection{Information along a subspace}
+Use $\nu$ throughout and abbreviate
+$h_i=\HH_\nu(M_i\mid y_i,L)$. For $B\le Y$ write $y\bmod B$
+for the quotient coordinate and put
+\[
+ \mathcal I_I(B)=\HH_\nu(M_I\mid y\bmod B,L)-\sum_{i\in I}h_i .
+\]
+For $\mathcal I_{[3]}$ we drop the subscript. Here and in the
+following comparisons the informations are finite. The original
+word entropies are bounded by the mean lengths, and a bounded
+change of law preserves this finiteness.
+
+At fixed $y,L$ the design law of the words is a product.
+The relative entropy chain rule therefore gives
+\begin{equation}\label{eq:conddefect}
+ 0\le\sum_{i\in I}h_i-\HH_\nu(M_I\mid y,L)\le d_* .
+\end{equation}
+Indeed the difference is the average conditional divergence to
+the product of the new local kernels given $y_i,L$. Using the
+old kernels can only increase that divergence.
+Thus $\mathcal I_I(B)$ differs by at most $d_*$ from
+$\mi_\nu(y;M_I\mid y\bmod B,L)$. Also
+\begin{equation}\label{eq:localcharge}
+    R_i^\nu=\HH_\nu(M_i\mid M_{<i},L)-h_i+O(d_*).
+\end{equation}
+In fact the nonnegative differences
+$h_i-\HH_\nu(M_i\mid y,L,M_{<i})$ sum to the defect in
+\eqref{eq:conddefect} for $I=[3]$.
+
+We use $\mathcal I_i^{\rm loc}(A)=
+\HH_\nu(M_i\mid y_i\bmod A,L)-h_i$ for $A\le U_i$. For any
+$I$ the analogous expression using $y_I\bmod\pr_I B$ in place
+of $y\bmod B$ differs from $\mathcal I_I(B)$ by $O(1+d_*)$.
+Indeed the conditional mutual information of $y_I$ with $y\bmod B$
+given $y_I\bmod\pr_I B,L$ is $O(1+d_*)$ by the prior fiber
+calculation. The residual image in both conditionings is
+$\pr_I B$. The extra dependence of $M_I$ after $y_I,L$ are
+specified costs at most $d_*$ by the design kernels.
+
+Define
+\begin{equation}\label{eq:phi}
+    \phi(B)=b\dim B-\mathcal I(B),\qquad
+    \phi_i(A)=b\dim A-\mathcal I_i^{\rm loc}(A).
+\end{equation}
+Every increment for nested subspaces is at most $b$ times the
+dimension increment. Both functions are supermodular up to the
+allowed error, for example
+\begin{equation}\label{eq:super}
+       \phi(B)+\phi(B')\loe\phi(B+B')+\phi(B\cap B').
+\end{equation}
+In fact the two quotients conditioned on $y\bmod(B+B'),L$ have
+prior mutual information $O(1+d_*)$ because the map from $B+B'$
+to the two quotient fibers is onto their product. Together they
+specify $y\bmod(B\cap B')$. Writing the quotients as $X,X'$ and the conditioning as $Z$,
+we have
+\[
+  \HH(M\mid X,Z)+\HH(M\mid X',Z)-\HH(M\mid Z)
+      -\HH(M\mid X,X',Z)=\mi(X;X'\mid M,Z)-\mi(X;X'\mid Z).
+\]
+The right side is bounded below by $-O(1+d_*)$, proving
+\eqref{eq:super}. The local argument is identical.
+Moreover,
+\begin{equation}\label{eq:local}
+                  \phi(B)\loe\phi(B\cap N).
+\end{equation}
+Indeed the difference is $b\dim\Sigma B-
+\mi_\nu(M;\Sigma y\mid y\bmod B,L)$. Use the prior entropy on
+$\Sigma B$, \eqref{eq:errorent}, and the decoder comparison.
+In particular, for $B_i^*=n_i b-R_i^\nu$,
+\begin{equation}\label{eq:budget}
+        \sum_i B_i^*-Qb\equalc\phi(Y)\loe\phi(N).
+\end{equation}
+
+For $G\le N$ put
+\begin{equation}\label{eq:loss}
+ \begin{split}
+  D_i(G)&=\phi_i(\pr_iG)-\phi(G)+\phi(G\cap K_i)\\
+        &\equalc\mi_\nu(y_i;M\mid M_i,y\bmod G,L)\goe0 .
+ \end{split}
+\end{equation}
+The dimensions cancel. Given $y\bmod G$, revealing $y_i$ specifies
+$y\bmod(G\cap K_i)$. Subtract the information in the single
+word using the projection comparison and \eqref{eq:conddefect}.
+
+The next inequality applies to several products of local spaces.
+Let $A_i'\le U_i$, $B=Y\cap\prod_i A_i'$, $G=B\cap N$, and
+$q_B=\dim D(\sum_i A_i')$. If $\pr_iG=A_i'$ for every $i\notin I$,
+then
+\begin{equation}\label{eq:restrict}
+ \sum_{i\in I}R_i^\nu\goe
+ b\Big(\sum_{i\in I}\dim A_i'-q_B\Big)
+ +(2-|I|)\phi(G)
+ +\sum_{i\notin I}\big(D_i(G)-\phi(G\cap K_i)\big).
+\end{equation}
+To prove it, $\mathcal I(B)\goe b\dim B-\phi(G)$ by
+\eqref{eq:local}. For each outside word the corrected entropy is
+\[
+     \mathcal I_{\{i\}}(B)\equalc
+       b\dim A_i'-\phi(G)+\phi(G\cap K_i)-D_i(G)
+\]
+by \eqref{eq:loss}. Subtract these single-word quantities from
+the joint one. The difference is at most
+$\HH_\nu(M_I\mid M_{I^c},L)-\sum_{i\in I}h_i$, which is at most
+$\sum_{i\in I}R_i^\nu$ by the chain rule and \eqref{eq:conddefect}.
+This proves \eqref{eq:restrict}.
+
+
+\subsection{Pair cancellations and the three coordinate tests}
+We now apply \eqref{eq:restrict} to bound the savings
+in \eqref{eq:savingrows}. The calculations also identify the
+slack needed at a rational exception.
+
+\begin{proof}[Proof of Theorem~\ref{th:charges}]
+We bound $\phi$ on successively larger subspaces of $N$, and
+then use the local words to obtain the remaining inequalities.
+
+\pa{Step 1. Cancellations on pairs}
+Put $\theta_i=\phi(K_i)$. With $I=\varnothing$,
+\eqref{eq:restrict} implies
+\begin{equation}\label{eq:empty}
+        2\phi(G)-\sum_i\phi(G\cap K_i)\loe bq_B .
+\end{equation}
+Taking $A_i'=0$, $A_j'=A_l'=C_{jl}$ gives
+$\theta_i\loe bq_{jl}$. The same argument with $C_0$ bounds
+$\phi$ by $bq_0+O(1+d_*)$ on any pair copy of $C_0$.
+For $(A_i',A_j',A_l')=(H_i,C_{ij},C_{il})$ one has
+$G=K_j+K_l$, and $G\cap K_i$ is such a copy of $C_0$.
+Since $K_j\cap K_l=0$, \eqref{eq:super} gives
+$\phi(G)\goe\theta_j+\theta_l$. Thus
+\begin{equation}\label{eq:theta}
+ \theta_i\loe bq_{jl},\qquad
+ \theta_j+\theta_l\loe b(q_i+q_0),\qquad
+ \phi(K_H)\goe\sum_i\theta_i-bq_0 ,
+\end{equation}
+where the last inequality uses \eqref{eq:super} once more with
+$K_i$. Next take all $A_i'=H_i$, then all $A_i'=N_i$.
+By \eqref{eq:cancel} the respective spaces $G$ are $K_H,N$, so
+\[
+ 2\phi(K_H)\loe bq+\sum_i\theta_i,\qquad
+ 2\phi(N)\loe b\kappa+\sum_i\theta_i .
+\]
+It follows that
+\begin{equation}\label{eq:base}
+ \sum_i\theta_i\loe b(q+2q_0),\quad
+ \phi(K_H)\loe b(q+q_0),\quad
+ \phi(N)\loe b(q+q_0+\ell/2).
+\end{equation}
+
+\pa{Step 2. One or two sensors}
+For $I=\{i,j\}$ take $A_i'=U_i,A_j'=U_j,A_l'=N_l$.
+For $I=\{i\}$ take $A_i'=U_i$, and use successively
+$(0,0),(H_j,H_l),(N_j,N_l)$ at the other sensors. The last
+three $G$ are $0,K_H,N$, by \eqref{eq:cancel}, and the outside
+projections in \eqref{eq:restrict} are full. We obtain
+\begin{equation}\label{eq:alloc}
+\begin{aligned}
+ B_i^*+B_j^*&\loe bQ+\theta_l-D_l(N),\\
+ B_i^*&\loe bv_i,\\
+ B_i^*&\loe bg_i-\phi(K_H)+\theta_j+\theta_l,\\
+ B_i^*&\loe bw_i-\phi(N)+\theta_j+\theta_l-D_j(N)-D_l(N).
+\end{aligned}
+\end{equation}
+
+\pa{Step 3. A fixed sensor coordinate}
+First we show that
+\begin{equation}\label{eq:coord}
+      \phi(N)\loe b\kappa_i+\theta_i,\qquad
+      \phi(N)\loe b(q+e_i+q_0).
+\end{equation}
+For $G=N\cap\ker(D\pr_i)$, the space $\pr_iG$ can be varied
+at $i$ alone in $Y$. On that subspace the target is injective.
+Thus $\phi_i(\pr_iG)\loe0$ by \eqref{eq:local} and the projection
+comparison, since all other readings are fixed. By \eqref{eq:loss}
+we have $\phi(G)\loe\theta_i$, and $\codim_N G=\kappa_i$.
+
+For the second bound take
+$(A_i',A_j',A_l')=(N_i,C_{jl},0)$. Their dimensions sum to
+$\dim N$ and $q_B\le q+e_i$. We claim
+\[
+ \mathcal I(B)\loe
+ \mathcal I_{\{i\}}(N)+\mathcal I_{\{j\}}(K_i)\loe\mathcal I(N).
+\]
+The first inequality follows by subadditivity, projection onto
+$N_i,C_{jl}$, and monotonicity of conditional word entropy as the
+space of variation increases. The last word has its reading fixed.
+For the second inequality, $y\bmod K_i$ specifies $y\bmod N$
+and $y_i$. At fixed $y_i,L$ the dependence of $M_i$ on the other
+readings and words costs at most $d_*$ by the product design.
+Thus conditioning $M_j$ also on $M_i$ at $y\bmod K_i,L$ costs
+at most $d_*$. We can now use the chain rule on $N$, with any
+remaining word contributing at least $-d_*$ after correction.
+This proves the claim. Consequently
+$\phi(N)\loe b(q+e_i)+\phi(B)$. But $B\cap N$ is a pair copy
+of $C_0$, so \eqref{eq:local} gives the second inequality
+in \eqref{eq:coord}.
+
+\pa{Step 4. Assembly and tails}
+The total bound follows from \eqref{eq:budget},
+\eqref{eq:base} and \eqref{eq:coord}. The pair and single bounds
+are in \eqref{eq:alloc} and \eqref{eq:theta}. For $211$ the last
+two single bounds in \eqref{eq:alloc} give
+\begin{align*}
+ \phi(N)+B_i^*&\loe b(w_i+q_i+q_0),\\
+ \phi(N)+B_i^*&\loe bg_i+\phi(N)-\theta_i+bq_0
+                       \loe b(g_i+\kappa_i+q_0).
+\end{align*}
+Here we used the last inequality in \eqref{eq:theta} and
+\eqref{eq:coord}. Lemma~\ref{lem:rank} proves \eqref{eq:robust}.
+
+Finally
+\begin{equation}\label{eq:payment}
+ R_i^\nu\le \E_\nu j_i+d_*,\qquad
+ R_i^\nu\le \HH_\nu(M_i)\le \E_\nu\ell_i .
+\end{equation}
+For the first inequality compare the two kernels in
+\eqref{eq:charges} with those under $\nu$. The conditional divergence
+in the numerator is at most $d_*$ and the denominator divergence
+is subtracted. The last inequality is Kraft's inequality. Condition
+$\gamma$ on either shortfall event in \eqref{eq:tails} when it
+has positive probability. Its divergence is the negative log
+probability. By \eqref{eq:robust} and \eqref{eq:payment},
+$u\le O(1+d_*)$, proving \eqref{eq:tails}.
+\end{proof}
+
+In particular the converse already holds for each chain of
+conditional informations $R_i^\gamma$. At a positive price at
+which the outer cost is reached to within $o(b)$, little of the
+length can be spent on private randomness or on redundant messages.
+Indeed
+\begin{equation}\label{eq:rigidity}
+\begin{split}
+ \sum_i(R_i-R_i^\gamma)={}&
+ \sum_i(R_i-\HH_\gamma(M_i))+\sum_i\HH_\gamma(M_i\mid x_i)\\
+ &+\sum_i\HH_\gamma(M_i)-\HH_\gamma(M)
+                      +\mi_\gamma(M;L).
+\end{split}
+\end{equation}
+Each $R_i-R_i^\gamma$ and each of the four grouped terms is
+nonnegative. Weighting \eqref{eq:robust} by the coefficients of
+\eqref{eq:price} and using $\min p_i>0$ proves that all four terms
+are $o(b)$ in this case. A bounded excess gives bounded terms.
+

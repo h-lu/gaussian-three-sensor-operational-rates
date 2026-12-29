@@ -1,0 +1,23 @@
+PASS 41 labelled inputs at -1. Signed counts {-2: 1, -1: 9, 0: 30, 1: 1}
+PASS 41 labelled inputs at 3. Signed counts {-2: 1, -1: 9, 0: 30, 1: 1}
+PASS 41 labelled inputs at 2/3. Signed counts {-2: 1, -1: 9, 0: 30, 1: 1}
+PASS exact catalogue matrix serialization and parsing = 123
+PASS completion and projection tests = 218
+PASS flag tests = 563
+PASS greedy optima with full subset checks = 15696
+PASS harmonic rank constraints = 158
+PASS minimal support round trips = 251
+PASS mixed harmonic pairs with positive second entry = 18
+PASS nonzero codimension from pair exclusions = 36
+PASS observation and incidence tests = 398
+PASS pairs on identical observations = 4
+PASS pencil identities = 1808
+PASS prescribed harmonic pairs = 79
+PASS prescribed observation gaps = 101
+PASS prescribed rank interval values = 33
+PASS row conversions = 436
+PASS seeded small supports = 72
+PASS six-type products = 15
+PASS vanishing reading cases = 33
+PASS zero target cases = 24
+Exact arithmetic on the stated systems only. No coding optimality inferred by search.

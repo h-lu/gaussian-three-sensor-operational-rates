@@ -1,0 +1,323 @@
+\section{The model and the rate inequalities}\label{sec:rates}
+
+We first give the tests in the space of target values. These tests can be
+small even when a sensor observes a long vector. We shall give a bound
+on the dimension of an equivalent problem in Section~\ref{sec:simulation}.
+
+\subsection{One sample at increasing precision}
+Let $x=(x_1,x_2,x_3)$ be a centered Gaussian vector of support
+$\cX\le W_1\oplus W_2\oplus W_3$. The covariance on $\cX$ is positive
+definite. We take $W_i=\pr_i\cX$ and allow zero dimensions. The target
+$F x$ has its given Euclidean norm. We use its actual image
+$T=F\cX$, of dimension $k$, as codomain of the linear map $F$.
+Projection of an estimate onto $T$ does not increase the error.
+
+\begin{definition}\label{def:policy}
+At real precision $b\ge0$ a policy specifies a prefix-free set of nonempty finite
+binary strings at each of the three sensors. Sensor $i$ transmits one
+word $M_i$ from its set, of length $\ell_i$, using only $x_i$ and its
+private seed. The decoder estimates $Fx$ by $\widehat v$ from
+$M=(M_1,M_2,M_3)$ and its own seed. All four seeds have a product
+law independent of $x$. At each precision the policy can choose
+new alphabets and measurable maps. We require $R_i=\E\ell_i<\infty$
+and
+\begin{equation}\label{eq:mse}
+                    \E\|\widehat v-Fx\|^2\le 2^{-2b}.
+\end{equation}
+For \emph{uniform accuracy} we require
+$\|\widehat v-Fx\|\le 2^{-b}$ almost surely.
+\end{definition}
+
+The countable word alphabets allow arbitrary stochastic kernels at
+the sensors. We may use independent uniform seeds on $[0,1]$.
+Indeed a cumulative distribution samples a countable alphabet,
+and one may use successive conditional distributions to sample
+the real coordinates of an estimate. There is no communication between sensors, feedback,
+or external shared randomness. All terminals know the policy.
+In particular a finite random construction of a policy below
+is fixed before sampling.
+
+\begin{definition}\label{def:budgets}
+A budget $a\in[0,\infty)^3$ belongs to $\cR$ if, at every sufficiently
+large $b$, there is a policy satisfying \eqref{eq:mse} with
+\[
+                       R_i\le a_i b+o(b)\qquad(1\le i\le3).
+\]
+For $\cR_{\seq}$ this is required along some sequence $b\to\infty$.
+We write $\cU,\cU_{\seq}$ for the two versions with uniform accuracy.
+For prices $p\in[0,\infty)^3$ write $L_b(p)$ and $L_b^{\mathrm u}(p)$
+for the infima of $p\cdot R$ under the two error requirements.
+We use $\one=(1,1,1)$ for unit prices and $\ind_E$ for
+the indicator of an event $E$.
+\end{definition}
+
+Passing from real to integer precision or changing the target norm
+costs at most a bounded shift in $b$, which preserves the four regions
+and each normalized lower and upper price limit. Quantizing all readings
+on a sufficiently fine mesh gives $O(b)$ expected lengths. For example,
+one can send signed integer parts in unary and the fractional indices
+in fixed width. Each region is upward closed. We will use neither
+convexity of these regions nor a time sharing assumption.
+
+\subsection{Changes of the target}
+Write $[3]=\{1,2,3\}$. For each $I\subseteq[3]$ set
+\begin{equation}\label{eq:cuts}
+        S_I=F\{x\in\cX:x_l=0\text{ for }l\notin I\}.
+\end{equation}
+The six spaces for nonempty proper subsets, denoted by $S_i,S_{ij}$,
+describe changes supported at one or two sensors. The cut polyhedron
+has inequalities $\sum_{i\in I}a_i\ge\dim S_I$.
+
+A further space records changes parametrized by two scalars. We call
+the triple of readings $x',y',x'+y'$ a \emph{scalar cycle}. The
+condition in the following definition is linear in the unknowns.
+
+\begin{definition}\label{def:K}
+The \emph{coefficient relation} $K\le T\oplus T$ consists of $(u,v)$
+for which there exist $w_i\in W_i$ such that for all $x',y'\in\R$,
+\begin{equation}\label{eq:lift}
+ z=(x'w_1,y'w_2,(x'+y')w_3)\in\cX,\qquad Fz=x'u+y'v .
+\end{equation}
+For $\xi=[s:t]\in\PP^1(\R)$ set
+\[
+ Z_\xi=\{z\in T:(sz,tz)\in K\}.
+\]
+We denote the points $[1:0],[0:1],[1:1]$ by $\xi_1,\xi_2,\xi_3$,
+and abbreviate $Z_{\xi_i}$ to $Z_i$. These are the coordinate
+points since the three forms are the local readings.
+\end{definition}
+
+We will use the following intersections and dimensions.
+\begin{equation}\label{eq:spaces}
+\begin{aligned}
+ P_0&=S_1\cap S_2\cap S_3, & J&=Z_1\cap Z_2,&
+ C&=S_{12}\cap S_{13}\cap S_{23},\\
+ \tau&=\dim P_0, & f&=\dim J,& c&=\dim C,\qquad
+ \mu_\xi=\dim (C\cap Z_\xi).
+\end{aligned}
+\end{equation}
+Write $\mu_i=\mu_{\xi_i}$. Every vector in $P_0$ can be supplied
+at either of the first two sensors, so $P_0\subseteq J$.
+For distinct $\xi,\xi'$, inverting their two coefficient rows gives
+$Z_\xi\cap Z_{\xi'}=J$. Setting one of the readings in \eqref{eq:lift}
+to zero shows that $Z_\xi\subseteq C$ at every noncoordinate point.
+Thus $J\subseteq C$ and
+\begin{equation}\label{eq:majority}
+             \mu_\xi+\mu_{\xi'}\le c+f\qquad(\xi\ne\xi').
+\end{equation}
+The intersection with $C$ in \eqref{eq:spaces} matters at the coordinate
+points.
+
+\begin{definition}\label{def:exception}
+Set
+\[
+ m_{\out}=\max\{(c+f)/2,\mu_1,\mu_2,\mu_3\},\qquad
+ m_{\inn}=\max\{m_{\out},\max_{\xi\in\PP^1(\Q)}\mu_\xi\}.
+\]
+An \emph{exception} is a noncoordinate rational point
+$\xi=[1:\lambda]$ with $2\mu_\xi>c+f$. When it exists, write
+\[
+   A=Z_\xi,\qquad \mu=\dim A,\qquad h=2\mu-c-f.
+\]
+The coefficient is \emph{harmonic} if $\lambda\in\{-1,1/2,2\}$.
+\end{definition}
+
+There is at most one exception by \eqref{eq:majority}. In the quotient
+$C/J$ the condition is simply
+\begin{equation}\label{eq:twohalves}
+                  \dim(A/J)>\dim(C/A).
+\end{equation}
+In particular $m_{\inn}-m_{\out}=h/2$ at an exception and the two
+parameters agree in every other case. For algebraic input data the
+test is effective. In bases, $\mu_{[1:t]}$ is the nullity on $C$ of
+$z\mapsto(z,tz)\bmod K$. The generic nullity is at most $(c+f)/2$
+by \eqref{eq:majority}. It suffices to test the rational zeros of
+a nonzero minor of generic maximal size and the point at infinity.
+For a number field one may take common rational zeros of the rational
+coordinate polynomials. The zero-rank case has constant nullity.
+For fixed real observation and target maps the criterion is a
+statement about their exact coefficients. Approximations alone
+need not decide whether a slope is rational.
+
+\subsection{Ten inequalities and their prices}
+For a real parameter $m$ let $\cP(m)$ be the set of $a\in\R^3$
+satisfying Table~\ref{tab:rows} in every order $i,j,l$ of the sensors.
+Write $a_\Sigma=\sum_i a_i$. A normal in the table lists coefficients
+in the order $i,j,l$. In particular $211$ means $2a_i+a_j+a_l$.
+The bounds imply nonnegativity. The subscripts on $b_z(m)$
+refer to these ordered normals, with the order understood.
+
+\begin{table}[htb]
+\caption{The lower bounds defining $\cP(m)$.}\label{tab:rows}
+\centering
+\begin{tabular}{@{}cll@{}}
+\toprule
+Normal & Quantity & Lower bound $b_z(m)$\\
+\midrule
+$100$ & $a_i$ & $\dim S_i$\\
+$110$ & $a_i+a_j$ & $\dim S_{ij}+\dim(S_i\cap S_j)$\\
+$211$ & $a_\Sigma+a_i$ &
+$k+\tau+\max\left\{\begin{aligned}
+ &\dim(S_{ij}\cap S_{il})+\dim(S_i\cap J),\\[-2pt]
+ &\dim Z_i+\dim(S_i\cap C)
+\end{aligned}\right\}$\\
+$111$ & $a_\Sigma$ & $k+\tau+m$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use $\cP_{\out}=\cP(m_{\out})$ and $\cP_{\inn}=\cP(m_{\inn})$.
+Both are contained in the cut polyhedron. The singleton and
+pair bounds already follow from \cite[Proposition~2.6, (2.13)]{Lu}.
+For a pair, partitioning it into singletons adds
+$\dim S_i+\dim S_j-\dim(S_i+S_j)=\dim(S_i\cap S_j)$.
+All ten normals occur in the inner test of
+\cite[Proposition~B.1]{Lu}. Proposition~\ref{prop:eliminate}
+computes the bounds after elimination, and Theorem~\ref{th:charges}
+proves the outer inequalities for the stochastic encoders.
+
+The second term in the maximum for $211$ cannot be omitted. Let
+$x,y,u,v,w$ be independent standard Gaussians with readings
+$(x,u,w),(y,v,w),(x+y,v,w)$ and target $(x,u+v,w)$.
+Writing $E=\operatorname{span}(e_1,e_2)$ in target coordinates, we get
+\[
+ S_1=S_{23}=\R e_2,\qquad S_2=S_3=0,\qquad
+ S_{12}=S_{13}=E,\qquad K=E\times\{0\}.
+\]
+Indeed the repeated coordinates $v,w$ vanish in any scalar
+cycle, leaving $x=\alpha x'$, $y=\alpha y'$, $u=\beta x'$
+with arbitrary $\alpha,\beta$. Thus $J=0$, $C=S_1$ and
+$\mu_1=1$. The two terms at $i=1$ are $2$ and $3$.
+In sensor order the singleton bounds are $(1,0,0)$ and the
+doubled bounds are $(6,4,4)$. The pairs $12,13,23$ require
+$(2,2,1)$ and both polyhedra require total $4$.
+The budget $(1,3/2,3/2)$ satisfies every row except the first
+doubled bound. It gives $a_\Sigma+a_1=5$, enough for the
+first term alone.
+
+In decreasing price order
+$p_i\ge p_j\ge p_l\ge0$ put
+\begin{equation}\label{eq:price}
+\begin{aligned}
+ C_m(p)={}&(p_i-p_j-p_l)_+ b_{100}(m)+(p_j-p_l)b_{110}(m)\\
+          &+\min\{p_l,p_i-p_j\}\,b_{211}(m)
+                         +(p_j+p_l-p_i)_+ b_{111}(m).
+\end{aligned}
+\end{equation}
+We use subscripts $\inn,\out$ also for $C_m$. The four multipliers
+in \eqref{eq:price} express $p$ as a nonnegative combination of
+the corresponding normals. As in \cite[Proposition~B.1]{Lu},
+the cone $p_i\ge p_j+p_l$ uses $100,110,211$ and the cone
+$p_i\le p_j+p_l$ uses $110,211,111$.
+Thus $C_m(p)$ is a lower bound on
+$p\cdot a$ throughout $\cP(m)$. The total has multiplier
+$\alpha(p)=(\sum_i p_i-2\max_i p_i)_+$. We call $p$
+\emph{strictly balanced} if $\alpha(p)>0$.
+
+Our first result gives the two polyhedra and shows that the
+price calculation is exact on each. It also identifies every
+attainable point on the outer boundary.
+
+\begin{theorem}\label{th:rates}
+In the model of Definitions~\ref{def:policy} and~\ref{def:budgets}
+the following hold.
+\begin{enumerate}
+\item $\cP_{\inn}\subseteq\cU\subseteq\cR\subseteq\cR_{\seq}
+       \subseteq\cP_{\out}$, and $\cU\subseteq\cU_{\seq}
+       \subseteq\cR_{\seq}$. Every inner budget has deterministic
+       codes with the error bound on the entire support.
+       The inner set equals the region in \cite[Definition~2.3]{Lu}.
+\item For $m=m_{\out},m_{\inn}$ the minimum of $p\cdot a$
+       over $\cP(m)$ is \eqref{eq:price}. Uniformly over admissible
+       policies, for every fixed $p\ge0$,
+\begin{equation}\label{eq:cost}
+ b C_{\out}(p)-O_p(1)\le L_b(p)\le L_b^{\mathrm u}(p)
+                          \le b C_{\inn}(p)+o(b).
+\end{equation}
+       The upper remainder can be taken bounded unless some
+       irrational point satisfies $2\mu_\xi>c+f$.
+\item In the absence of an exception the four regions coincide
+       with $\cP_{\out}$. At an exception all four are proper subsets
+       of $\cP_{\out}$, and
+\begin{equation}\label{eq:strictclaim}
+        \liminf_{b\to\infty} L_b(p)/b>C_{\out}(p)
+                       \qquad\text{if }\alpha(p)>0 .
+\end{equation}
+       For every model, the intersection of any of the four regions
+       with $\partial\cP_{\out}$ is exactly
+       $\cP_{\inn}\cap\partial\cP_{\out}$. This equality also holds
+       with the boundary of the cut polyhedron in place of
+       $\partial\cP_{\out}$.
+\end{enumerate}
+\end{theorem}
+
+Thus the price limits are $C_{\inn}(p)$ at all prices in the
+nonexceptional case and whenever $\alpha(p)=0$ in the exceptional
+case. At an exception $C_{\inn}(p)-C_{\out}(p)=\alpha(p)h/2$.
+Section~\ref{sec:rational} also gives a range of strictly balanced
+prices with exact inner cost.
+
+The remaining question is whether a code can improve on
+$\cP_{\inn}$. For an exception define
+\begin{equation}\label{eq:rdef}
+   D_\lambda=\{v-\lambda u:(u,v)\in K\},\qquad
+   r=\dim A-\dim(A\cap D_\lambda).
+\end{equation}
+We shall see that $r$ is the largest number of scalar cycles with
+separate demands $x'+\lambda y'$ that split off simultaneously
+by invertible changes at the sensors and the target.
+In particular $r\ge h$. At a harmonic point a permutation and
+rescaling of the local readings reduces the coefficient to $-1$.
+For the next test we compute all spaces after this permutation. Define
+\begin{equation}\label{eq:private}
+\begin{aligned}
+ \cD&=\{(u_1,u_2,u_3)\in S_1\times S_2\times S_3:\textstyle\sum_i u_i=0\},
+         &d_0&=\dim\cD,\\
+ P_i&=\pr_i\cD,\qquad P_{\mathrm s}=P_1+P_2+P_3,&
+ L_0&=\{(u_1-u_2)/2:u\in\cD\}.
+\end{aligned}
+\end{equation}
+Here $P_{\mathrm s}=P_1+P_2$ and similarly for the other two pairs.
+Since $u_1+u_3/2=(u_1-u_2)/2$, the cycle contributions using the
+three private directions $u_1,u_2,u_3/2$ give $L_0\subseteq A$.
+The kernel of $u\mapsto(u_1-u_2)/2$ on $\cD$ consists of
+$(z,z,-2z)$ for $z\in P_0$. Thus $\dim L_0=d_0-\tau$. Put
+\begin{equation}\label{eq:chi}
+        m_0=\dim(A/L_0),\qquad
+        j_0=\dim((A+P_{\mathrm s})/P_{\mathrm s}),\qquad
+        \chi=2m_0-j_0 .
+\end{equation}
+These are ranks in the target, with $0\le j_0\le m_0$.
+In the absence of singleton changes, $\chi=\mu$.
+
+\begin{theorem}\label{th:threshold}
+Suppose there is an exception.
+\begin{enumerate}
+\item Both uniform regions equal $\cP_{\inn}$ if and only if the
+coefficient is harmonic. At every other coefficient there is an
+all-precision uniform budget of total strictly less than $k+\tau+\mu$.
+\item At a harmonic coefficient with $\chi\le 8$, all four regions
+equal $\cP_{\inn}$. For all fixed $p\ge0$,
+\[
+          b C_{\inn}(p)-O_p(\log(2+b))\le L_b(p)
+                            \le b C_{\inn}(p)+O_p(1).
+\]
+\item At a harmonic coefficient with $r\ge6000$, there is an
+all-precision mean squared error budget of total strictly less than
+$k+\tau+\mu$. This is a sufficient condition.
+\end{enumerate}
+\end{theorem}
+
+For (1), Section~\hyperlink{subsection.6.5}{6.5} gives the
+nonharmonic construction and Section~\hyperlink{subsection.9.2}{9.2}
+proves the harmonic converse by restricting the input to cycles.
+The mean squared error converse in (2) uses the same restriction
+and concludes in Section~\hyperlink{subsection.9.5}{9.5}.
+The construction for (3) requires cycles that split off.
+We apply Lemmas~\ref{lem:pack} and~\ref{lem:score} in
+Section~\hyperlink{subsection.10.4}{10.4}.
+Section~\hyperlink{subsection.10.5}{10.5} gives two targets on
+the same observations with the same cut ranks, polyhedra and
+exception. Under mean squared error only one admits a total
+below $k+\tau+\mu$.
+

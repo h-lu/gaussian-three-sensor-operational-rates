@@ -1,0 +1,510 @@
+\section{Extremal systems with prescribed target data}\label{sec:extrema}
+
+The examples in \eqref{eq:twins} leave a different classification
+question. Among all systems with prescribed values of the rate
+bounds, which ones suffice to attain the largest possible savings?
+We give a finite set of representatives, even when the scalar
+splitting rank $r$ is specified as well. The comparison is sharp
+over a class of systems. It uses local simulation in one direction
+and does not assert equality for each system in the class.
+
+\subsection{Keeping the cut spaces and a flag}
+We first fix a real noncoordinate coefficient $\lambda$ and
+prescribe the following subspaces of the target.
+\begin{equation}\label{eq:flag}
+             S_i,\quad S_{ij},\quad J\subseteq A\subseteq C ,
+        \qquad C=\bigcap_{i<j}S_{ij},\quad S_i+S_j\subseteq S_{ij}.
+\end{equation}
+Here $A$ is to be $Z_{[1:\lambda]}$. At an exception these data
+specify every row of the two polyhedra, by the comparison of
+$211$ terms in Corollary~\ref{cor:split}. They need not specify
+the whole relation $K$.
+
+Every admissible relation must contain
+\begin{equation}\label{eq:minrel}
+     K_{\min}=K_0+J^2+\{(z,\lambda z):z\in A\}.
+\end{equation}
+This space satisfies \eqref{eq:compatible}. Thus it suffices to
+check that its common space and its $\lambda$ space are exactly
+$J$ and $A$. Indeed a failure of either equality persists in
+every enlargement, and if both hold Theorem~\ref{th:simulation}
+realizes \eqref{eq:minrel}. When the check succeeds, this least
+relation attains the smallest price limits for all prices at
+once by Proposition~\ref{prop:compare}. With a common zero-target
+scalar added, it also attains the largest regions of all four
+kinds.
+
+To prescribe $r$ as well, put
+\begin{equation}\label{eq:VD}
+ \begin{aligned}
+ V&=C/J,& U&=A/J,& W&=C/A,& \pi&:V\to W,\\
+ E_i'&=((S_i\cap C)+J)/J,& D_0'&=\textstyle\sum_i E_i',&
+          v&=\dim U,& w&=\dim W .
+ \end{aligned}
+\end{equation}
+Let $(l_1,l_2,l_3)=(-1/\lambda,0,1/(1-\lambda))$, which are
+pairwise distinct.
+
+\begin{proposition}\label{prop:flags}
+Given the inclusions in \eqref{eq:flag}, these data occur if and
+only if the prescriptions
+\begin{equation}\label{eq:g0}
+  g_0:D_0'\longrightarrow W,\qquad
+                g_0|_{E_i'}=l_i\pi|_{E_i'}
+\end{equation}
+define one linear map and this map is injective on
+$R_0=D_0'\cap U$. In this case the attainable splitting ranks
+are all integers in
+\begin{equation}\label{eq:rflags}
+             \max(0,v-w)\le r\le v-\dim R_0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The intersection $K_0\cap C^2$ equals
+$\sum_i\iota_i(S_i\cap C)$. Indeed if $x_1+x_3,x_2+x_3\in C$
+with $x_i\in S_i$ then $x_3\in S_{12}$ by subtraction of
+$x_1$. Hence $x_3\in C$, and then both other vectors belong
+to $C$. Work in $V^2$ with the image of $K\cap C^2$ modulo $J^2$.
+Its $\lambda$ space must be $U$. Writing $d'=y-\lambda x$
+for the differences of its pairs, we must have
+\begin{equation}\label{eq:reducedrel}
+ K'=\{(x,\lambda x+d'):d'\in D',\ \pi x=g(d')\}
+\end{equation}
+for a subspace $D'\le V$ and a linear $g:D'\to W$. Indeed
+$\pi x$ is uniquely determined by $d'$ since the zero-difference
+pairs have $x\in U$, and all translates by such pairs are allowed.
+The three required inclusions for $S_i$ are precisely
+$D'\supseteq D_0'$ and $g|_{D_0'}=g_0$.
+
+There is no further common coefficient space exactly when
+$U\cap\ker g=0$. A common vector in $V$ belongs to $U$, and for
+$z\in U$ one only needs $(0,z)$ in addition to $(z,\lambda z)$
+to realize both coordinate pairs. Equation~\eqref{eq:reducedrel}
+contains $(0,z)$ exactly for $z\in\ker g$. Conversely, given
+such an extension, take the inverse image of $K'$ in $C^2$
+and add $K_0$. Its intersection with $C^2$ stays as prescribed,
+and \eqref{eq:compatible} holds. This proves the test, taking
+$D'=D_0'$ for the least relation.
+
+In these coordinates $(D_\lambda\cap C)/J=D'$ by the computation of
+$D_\lambda\cap C$ in Proposition~\ref{prop:factor}. Thus by
+\eqref{eq:rdef},
+\[
+                            r=v-\dim(U\cap D').
+\]
+Since $g$ is injective on this intersection, \eqref{eq:rflags}
+is necessary. Conversely extend $R_0$ to any space $R\le U$
+of dimension $v-r$, and extend $g_0|_{R_0}$ to an injection
+$R\to W$. Together with $g_0$ it defines a map on $D_0'+R$,
+whose intersection with $U$ is $R$. This realizes every stated
+rank.
+\end{proof}
+
+In particular, at a prescribed feasible rank one can always
+decrease $K$ by using only $D_0'+(U\cap D')$ in
+\eqref{eq:reducedrel}, restricting $g$, and adding only $K_0$
+outside $C^2$. This leaves all the data in \eqref{eq:flag}
+and $r$ unchanged. We use this reduction twice below.
+
+
+\subsection{One representative for six integers}
+Suppose that we prescribe just $\lambda$ at an exception and
+the six integers $k,c,f,\mu,\tau,r$. These determine the two
+total bounds. A single product of elementary systems suffices
+for comparison at all prices.
+
+\begin{theorem}\label{th:six}
+The possible integer data are exactly those satisfying
+\begin{equation}\label{eq:sixfeasible}
+ 0\le\tau\le f,\quad v=\mu-f,\quad h=2\mu-c-f,\quad
+                  1\le h\le r\le v,\qquad c\le k .
+\end{equation}
+Among all systems with these data, the representative in
+Table~\ref{tab:six} minimizes $c^-(p),c^+(p)$ at every price
+for both error criteria. With one further scalar observed by
+all three sensors and absent from the target it contains in
+each of its four regions every corresponding region in the class.
+\end{theorem}
+
+\begin{table}[htb]
+\caption{A representative at fixed $k,c,f,\mu,\tau,r$ and $\lambda$.}
+\label{tab:six}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Readings & Target & Copies\\ \midrule
+$x,y,x+y$ & $x+\lambda y$ & $r$\\
+$X,Y',X+Y'$ in dimension two &
+ $X+\left(\begin{smallmatrix}\lambda&1\\0&\lambda\end{smallmatrix}\right)Y'$
+   & $v-r$\\
+$(x,y),(z,w),(x+z,y+w)$ & $x+w$ & $f-\tau$\\
+$x,y,z$ & $x+y+z$ & $\tau$\\
+$(x,y),(x,z),(y,z)$ & $x+y+z$ & $r-h$\\
+$x,x,x$ & $x$ & $k-c$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:six} every row uses its own free parameters and
+different copies have separate targets. All parameters together
+have any centered Gaussian law nonsingular on their full space.
+
+\begin{proof}
+Necessity follows from the flag inclusions and
+Proposition~\ref{prop:factor}. In a given system replace each
+$S_i$ by $P_0$ and each $S_{ij}$ by $C$. In $C^2$ keep the old
+relation first, then restrict \eqref{eq:reducedrel} as above.
+Here $D_0'=0$ so just an injection of a $(v-r)$-space in $U$
+into $W$ remains. All the smaller spaces are contained in the
+original ones and the six integers are preserved.
+
+Choose bases for the injection and its image and use lifts
+through the flag. A source direction $z$ and its image with
+lift $x$ supply the coefficient pairs $(z,\lambda z)$ and
+$(x,\lambda x+z)$. These give the two-dimensional row of
+Table~\ref{tab:six}, which uses $v-r$ directions in $W$.
+The unused directions of $U$ give $r$ scalar cycles.
+The unused directions of $W$ number
+$w-(v-r)=r-h$ and require only that all pair cuts be full
+on each such line. The fifth row has this property and zero
+coefficient relation. The $J$ part has full coefficient relation
+$J^2$, with the three private spaces equal to $P_0$. This
+gives the third and fourth rows. Outside $C$ only common
+coordinates are needed. This construction also realizes every
+choice in \eqref{eq:sixfeasible}. The comparisons follow from
+Theorem~\ref{th:simulation} and Proposition~\ref{prop:compare},
+using the inclusion into the original data.
+\end{proof}
+
+At unit prices this representative attains the largest possible
+saving from the inner bound since it preserves the total. For
+unequal prices it still minimizes the costs themselves, but the
+replacement can change other rows of the polyhedra. We next keep
+all the row values.
+
+
+\subsection{A finite family preserving every row}
+For a fixed coefficient we now give a list of small systems
+whose direct sums suffice for sharp comparisons even when the
+entire flag and the splitting rank are imposed. All constructions
+use the representative in Theorem~\ref{th:simulation}, applied to
+explicit target subspaces.
+
+\begin{theorem}\label{th:catalogue}
+At each fixed rational noncoordinate coefficient there is a list
+of $41$ labelled constructions with target dimension at most
+five each. They can all be realized on at most twenty input
+dimensions each, with rational data. For any system with this
+exception, some direct sum from the list has, up to an isomorphism
+of targets, the same data \eqref{eq:flag}, the same $r$, and
+a coefficient relation contained in the original one.
+
+Consequently, if the values of all ten rows of both polyhedra
+and the exceptional coefficient are fixed, the union over such
+models of each operational region equals the union over the
+finitely many qualifying sums, with one common zero-target scalar
+added. The minima of either normalized price limit, for either
+error criterion, are attained among the qualifying sums. One may
+also prescribe any of $k,c,f,\mu,\tau,r$ in these conclusions.
+\end{theorem}
+
+Here a labelled construction specifies which sensors play each
+role. We give the list and the proof together. We will use
+Lemma~\ref{lem:triple} also for a triple of subspaces in an
+ambient vector space. Its proof gives one-dimensional pieces
+belonging to any specified subset of the three spaces, and
+planes with three distinct lines. A complement to the span
+gives the pieces belonging to none.
+
+\begin{proof}
+In Steps 1--3 we classify the data of \eqref{eq:flag}, with
+relation \eqref{eq:minrel}. We use $31$ constructions for these data.
+In Steps 4--5 ten further constructions account for the rank
+constraint. We use $U,V,W$ in the sense of \eqref{eq:VD}
+throughout this proof.
+
+\pa{Step 1. Outside the common pair space}
+We decompose $S_{12},S_{13},S_{23}$ by Lemma~\ref{lem:triple}.
+Their common part is $C$. Modulo $C$ a single $S_i$ can occur
+only in the intersection of the two incident pair spaces. Choose
+a basis there adapted to its image and take lifts in $S_i$ on
+that image. Changing any lift by an element of $C$ preserves
+membership in the incident pair spaces. We thus obtain the following $11$ pieces outside $C$.
+\begin{itemize}
+\item one line in none of the pair spaces, and three choices
+of a line in just one pair space,
+\item a line in the two pair spaces incident to $i$, with
+$S_i$ either zero or the whole line, giving six choices,
+\item a plane with three different pair lines.
+\end{itemize}
+Unspecified single spaces vanish on each piece. We now work
+inside $C$, so every pair space is full.
+
+\pa{Step 2. The quotient by $J$}
+With \eqref{eq:VD}--\eqref{eq:g0}, $E_i'\cap U=0$ because
+$g_0$ vanishes on this intersection. Also $E_i'\cap E_j'=0$,
+since the $l_i$ are distinct. Set $F_i'=\pi E_i'\le W$ and let
+$e_i':F_i'\to E_i'$ be the inverse of the projection. On the
+space of relations $\sum_i x_i=0$ with $x_i\in F_i'$ put
+\[
+                R(x)=\sum_i e_i'(x_i)\in U,\qquad
+                          L(x)=\sum_i l_i x_i\in W .
+\]
+Then
+\begin{equation}\label{eq:RL}
+          \im R=R_0,\qquad g_0 R=L,\qquad \ker R=\ker L .
+\end{equation}
+Conversely the kernel identity gives precisely the consistency
+and injectivity in \eqref{eq:g0}. For the same triple $F_i'$
+and dimension of $U$, the lifts satisfying \eqref{eq:RL} are
+equivalent. Indeed the common kernel determines an isomorphism
+between the two images of $R$, which extends to an isomorphism
+on $U$. Once the maps $R$ agree, differences in the lifts vanish
+on relations and so are restrictions of a single map
+$\sum F_i'\to U$. Extend this map to $W$ and use the corresponding
+shear in $V= W\oplus U$, with a chosen splitting.
+
+We may thus decompose the three $F_i'$ in $W$ and for each
+piece supply exactly $\rank L$ independent directions of $U$.
+These ranks add on a direct sum. The explicit possibilities
+modulo $J$ are as follows.
+\begin{itemize}
+\item A line of $W$ used by none or by just one of the $F_i'$
+requires no $U$ direction. This gives four choices.
+\item A line used by exactly two of them requires one $U$
+direction. For each of the three choices use the two lines
+$(1,l_i)$ in coordinates $(w',u')$ with $U$ the second axis.
+\item A plane of $W$ with three distinct lines requires one
+$U$ direction. Its one relation has nonzero weighted sum since
+the $l_i$ are distinct. In coordinates $(w_1',w_2',u')$ the
+three lifted generators may be taken as $(1,0,0),(0,1,0),(1,1,1)$.
+\item A common line of $W$ requires one $U$ direction.
+Take all three lines $(1,l_i)$ in the plane with axes $W,U$.
+The two-dimensional relation space in $W$ has weighted sum
+of rank one.
+\item Any remaining direction of $U$ gives a line with no
+$E_i'$ and $W=0$.
+\end{itemize}
+The common line case has two possible lifts at the next step.
+Counting those separately gives eleven choices in this step.
+
+\pa{Step 3. Lifting through $J$}
+Set $B_i'=S_i\cap C$, $J_i=S_i\cap J$ and $J_*=\sum_i J_i$.
+By Lemma~\ref{lem:triple}, the triple of subspaces $J_i$ in $J$
+uses the eight line choices (including an unused line) and the
+plane with three distinct lines.
+This supplies nine pieces. We must also determine how $B_i'$
+lifts $E_i'$.
+
+On the space of relations among the $E_i'$ the sum of the
+lifts to $B_i'$ gives a well-defined linear map to $J/J_*$.
+This space of relations is $\ker R$ in \eqref{eq:RL}.
+It has one dimension per common line of $W$ and no others.
+Its projection into each $E_i'$ is injective, since any two
+of the $E_i'$ meet only at zero. Arbitrary basis changes among the
+common lines act by the same changes on this relation space.
+Together with basis changes on unused $J$ directions they put
+the map into rank normal form. Thus on each common line either
+there is no addition, or we attach one unused $J$ line.
+In the latter case take the generators
+\[
+             (1,l_1,0),\quad(1,l_2,0),\quad(1,l_3,1)
+\]
+in coordinates $(w',u',z')$ with last axis in $J$.
+
+For completeness, after this choice any discrepancies in the
+relation sums in $J_*$ can be corrected by the three separate
+lift choices in $J_i$. Indeed take a linear section of addition
+onto $J_*$ and extend the three corrections from the injective
+projections of the relation space. Any remaining differences
+vanish on relations and can be removed by one shear from $V$
+into $J$. This accounts for all the lifts. The count so far
+is $11+11+9=31$. This includes arbitrary intersections of the
+original $S_i$ in $J$.
+
+
+\pa{Step 4. A subspace specifying the extension}
+Use the reduction after Proposition~\ref{prop:flags}. Thus
+$D'=D_0'+R'$ with $R'=D'\cap U$ and $\dim R'=v-r$.
+Write $W_0=g_0 R_0$ and $Q'=W/W_0$. The complement to $R_0$
+in $U$ in Step 2 consists of the unused $U$ lines, and $R'$
+contains $R_0$. Changes of basis on these unused lines and
+shears from them into $R_0$ preserve the $E_i'$. It follows
+that the only additional datum up to these changes is
+\begin{equation}\label{eq:markspace}
+                 G=g(R')/W_0\le Q',\qquad
+                 \dim G=v-r-\dim R_0 .
+\end{equation}
+Indeed we may choose the corresponding unused $U$ directions,
+map them to any basis of $G$ modulo $W_0$, and change the lifts
+by elements of $W_0$ using the shears. Each such change extends
+to the flag since all $E_i'$ are in the other summands.
+
+By \eqref{eq:RL}, $W_0$ contains every line piece of $W$ used
+by at least two of the $F_i'$. In each plane of three different
+lines it is the line spanned by the weighted sum of the one
+relation, distinct from all three lines. For example with
+directions $(1,0),(0,1),(1,1)$ this vector can be written
+$(l_1-l_3,l_2-l_3)$. Thus
+\begin{equation}\label{eq:markdecomp}
+         Q'=Q_{\rm p}\oplus Q_1\oplus Q_2\oplus Q_3\oplus Q_{\rm o},
+      \qquad \im(F_i'\to Q')=Q_{\rm p}\oplus Q_i .
+\end{equation}
+Here the five summands come respectively from the planes, the
+three kinds of exclusive lines, and unused lines of $W$.
+
+For reducing $G$ we can perform independent basis changes on
+the five summands, shears from $Q_i$ into $Q_{\rm p}$, and
+shears from $Q_{\rm o}$ into all the other summands. To see
+that these changes lift to the original flag, use simultaneous
+basis changes on the copies of a plane, and lift a shear out
+of $Q_i$ through the line $F_i'$ in each receiving plane.
+Shears out of the unused part of $W$ are unrestricted.
+These maps preserve the triple in $W$ and act identically on
+the common lines. They lift through $U$ by \eqref{eq:RL},
+using the induced map on $R_0$ and correcting the lifts by
+a shear as in Step 2. They intertwine $g_0$ by \eqref{eq:g0}.
+They can be taken to act identically on the common-line pieces,
+hence do not affect the attachments to $J$ in Step 3.
+
+\pa{Step 5. The last ten constructions}
+We first separate the projection of $G$ to $Q_{\rm o}$ by the
+shears out of that space. We then split off the intersection with
+$Q_{\rm p}$ by the shears from $\bigoplus_i Q_i$ into $Q_{\rm p}$.
+More explicitly, the first operation subtracts the other
+components of a linear section of the projection. The second
+subtracts the $Q_{\rm p}$ component of a section over the
+projection to $\bigoplus_i Q_i$. It remains to classify
+$G'\le\bigoplus_i Q_i$ by independent changes in these three
+spaces. This is the triple of kernels of the projections on
+$G'$. An isomorphism on $G'$ matching the kernels induces
+isomorphisms on the images that extend over the $Q_i$. The
+three kernels have zero intersection. The three-subspace
+decomposition therefore leaves seven labelled line choices
+and one plane.
+
+In all, the extra pieces in \eqref{eq:markspace} are
+\begin{itemize}
+\item a line in $Q_{\rm o}$, or a line in $Q_{\rm p}$,
+\item one line with nonzero projections to any nonempty subset
+of the three $Q_i$, with coefficients one on that subset,
+\item a plane $z_1+z_2+z_3=0$ using one line in each $Q_i$.
+\end{itemize}
+For each piece we take the underlying blocks of Step 2 and
+as many unused $U$ lines as the dimension of the indicated
+subspace. We choose a basis of the subspace and lift it to $W$
+within these blocks. For a plane contributing to $Q_{\rm p}$
+we can use its first line, since that line meets $W_0$ only
+at zero. By Step 4 the images of the new $U$ directions under
+$g$ can be taken to be these particular lifts.
+We lift them further to vectors $x\in C$ in the same blocks.
+Changing an $x$ by a vector of $A$ only adds a pair already
+in \eqref{eq:minrel}. For the corresponding unused directions
+with representatives $z\in A$, we adjoin to \eqref{eq:minrel}
+the pairs
+\begin{equation}\label{eq:attachment}
+                             (x,\lambda x+z).
+\end{equation}
+This is exactly the injection in \eqref{eq:reducedrel}. These
+ten extra constructions have target dimension at most five,
+the last one using three exclusive lines and two $U$ lines.
+All choices in the list admit rational coordinates at rational
+$\lambda$.
+
+The direct sum thus obtained has the same flag and rank and
+a relation contained in the given one after identifying targets.
+Theorem~\ref{th:simulation} realizes each piece on at most
+twenty dimensions. At an exception the $211$ terms use the
+first branch, so the full row values are preserved. Apply
+Proposition~\ref{prop:compare} and supply one common scalar for
+the region comparison. Conversely each qualifying sum with that
+scalar belongs to the prescribed class. There are only finitely
+many sums up to multiplicities since each piece has positive
+target dimension and the inner total bounds $k$ from above.
+\end{proof}
+
+
+\subsection{Finitely many minimal patterns for a strict saving}
+We describe one consequence for classes in unbounded dimension.
+It separates the finite rank calculations from an unresolved
+operational question. Fix the rational coefficient, a price $p$,
+and one error criterion. For the cost take either the lower or upper
+normalized limit, or the infimum over the corresponding
+all-precision or subsequence region.
+
+For a piece in the proof of Theorem~\ref{th:catalogue} compute
+$h'=2\dim Z_{[1:\lambda]}-c-f$ even if it is nonpositive.
+The only piece with positive $h'$ is the unused $U$ line,
+a scalar cycle with $h'=1$. Indeed inside $C$ this number is
+$v-w$. Among the first $31$ pieces the only negative contributions
+are a line of $W$ used at most once, or a plane of $W$ with
+three distinct lines. Each contributes $-1$. Each additional
+piece attaches no more $U$ directions than the number of such
+negative pieces it uses. Group every piece with negative $h'$
+with $-h'$ scalar cycles. This leaves $h>0$ ungrouped scalar
+cycles and otherwise only systems with $h'=0$. We use $41$
+multiplicities, one for the free scalar cycles and one for
+each of the other constructions after this grouping.
+
+\begin{corollary}\label{cor:patterns}
+Fix a nonnegative real threshold $\Delta$. Among the integer
+data consisting of $k,c,f,\mu,\tau,r$ and all row values of both
+polyhedra, those admitting some system with a saving strictly
+greater than $\Delta$ from $C_{\inn}(p)$ form a finite union
+of sets
+\begin{equation}\label{eq:semi}
+                    b_0+\sum_{j=1}^{41}\Z_{\ge0}\,d_j' .
+\end{equation}
+Here double the row values to use integer coordinates. The
+period vectors $d_j'$ are explicit contributions of the grouped
+constructions. The proof does not compute all possible starting
+vectors $b_0$.
+\end{corollary}
+
+\begin{proof}
+At the fixed coefficient the data add on these products.
+For the splitting rank this follows from \eqref{eq:rdef}.
+For a grouped summand with $h'=0$, the specified slope attains
+the half-dimension threshold and no point exceeds it by
+\eqref{eq:majority}. The first $211$ branch applies here too.
+The row values therefore add, using the same branch and the
+same total formulas also for a free scalar cycle. Formula
+\eqref{eq:price} gives additivity of the inner prices.
+
+Use one common zero-target scalar on the whole product, with
+independent nonsingular laws on the pieces. In any of the
+interpretations, adjoining a grouped summand or a free scalar
+cycle cannot reduce the saving. Indeed a code for the enlarged
+product can concatenate the original reports and an inner code
+of minimum price for the added summand. Only a fixed shift
+in precision is required, which preserves each of the limits
+and the two budget conventions. The original common scalar
+remains available. Thus the set of multiplicity vectors with
+first coordinate positive and saving greater than $\Delta$ is
+upward closed.
+
+An upward closed subset of $\Z_{\ge0}^{41}$ has finitely many
+minimal elements. Otherwise an infinite sequence of different
+minimal elements would contain an infinite coordinatewise
+nondecreasing subsequence, by successively extracting such a
+subsequence in each coordinate. For a sequence of nonnegative
+integers we may take a constant subsequence if it is bounded
+and a strictly increasing one otherwise. Every element dominates a
+minimal one by descent in the sum of coordinates. Taking the
+linear image of these finitely many translated orthants gives
+\eqref{eq:semi}, and Theorem~\ref{th:catalogue} makes the
+existence test exact over the prescribed class.
+\end{proof}
+
+At unit prices and threshold zero, absence of such a saving
+for a budget region is exactly equality of that region with
+$\cP_{\inn}$, since only the total can distinguish the two
+bounds. If just the six integers are retained, Theorem~\ref{th:six}
+gives the same finite-pattern conclusion using the six coordinates
+$(h,r-h,v-r,f-\tau,\tau,k-c)$. In particular an increase of
+$r-h$ adds a scalar cycle together with the fifth row of
+Table~\ref{tab:six}. In either statement, finite generation
+alone gives no algorithm for deciding the remaining individual
+coding problems.
+

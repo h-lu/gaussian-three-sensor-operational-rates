@@ -1,0 +1,313 @@
+\begin{abstract}
+We study separate prefix descriptions of one draw of three jointly
+Gaussian vectors for estimating a linear target. We prove ten
+inequalities for expected lengths normalized by the logarithm of
+inverse root mean squared error. The region is strictly smaller
+than this outer polyhedron if and only if a rational coefficient
+other than zero or one occurs on more than half of a target quotient.
+Even then we determine the attainable part of every proper face
+of the polyhedron. General interior membership remains open.
+We characterize when the known inner bound is exact for almost
+sure accuracy. The same test holds for mean squared error when
+the target map has rank or nullity at most eight. In higher
+dimensions two targets on the same observations can have identical
+polyhedral bounds yet differ in whether the inner bound is exact
+for mean squared error.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+How much must each of three sensors transmit if a decoder needs
+one linear function of their readings? Consider the single-sample
+Gaussian problem of \cite[Definition~2.1]{Lu}. The readings can
+satisfy arbitrary real linear relations. Each sensor sees only
+its own vector and sends one binary prefix word. The terminals
+can use independent private randomness. At root mean squared
+error $2^{-b}$ we seek all triples $a$ for which the three
+expected lengths are at most $a_i b+o(b)$ for every sufficiently
+large $b$.
+
+A cut bound gives the decoder all readings outside a subset
+of sensors. The remaining variation of the target has a dimension,
+and that dimension is a lower bound on the sum of the corresponding
+$a_i$. Inside the polyhedron given by the seven cuts, the
+eight-weight program of \cite[Definition~2.3 and Theorem~2.4]{Lu}
+gives an achievable polyhedron. The converse there decides
+attainability at every coordinatewise minimal cut point and
+whenever one budget is zero or at least the dimension of its
+reading. It also leads to a test for sharpness of the cuts
+at prescribed prices \cite[Corollary~2.5]{Lu}. Elsewhere the
+program can exclude attainable points \cite[Section~3.3]{Lu}.
+
+Which points on a cut face are attainable if some budgets can
+still be reduced? We answer this question by giving a second
+outer polyhedron. The test in \cite[Proposition~B.1]{Lu} uses
+one common auxiliary weight for ten price directions. The same
+test appears in the unpublished manuscript
+\cite[Corollary~9.10]{Singular}. We eliminate that weight and obtain
+explicit bounds in the three budget coordinates. In the same
+ten directions we prove bounds for all policies. Only the
+total-length bound can differ. We determine exactly when the
+new outer polyhedron is the operational region and, in every
+case, which points of its boundary and of the cut boundary are
+attainable. The answers also hold along subsequences of precisions.
+
+\subsection{Two examples and the general test}
+For an example with a gap above cuts, take four independent
+standard Gaussians $x,y,z,w$ with readings and target
+\[
+                (x,y),\quad(z,w),\quad(x+z,y+w),
+                \qquad x+w .
+\]
+Nonnegativity and the pair cuts $a_i+a_j\ge1$ give a minimum
+total of $3/2$. The exact region adds $a_1+a_2+a_3\ge2$.
+This example already follows from \cite[Theorem~2.4 and
+Proposition~2.6]{Lu}. Indeed the changes $(t,-t,0,0)$ and
+$(0,0,t,-t)$ in $(x,y,z,w)$ vanish at sensors 2 and 1,
+respectively. They give the same third reading and opposite
+targets $t,-t$, so \cite[(2.12) and (2.14)]{Lu} give the
+total bound. Each pair can supply two scalars whose sum is
+$x+w$, namely $(x,w)$, $(x-y,y+w)$ or $(w-z,x+z)$ for
+pairs $12,13,23$. Quantizing them gives the permutations of
+$(1,1,0)$. By the zero-budget converse these belong to the
+earlier achievable polyhedron. Their convex hull and all larger
+budgets fill the stated region, since $\sum_i\min(a_i,1)\ge2$
+under the pair and total bounds.
+
+For comparison consider independent standard real $X,Y$ with
+readings $X,Y,X+Y$ and target $X+3Y$. The same pair cuts give
+our outer polyhedron, and adding the total bound two gives
+the earlier achievable polyhedron. Figure~\ref{fig:slice}
+shows a section. The base-$13$ construction of
+\cite[Section~3.3]{Lu} gives a point strictly between the two
+boundaries. We exclude every point
+on a pair face that fails the inner total bound, even if one
+could reduce another budget without violating any cut. At
+unit prices Proposition~\ref{prop:three} gives a lower bound
+$5/3$, compared with $21/13$ from \cite[Proposition~3.2]{Lu}.
+The exact scalar optimum remains open.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=8cm,y=6.4cm,>=Stealth]
+ \definecolor{inkblue}{RGB}{17,81,159}
+ \definecolor{deeporange}{RGB}{173,68,9}
+ \definecolor{sea}{RGB}{0,104,84}
+ \fill[blue!6] (0,1) -- (1,.5) -- (1.17,.5) -- (1.17,1.08) -- (0,1.08) -- cycle;
+ \fill[orange!10] (0,1) -- (1,.5) -- (.5,.5) -- cycle;
+ \draw[->] (0,.37) -- (1.21,.37) node[right] {$t$};
+ \draw[->] (0,.37) -- (0,1.13) node[above] {$u$};
+ \foreach \x/\lab in {0/0,.5/{\frac12},1/1}
+   \draw (\x,.38)--(\x,.36) node[below] {$\lab$};
+ \foreach \y/\lab in {.5/{\frac12},1/1}
+   \draw (.009,\y)--(-.009,\y) node[left] {$\lab$};
+ \draw[deeporange,thick] (0,1) -- (.5,.5) -- (1.17,.5);
+ \draw[inkblue,thick] (0,1) -- (1,.5);
+ \draw[inkblue,thick,dashed] (1,.5) -- (1.17,.5);
+ \draw[black!70,dashed] ({1/3},{2/3}) -- ({2/3},.5);
+ \node[inkblue] at (.73,.92) {Inner region};
+ \node[deeporange,anchor=east] at (.321,.60) {Outer bound};
+ \draw[deeporange,->] (.323,.604) -- (.368,.629);
+ \node[anchor=east] at (.38,.463) {$t+2u=5/3$};
+ \draw[->] (.39,.473) -- (.53,.564);
+ \coordinate (P) at ({1-ln(4)/ln(13)},{1-ln(2)/ln(13)});
+ \fill[sea] (P) circle (2.1pt) node[left] {$P$};
+ \draw[black,very thick] (.74,.4875)--(.76,.5125) (.74,.5125)--(.76,.4875);
+ \node[below] at (.75,.495) {$Q$};
+\end{tikzpicture}
+\caption{Budgets $(t,u,u)$ for the scalar target $X+3Y$.}
+\label{fig:slice}
+\end{figure}
+
+In Figure~\ref{fig:slice}, $P=(1-\log_{13}4,1-\log_{13}2)$
+is attainable with error at most $2^{-b}$ throughout the support.
+The point $Q$ represents $(3/4,1/2,1/2)$. Its first budget
+can decrease to $1/2$ without violating a cut, and its total
+$7/4$ exceeds $5/3$. With pair slacks $0,1/4,1/4$ the bound
+of \cite[Proposition~3.2, (3.6)]{Lu} reads
+$2-7/4\le 1/4+\min\{1/2,3/4\}$ after normalization.
+Thus $Q$ passes this test as well. Yet the last two budgets
+sum to one. We prove that on this face the first budget must
+be at least one.
+
+To describe the general test, write $F$ for the target map
+and $T$ for its image. Let $S_I$ be the subspace of target
+changes possible by varying only readings in $I$. Let $K\le T^2$
+consist of pairs $(u,v)$ for which three local vectors $w_i$
+give a supported input
+\[
+                  (xw_1,yw_2,(x+y)w_3)
+                 \quad\text{with target }xu+yv
+                           \quad\text{for all }x,y\in\R .
+\]
+The six $S_I$ for nonempty proper subsets, together with $K$,
+are our seven subspaces. Put $C=S_{12}\cap S_{13}\cap S_{23}$
+and let $J$ consist of $z$ with both $(z,0),(0,z)\in K$.
+For $\lambda\ne0,1$ set $A_\lambda=\{z:(z,\lambda z)\in K\}$.
+Then $J\subseteq A_\lambda\subseteq C$. The sole exception to
+outer equality occurs when
+\begin{equation}\label{eq:intro}
+             \dim(A_\lambda/J)>\tfrac12\dim(C/J)
+                 \quad\text{for some }\lambda\in\Q\sm\{0,1\}.
+\end{equation}
+For distinct coefficients the two quotient subspaces meet only at
+zero, so such a coefficient is unique. In the four-variable
+example, taking the first two readings to be $x'(u,v)$ and
+$y'(u,v)$ gives target $x'u+y'v$ for every $(u,v)\in\R^2$.
+Hence $K=T^2$ and $J=C=T$. For the scalar target $X+3Y$ we
+have $J=0$, $A_3=C=T$.
+
+In the vector example $X,Y,X+Y$ with target $X+\Gamma Y$,
+suppose $(X,Y)$ has full Gaussian support and $\Gamma,\Gamma-I$
+are invertible. Here $K$ is the graph of $\Gamma$, $C=T$,
+$J=0$. Thus \eqref{eq:intro} reduces to the rational eigenspace
+test of \cite[Corollary~3.1]{Lu}. In the general Gaussian
+model our outer polyhedron can be strictly smaller than the cut
+polyhedron, as the first example illustrates. At an exception
+the part of the region strictly inside the outer polyhedron
+and outside the achievable polyhedron remains open in general.
+
+Fix instead the three observations and vary the target of a given
+rank. Almost every target has exact outer bounds. We also compute
+the largest possible difference of the inner and outer total
+bounds from the observations and the target rank
+(Theorem~\ref{th:fixedreadings}). Both results follow by counting
+the copies of $x,y,x+y$ that can occur with separate scalar
+outputs $x+\lambda y$ under invertible local and output changes.
+
+\subsection{What the coefficient leaves undecided}
+Under \eqref{eq:intro}, any improvement on the minimum inner
+total requires slack in every outer inequality.
+A proof using ordinary cut converses would lose the information
+needed to bound that slack. We compare the words along
+zero-target changes and then vary two readings independently,
+completing them at the third. After observing the individual words,
+a difference of the two changes has small entropy relative to
+the sum of their entropies. A second combination with coefficients
+determined by $\lambda$ has large entropy. Integer relations
+between the combinations give the price bounds. Separately,
+we couple possible readings at a single sensor. If every word
+there has a cell given measurably by a union of $2^{o(b)}$ convex
+sets at fixed random seed, no leading improvement is possible.
+
+Call the error requirement \emph{uniform} when the error norm
+must be at most $2^{-b}$ almost surely. At an exception the
+inner polyhedron is the entire uniform region exactly for
+$\lambda\in\{-1,1/2,2\}$. These three harmonic coefficients
+are equivalent under permutations and rescalings of the
+readings. For mean squared error the same test holds whenever
+the rank or the nullity of the target map on the observation
+support is at most eight. Proposition~\ref{prop:fixedchi} gives
+a more general sufficient condition using the observation spaces
+and the target rank.
+In particular for $X,Y,X+Y$ with $(X,Y)$ of full support and target $X-Y$ in
+dimension $m$, the inequalities
+\[
+        a_i\ge0,\qquad a_i+a_j\ge m\quad(i\ne j),\qquad
+                              a_1+a_2+a_3\ge2m
+\]
+are exact for mean squared error through $m=8$, extending
+the range $m\le2$ in \cite[Proposition~2.6 and Corollary~3.1]{Lu}.
+We count how many distant alternatives at the same words can
+survive exchanges of readings.
+
+For this difference target the earlier manuscript
+\cite[Theorem~14.1]{Singular} gives the uniform region in every
+dimension and a strict
+saving in total length under mean squared error for $m\ge7000$.
+The digit construction for rational nonharmonic coefficients
+also appears in \cite[Theorem~13.1(3)]{Singular}.
+
+Here we use a common real projection and a ternary measurement
+to code fine digits jointly across scalar summands. With enough
+such summands we obtain a strict saving in mixed systems even
+when the inner and outer total bounds
+differ by only $1/2$. We construct two targets on the same
+observations with identical polyhedral bounds. Under mean squared
+error only one admits a total below the minimum over the inner
+polyhedron. For the pure difference target our construction
+suffices for $m\ge6000$. Both $7000$ and $6000$ depend on the
+choice of coding parameters.
+
+The seven subspaces have a second role. They determine whether
+one system can simulate another by local linear substitutions
+(Theorem~\ref{th:simulation}). Given the exceptional coefficient
+and the values of the ten inner and ten outer bounds, which
+budgets occur for at least one system with these data?
+Theorem~\ref{th:catalogue} reduces this union to finitely many
+products from a list of $41$ labelled systems, with one common
+scalar added. Each system in the list has target dimension at
+most five. When only six dimensions are prescribed along with
+the coefficient, a single explicit product suffices
+(Theorem~\ref{th:six}).
+
+Even for one fixed exceptional coefficient, however, the degree
+needed for a polynomial equation on the graph of the optimal
+cost can grow without bound. To prove Theorem~\ref{th:degree}
+we compare upper and lower estimates for the saving when one
+sensor is much cheaper than the other two.
+
+\subsection{Related models}
+In networked control, Li, Tanaka and Kim \cite[Theorem~1]{LTK}
+give directed-information lower bounds on rates with several
+sensors and a causal decoder. The one-decision comparison in
+\cite[Section~2.2]{Lu} shows why cut information alone can miss
+the prefix cost. Krithivasan and Pradhan give achievable
+rate-distortion regions for a linear combination of jointly
+Gaussian sources under squared error, first for two sources
+\cite[Theorem~3.1]{KP} and then for any number of sources
+\cite[Theorem~4.1]{KP}. Their block length grows. Misra, Goyal
+and Varshney \cite{MGV} analyze high-resolution distributed
+scalar quantizers for computing functions. Here the precision
+increases on a single draw in fixed dimension and all measurable
+local encoding maps are allowed.
+
+For readings $a,b,a+b$ and demand $a+\lambda b$ over $\F_q$,
+$\lambda\ne0,1$, Sun \cite[Theorem~4 and Section~4.2]{Sun}
+shows that at a harmonic coefficient in odd characteristic the
+three messages of any zero-error code determine both inputs.
+The proof exchanges readings. For fixed $q$, uniform inputs and
+vanishing block error probability, the optimal sum rate is $3/2$ field
+symbols per instance exactly when $\lambda$ lies outside the
+prime subfield \cite[Theorem~7]{Sun}. For real Gaussian inputs
+a small mean squared error still allows large errors on some
+exchanged pairs.
+
+For three sensors in Sun's symmetric model
+\cite[Sections~2.1--2.2 and Theorem~1]{Generic} the observation
+and demand matrices have the same fixed size $\nu\times\mu$,
+where $1\le\nu\le\mu\le3\nu$.
+All entries are drawn independently and uniformly over the field.
+One conditions on full row rank of each matrix and full column
+rank of the stacked observation matrix. For each draw the matrices
+stay fixed as the block length grows and the error probability
+for uniform data tends to zero. The generic capacity is the limit in probability
+over these draws as the field size grows. In
+Theorem~\ref{th:fixedreadings} we fix the real observation spaces
+and vary only the target of a given rank.
+
+\pa{Organization}
+Section~\ref{sec:rates} states the rate theorems.
+Section~\ref{sec:simulation} uses the seven spaces to classify local
+substitutions, separate scalar summands and compare targets of
+a given rank.
+Sections~\ref{sec:graph}--\ref{sec:construction} establish the
+outer and inner bounds. Sections~\ref{sec:rational}
+and~\ref{sec:posterior} analyze the information required to
+improve the inner total. Sections~\ref{sec:harmonic}
+and~\ref{sec:separation} give the crossing argument, the codes
+using rare errors, and the price complexity theorem.
+Section~\ref{sec:extrema} constructs the extremal representatives.
+
+\pa{Conventions and notation}
+All vector spaces are finite-dimensional over the reals unless
+otherwise stated. We use fixed Euclidean coordinates and write
+$\le$ for subspace inclusion when the operands are spaces.
+We use base two for unsubscripted logarithms and measure
+entropies in bits. We write $\ln$ for the natural logarithm
+and $\HH,\diffh,\mi,\KL$ for discrete entropy, differential entropy, mutual information
+and relative entropy, respectively, and $x_+=\max(x,0)$ for
+a scalar. In asymptotic estimates the system is fixed before
+the precision tends to infinity. Numbered bibliographic locators
+refer to the linked versions when given.
+

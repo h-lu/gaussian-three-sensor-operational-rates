@@ -1,0 +1,531 @@
+\section{Local simulation and representatives of bounded dimension}
+\label{sec:simulation}
+
+The spaces in \eqref{eq:cuts} and Definition~\ref{def:K} describe
+which linear substitutions can be performed separately at the
+sensors. We prove this statement first for supports. We then compare
+the rates under arbitrary nonsingular Gaussian laws on these supports.
+Finally we count the scalar summands that can occur as the
+target varies.
+
+\subsection{The seven subspaces}
+Let $\iota_1z=(z,0)$, $\iota_2z=(0,z)$ and $\iota_3z=(z,z)$.
+Setting a reading to zero in \eqref{eq:lift} gives the necessary
+conditions
+\begin{equation}\label{eq:compatible}
+\begin{aligned}
+ S_i+S_j&\subseteq S_{ij}\subseteq T,\\
+ K_0:=\sum_i\iota_iS_i&\subseteq K\subseteq
+       \{(u,v):u\in S_{13},\ v\in S_{23},\ u-v\in S_{12}\}.
+\end{aligned}
+\end{equation}
+For the first inclusion involving $K$, only a single sensor needs
+to vary at a time. We use the notation
+\[
+ P_{13}=\pr_1K,\qquad P_{23}=\pr_2K,\qquad
+ P_{12}=(\pr_1-\pr_2)K .
+\]
+In particular $S_i+S_j\subseteq P_{ij}\subseteq S_{ij}$.
+
+We recall the elementary three-subspace decomposition
+of Brenner \cite{Brenner} (see \cite[Theorem~1.1]{EW}) in the form needed for the
+observations. A coordinate repeated at a subset of sensors means
+that exactly those sensors observe that coordinate. A product of
+supports allows all the displayed parameters to vary freely.
+The Gaussian coordinates of such a product can be correlated.
+
+\begin{lemma}\label{lem:triple}
+Up to invertible changes of local coordinates the support of three
+readings is a product of scalar coordinates repeated at nonempty
+subsets of $[3]$ and scalar cycles.
+\end{lemma}
+
+\begin{proof}
+Let $B_i\le\cX^*$ be the subspace of forms observable at $i$.
+These three subspaces span $\cX^*$. In
+$B=\sum_{i<j}(B_i\cap B_j)$, take a basis of the common
+intersection and extend it in each pair intersection.
+The resulting list with the common basis counted once is
+independent. Indeed in a relation the contribution from each
+pair belongs also to the third space. Moreover,
+$B_i\cap B=\sum_{j\ne i}(B_i\cap B_j)$.
+
+Consider the kernel of addition from $\prod_i B_i$ to $\cX^*$.
+Factor out the span of the two-coordinate relations
+$(b,-b,0)$ and their permutations. The projections of a basis of a
+complement are independent at each sensor modulo $B$. In fact,
+if a component of a relation lies in $B$, we can subtract
+two-coordinate relations to cancel it, leaving a two-coordinate
+relation. The first and second projected lists are also jointly
+independent modulo $B$. To see this, write a dependence as
+$x_1+x_2\in B$, with $x_i$ in the corresponding projected span.
+Express the right side using the three pair intersections and
+move it to the left. The resulting relation has third component
+in $B$, so each of its components lies in $B$. Hence $x_1,x_2\in B$
+and both lists have zero coefficients. Changing the signs at the
+third sensor gives precisely the sum reading in each cycle.
+After completion to local bases there are no further relations,
+by the description of the addition kernel. The combined free
+coordinates are a basis of $\cX^*$.
+\end{proof}
+
+For another system use primes for its spaces and target map. A
+linear map $B:T\to T'$ is \emph{realized locally} if there are
+linear maps $G_i:W_i\to W'_i$ whose product $G$ carries
+$\cX$ into $\cX'$ with $F'G=BF$ on $\cX$.
+
+\begin{theorem}\label{th:simulation}
+The map $B$ is realized locally if and only if
+\begin{equation}\label{eq:simulate}
+ BS_i\subseteq S'_i,\qquad BS_{ij}\subseteq S'_{ij},\qquad
+                          (B\oplus B)K\subseteq K'.
+\end{equation}
+Conversely, every choice of the seven subspaces satisfying
+\eqref{eq:compatible} occurs. There is a representative of minimum
+support dimension
+\begin{equation}\label{eq:minimal}
+   n_{\min}=\sum_i\dim S_i+2\dim(K/K_0)
+           +\sum_{i<j}\dim(S_{ij}/P_{ij})
+           +\dim\big(T/\textstyle\sum_{i<j}S_{ij}\big).
+\end{equation}
+It also minimizes each local dimension. One has $n_{\min}\le4k$
+and each of its local dimensions is at most $2k$.
+\end{theorem}
+
+\begin{proof}
+Composition with a supported change or a cycle proves necessity
+in \eqref{eq:simulate}. For sufficiency decompose the source
+observations as in Lemma~\ref{lem:triple}. A scalar coordinate
+repeated on $I$ contributes an element of $S_I$ to the target
+per unit change. Choose a lift of its $B$-image supported at $I$
+in the destination, using surjectivity of $F'$ if $I=[3]$.
+For a cycle choose the lift \eqref{eq:lift} of the image of its
+coefficient pair. Adding the chosen maps at each sensor realizes
+$B$.
+
+To construct the representative we take the following product
+and add its target contributions in $T$.
+\begin{itemize}
+\item A private coordinate for each basis vector of $S_i$ is
+observed at $i$ and contributes that vector per unit.
+\item For each basis pair $(u,v)$ of a complement of $K_0$ in
+$K$, a cycle contributes $x'u+y'v$.
+\item A coordinate repeated at $i,j$ contributes each basis vector
+of a complement of $P_{ij}$ in $S_{ij}$. Finally coordinates
+repeated at all three sensors supply a complement of $\sum S_{ij}$
+in $T$.
+\end{itemize}
+Here and below one independent linear parameter is used per basis
+vector in such a list. A cycle can vary with one reading zero,
+but two zero readings determine both parameters. Consequently
+the private coordinates and cycles alone give the stated single
+spaces and the pair spaces $P_{ij}$. A local map from a cycle
+to a coordinate repeated at least twice must vanish since any
+two of the three forms are independent. A local map from one
+cycle to another has the same scalar multiplier on the three
+readings. Thus the relation of the product is precisely $K$.
+These arguments also give minimality. In any decomposition by
+Lemma~\ref{lem:triple} only the private coordinates contribute
+to the single spaces, and only the cycles can supplement $K_0$.
+Only coordinates repeated at $i,j$ can supply the rest of $S_{ij}$,
+and only those common to all three can supply the last quotient
+in \eqref{eq:minimal}.
+
+Put $s=\sum_i\dim S_i$, $n=\dim K$, and $d=\dim\sum S_{ij}$.
+Since $\dim K_0=s-\tau$ and any two of the projections defining the
+$P_{ij}$ determine the pair, $\sum_{i<j}\dim P_{ij}\ge3n/2$.
+Hence
+\[
+             n_{\min}\le k+2d+n/2-s+2\tau\le4k .
+\]
+For the local bound at $i$ we use
+$\dim P_{ij}+\dim P_{il}\ge n$. The local dimension is at most
+$\dim S_i+n-s+\tau+2d-n+k-d\le2k$.
+Both bounds are attained for $S_i=0,\ S_{ij}=T,\ K=T^2$.
+\end{proof}
+
+There is also a uniqueness assertion. A \emph{direct sum} of
+systems means a product of supports with separate output spaces,
+after invertible local and output changes. We allow a summand
+whose target is zero. Removing such a summand leaves the seven
+spaces unchanged.
+
+\begin{corollary}\label{cor:unique}
+After removing direct summands with zero target, systems with
+isomorphic data \eqref{eq:compatible} are isomorphic by local linear
+changes and the given target isomorphism.
+\end{corollary}
+
+\begin{proof}
+On a system with no nontrivial zero-target summand let $G$ be a
+local endomorphism inducing the identity on $T$. For a sufficiently
+large power of $G$ the kernel and image on the support are
+complementary. This also holds for each local map. Projection of
+the support kernel and image into the respective local kernel and
+image is onto because each marginal is full. These splittings
+therefore give a direct sum. The kernel has zero target since
+$FG^n=F$. Thus $G$ is invertible. For two systems as in the
+statement apply Theorem~\ref{th:simulation} to the target
+isomorphism and its inverse. Both compositions are invertible,
+so the two systems are isomorphic.
+\end{proof}
+
+\subsection{Comparing policies with different Gaussian laws}
+A linear substitution may have image of Gaussian measure zero
+in the destination. We use translations to apply a measured
+error bound to the substituted inputs. Write $c^-(p),c^+(p)$
+for $\liminf$ and $\limsup$ of $L_b(p)/b$, respectively, and use
+the same notation with a superscript $\mathrm u$ for uniform accuracy.
+
+\begin{proposition}\label{prop:compare}
+Suppose \eqref{eq:simulate} holds and $B$ is injective.
+For every $p\ge0$ and either error convention,
+\[
+                  c^-(p)\le (c')^-(p),\qquad
+                  c^+(p)\le (c')^+(p).
+\]
+If the source has a nonconstant linear observation available to
+all three sensors, each of its four regions contains the corresponding
+region of the destination.
+\end{proposition}
+
+\begin{proof}
+Use a realization $G$ from Theorem~\ref{th:simulation} and let
+$D_B$ be a left inverse of $B$. Choose a fixed $\delta>0$ small
+enough that one can write the destination draw in law as
+\[
+                     x'=t+\delta Gx
+\]
+with $t$ an independent Gaussian on $\cX'$. Indeed the difference of
+the two covariances is positive definite there for small $\delta$.
+For a fixed $t$ the sensors use the destination policy at the
+translated readings. The decoder subtracts $F't$ and applies
+$D_B/\delta$. Averaging over $t$ gives the original destination
+lengths and squared error at most $C2^{-2b}$.
+
+For the price comparison we can exclude translations with conditional
+squared error exceeding $Cb^2 2^{-2b}$, of probability at most
+$b^{-2}$. Among the rest some translation has price at most
+$L_b'(p)/(1-b^{-2})+O_p(1)$, using a policy within one bit of
+the infimal price. All three expected lengths are finite almost
+everywhere. For uniform accuracy it suffices to exclude a null set.
+Thus the comparison holds with a loss of $O(\log(2+b))$ in precision
+and $O_p(1)$ in price, since the infimal price is $O_p(b)$.
+For the lower limit use a sequence approaching the destination lower
+limit. For the upper limit use destination precision
+$b+\lceil 2\log(2+b)\rceil+C'$ at each desired precision $b$.
+
+For the simultaneous comparison use the three expected lengths and
+the mean squared error as a vector of four integrable functions of
+$t$. Their mean lies in the closed convex hull of their values on
+any set of full measure. Approximate the mean to within one bit
+in lengths and $2^{-2b}$ in squared error by a mixture of at most
+five translations. Indeed an affine dependence reduces any finite
+convex combination to at most five terms. In the uniform case choose
+translations valid almost surely and omit the error coordinate.
+
+Let $Z$ be a common nonconstant Gaussian reading in the source.
+Partition the unit interval into subintervals with the prescribed
+mixing weights and use the fractional part of $nZ$ to select the
+translation. For every integrable function of the sample and seeds,
+its integral on the event of selecting an interval converges to its
+mean times the interval length as $n\to\infty$. After conditioning
+on $Z$ and including its density this is the elementary averaging
+identity for $L^1(\R)$, first for bounded intervals and then by
+approximation. At each precision choose $n$ to give the required
+accuracy simultaneously in the finitely many integrals, including
+squared error. All sensors know the index and one transmits it
+in three bits preceding its word. Each resulting alphabet is
+prefix-free, using the original destination alphabet at the other
+sensors. The uniform bound holds off a finite union of null sets.
+The precision shift for this construction is bounded. This
+proves the assertions for budgets at all large precisions and
+along sequences.
+\end{proof}
+
+Consequently the seven subspaces determine both lower and upper
+normalized price limits at every $p$ for both error criteria. A representative in
+Theorem~\ref{th:simulation} with one extra zero-target scalar
+observed by all sensors has the largest of each of the four regions
+among all systems with those data. In particular all realizations
+with a common nonconstant linear observation have the same regions.
+The price comparison alone would not imply the latter conclusion.
+
+
+\subsection{Restrictions and direct summands at a coefficient}
+Write $\cH_\lambda^s$ for the readings $x',y',x'+y'$ on the
+full space of two $s$-vectors with target $x'+\lambda y'$.
+Here $\lambda\notin\{0,1\}$ may be any real number. Interchanging
+the first two readings replaces $\lambda$ by $1/\lambda$.
+Using $x'+y',-y',x'$ as the readings replaces it by $1-\lambda$.
+These transformations, with invertible rescalings of the coordinates,
+account for all permutations. In particular they preserve the
+distinction between rational and irrational coefficients and the
+set of harmonic coefficients.
+
+In this subsection $A,\mu,h,r$ are defined at the specified
+coefficient as in Definition~\ref{def:exception} and \eqref{eq:rdef},
+even if $h\le0$. We say that
+$\cH_\lambda^s$ is a \emph{restriction} if a local map from
+$\cH_\lambda^s$ to the original system induces an injective map
+on targets.
+
+\begin{proposition}\label{prop:factor}
+The largest dimension $s$ of a restriction is $\mu$.
+The largest $s$ such that $\cH_\lambda^s$ is a direct summand
+is $r$, and
+\begin{equation}\label{eq:rinterval}
+                         \max(0,h)\le r\le\mu-f .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The possible target images of restrictions are exactly the
+subspaces of $A$, by linearity and \eqref{eq:lift}.
+A map $T\to\R^s$ is realized locally into $\cH_\lambda^s$
+precisely when it annihilates $D_\lambda$. Indeed the pair
+spaces in the destination are full, its relation is the graph of
+$\lambda I$, and $D_\lambda$ contains each $S_i$ by
+\eqref{eq:compatible}. Thus a restriction with a local retraction
+has dimension at most $r$. Conversely choose a complement of
+$A\cap D_\lambda$ in $A$ and a left inverse on its coordinates
+vanishing on $D_\lambda$. Theorem~\ref{th:simulation} gives both
+maps. Their composition on the cycle system is the identity.
+In fact a local endomorphism of that system has a common matrix
+at all three sensors by the sum reading, and that matrix is the
+identity on the target. The resulting projection gives the
+required local direct sum.
+
+To prove \eqref{eq:rinterval}, note that
+\[
+           D_\lambda\cap C=\{v-\lambda u:(u,v)\in K\cap C^2\}.
+\]
+If $v-\lambda u\in C$, the three pair conditions in
+\eqref{eq:compatible} and $\lambda\ne0,1$ give $u,v\in C$.
+The map $v-\lambda u\mapsto u\bmod A$ is well defined on this
+intersection. On $A\cap D_\lambda$ its kernel is precisely $J$.
+Indeed $u\in A$ implies $(0,v-\lambda u)\in K$.
+If also $z=v-\lambda u\in A$, then $(z,0)\in K$ as well.
+The converse follows from $J^2\subseteq K$. Hence
+\[
+       \dim(A\cap D_\lambda)-f\le\dim(C/A)=c-\mu .
+\]
+This proves both bounds.
+\end{proof}
+
+There is a useful consequence for a strictly dominant noncoordinate
+point, by which we mean $h>0$ without a rationality requirement.
+Split off exactly $h$ copies and denote the remaining system
+by a prime. The seven spaces add under direct sums, as do the
+dimensions in \eqref{eq:spaces} at fixed directions. The cycle
+summand contributes $h$ to $c,\mu,k$, zero to $f,\tau$ and zero
+to all other $\mu_{\xi'}$. Thus $2\mu'=c'+f'$ at this point,
+and no other point in the remainder can exceed this threshold
+by \eqref{eq:majority}. Write $\cP'$ for its common polyhedron.
+
+\begin{corollary}\label{cor:split}
+At a strictly dominant noncoordinate point,
+\[
+ \cP_{\out}=\cP'+\{a\ge0:a_i+a_j\ge h\ (i\ne j)\}.
+\]
+For rational $\lambda$,
+\begin{equation}\label{eq:split}
+ \cP_{\inn}=\cP'+
+      \{a\ge0:a_i+a_j\ge h\ (i\ne j),\ a_\Sigma\ge2h\}.
+\end{equation}
+For irrational $\lambda$, $\cP_{\inn}=\cP_{\out}$.
+\end{corollary}
+
+\begin{proof}
+We use the support formula of Theorem~\ref{th:rates}(2), proved
+independently in Section~\ref{sec:construction}.
+When $2\mu\ge c+f$ the first expression in the maximum at $211$
+is at least the second one. In fact $Z_i\subseteq S_{ij}\cap S_{il}$
+and $S_i\subseteq Z_i$, so
+\begin{align*}
+ \dim Z_i-\mu_i&\le\dim(S_{ij}\cap S_{il})-c,\\
+ \dim(S_i\cap C)-\dim(S_i\cap J)&\le\mu_i-f,\qquad
+ 2\mu_i\le c+f .
+\end{align*}
+This holds also in the remainder. Thus the bounds in the table
+add for both decompositions. For the cycle summand the $211$
+bounds follow by adding two pair inequalities, and the outer
+total follows by adding all three. Formula~\eqref{eq:price}
+gives equality of the minima at all nonnegative prices. Separation
+of closed upward polyhedra proves the assertions.
+\end{proof}
+
+The sums on the right are Minkowski sums of sets. A code for each
+summand gives a code for the original system by concatenating prefix
+words and increasing the precision by a fixed constant. The marginal
+laws on both summands are nonsingular on their supports. No independence
+between summands is needed. In Section~\ref{sec:separation} we show
+why the reverse comparison for operational costs can fail.
+
+
+\subsection{Varying the target with the observations fixed}
+The splitting rank also gives a test on the observations alone.
+Fix the support $\cX$, put $n=\dim\cX$, and let $0\le k\le n$.
+We vary the target of rank $k$, identifying it up to an output
+isomorphism with its row space $M\le\cX^*$. We use ordinary
+Lebesgue null sets in charts of the Grassmannian of $k$-planes.
+
+In Lemma~\ref{lem:triple} let $a_{\rm cyc}$ count the cycles
+and $\rho_i$ the private coordinates at $i$. Write $B_{\rm rep}$
+for the span of the forms repeated at two or more sensors.
+It is the sum of the pairwise intersections of the three
+observation spaces in $\cX^*$. The number $\rho_i$ is the
+codimension of the sum of the other two observation spaces.
+Thus $2a_{\rm cyc}=n-\dim B_{\rm rep}-\sum_i\rho_i$ is intrinsic.
+Put $g=\dim B_{\rm rep}+a_{\rm cyc}$.
+
+\begin{theorem}\label{th:fixedreadings}
+For fixed observations and target rank $k$, the possible values
+of $2(m_{\inn}-m_{\out})$ are precisely
+\begin{equation}\label{eq:ggap}
+                  0,1,\ldots,\min(a_{\rm cyc},k,n-k).
+\end{equation}
+Every positive value occurs at each prescribed rational
+noncoordinate coefficient. For an integer $h_0\ge1$ the targets
+with $2(m_{\inn}-m_{\out})\ge h_0$ are contained in a countable
+union of submanifolds of codimension at least
+\begin{equation}\label{eq:gcodim}
+                         h_0(h_0+|n-k-g|).
+\end{equation}
+In particular almost every target of rank $k$ has all four
+regions equal to $\cP_{\out}$.
+\end{theorem}
+
+\begin{proof}
+Fix a noncoordinate $\lambda$. Let $G_\lambda\le\cX^*$ consist
+of the scalar targets realized by local linear maps of the
+observations to readings $x',y',x'+y'$ followed by the output
+$x'+\lambda y'$. In the coordinates of Lemma~\ref{lem:triple},
+with $X,Y'$ the two vectors of cycle inputs,
+\[
+  G_\lambda=B_{\rm rep}\oplus
+        \{\xi(X+\lambda Y'):\xi\text{ a linear form on }\R^{a_{\rm cyc}}\}.
+\]
+Indeed no private scalar can contribute, and a repeated scalar
+can supply any output by using two sensors. Each cycle has a
+common multiplier at the three readings. In particular
+$\dim G_\lambda=g$.
+
+On $r$ split cycles at this coefficient both $M$ and $G_\lambda$
+restrict to exactly the $r$-space of forms of $X+\lambda Y'$
+on these cycles. The $r$ output coordinates there, extended by
+zero on the rest, belong to $M\cap G_\lambda$. Thus
+\[
+ \dim(M\cap G_\lambda)\ge r,\qquad
+                         \codim_{\cX^*}(M+G_\lambda)\ge r .
+\]
+The second inequality follows by restricting to that
+$2r$-dimensional support. This gives $r\le\min(k,n-k)$, and
+$r\le a_{\rm cyc}$ by additivity of the cycle count.
+Proposition~\ref{prop:factor} proves the upper bound in
+\eqref{eq:ggap}.
+
+Conversely, prescribe $h$ in \eqref{eq:ggap}. Give $h$ cycles
+the separate outputs $x'+\lambda y'$ at the chosen rational
+coefficient. On each remaining cycle take no output, $x'$ alone,
+or $(x',y')$. Each remaining one-parameter coordinate can be
+ignored or demanded. These choices realize any additional rank
+between zero and $n-2h$, including $k-h$. Each added piece has
+$C=0$. A demanded scalar or $x'$ alone has a zero pair space,
+and for $(x',y')$ the pair spaces are three distinct lines. The $h$ chosen
+cycles contribute $c=\mu=h$, $f=0$. This proves attainment,
+including coincidence when $h=0$.
+
+For the dimension bound, let $d'=\dim(M\cap G_\lambda)$.
+At an exception of size at least $h_0$ we have
+$d'\ge(k+g-n)_++h_0$ by the two bounds involving $r$.
+At fixed $\lambda$ the stratum of intersection dimension $d'$
+has codimension $d'(n-k-g+d')$. Indeed choose the intersection,
+the projection of $M$ modulo $G_\lambda$, and a lift of that
+projection modulo the intersection. In local bases these are
+two Grassmannian charts and a free linear map, with total dimension
+\[
+ d'(g-d')+(k-d')(n-g-k+d')+(k-d')(g-d').
+\]
+Subtract from $k(n-k)$ to obtain the codimension, which is at
+least \eqref{eq:gcodim}. Taking the union over rational
+coefficients proves the assertion by Theorem~\ref{th:rates}.
+\end{proof}
+
+For harmonic exceptions we can also compute the largest value
+of $\chi$ in Theorem~\ref{th:threshold} from the observations
+and $k$ alone. We order the sensors so that $\lambda=-1$.
+
+\begin{proposition}\label{prop:fixedchi}
+Fix $h_0\ge1$. Among targets of rank $k$ with $h\ge h_0$ at
+$-1$, the possible pairs $(t,u)=(j_0,m_0-j_0)$ are exactly the
+nonnegative integer pairs satisfying
+\begin{equation}\label{eq:grange}
+ \begin{gathered}
+ t\ge h_0,\qquad t+u\le a_{\rm cyc},\qquad u\le\min_i\rho_i,\\
+                  t+2u\le k,\qquad t+3u\le n-k .
+ \end{gathered}
+\end{equation}
+Every such pair occurs with $h=r=t$.
+\end{proposition}
+
+\begin{proof}
+We have $P_{\mathrm s}\subseteq D_{-1}$ by
+\eqref{eq:compatible}, so $t\ge r\ge h$. A pair $(z,-z)$
+belongs to $K_0$ precisely when $z\in L_0$. Indeed in a
+representation $(z,-z)=(u_1+v_3,u_2+v_3)$ the triple
+$(u_1,u_2,2v_3)$ belongs to $\cD$ in \eqref{eq:private}.
+The converse uses the same formula. Hence the $m_0$ basis
+directions of $A$ modulo $L_0$ give independent pairs modulo
+$K_0$. In the decomposition of Lemma~\ref{lem:triple} only the
+cycles contribute to $K/K_0$, one pair per cycle. This proves
+$m_0\le a_{\rm cyc}$.
+
+Write $r_i'=\dim P_i$. Projection of $\cD$ at $i$ has kernel
+of dimension $\dim(S_j\cap S_l)\ge\tau$. Thus
+$r_i'\le d_0-\tau$, and $r_i'\le\rho_i$ by the private lift.
+Since the sum on $\prod_i P_i$ has kernel $\cD$,
+\[
+ u=\dim(A\cap P_{\mathrm s})-\dim L_0
+ \le\dim(P_{\mathrm s}/L_0)=\sum_i r_i'-2d_0+\tau\le\min_i r_i'.
+\]
+In particular $k\ge\dim A=m_0+d_0-\tau\ge m_0+u$.
+
+Lift the $m_0$ pairs above to cycles in the support. Their
+vectors of cycle multipliers are independent, since a dependence
+would put the corresponding combination of pairs in $K_0$.
+Their $2m_0$ input directions therefore remain independent on
+projection to the original cycle coordinates. Together with
+private lifts of bases of $P_i$ they give a subspace of dimension
+$2m_0+\sum_i r_i'$ with target image $A+P_{\mathrm s}$ of
+dimension $t+\sum_i r_i'-d_0$. Consequently
+$n-k\ge2m_0-t+d_0\ge t+3u$.
+
+Conversely use $t$ cycles with difference targets. For each of
+$u$ further cycles use one private input at each sensor, with
+readings and target
+\[
+          (x',a_1'),\quad(y',a_2'),\quad(x'+y',a_3'),
+              \qquad (x'-y'+a_1'-a_3',\,a_2'-a_3').
+\]
+The single spaces are the two axes and the diagonal, so
+$P_{\mathrm s}=T$ and $L_0$ is the line of $(1,-1)$.
+The cycle pair in the first direction supplements the
+three-dimensional $K_0$ to $T^2$. Thus $A=J=C=T$, and this
+piece contributes one to $m_0$ and zero to $j_0,h,r$.
+The rank still needed lies between zero and the remaining
+input dimension by \eqref{eq:grange}. Use the choices with
+$C=0$ in Theorem~\ref{th:fixedreadings}, which contribute zero
+to all four numbers. These dimensions add on direct sums.
+\end{proof}
+
+Suppose every pair in \eqref{eq:grange} with $h_0=1$
+satisfies $t+2u\le8$. This test is invariant under permutation
+and holds in particular when $\min(k,n-k)\le8$. Then for
+\emph{every} target of rank $k$ the equality of each region with
+either polyhedron is decided. In the absence of
+an exception both are exact. At a harmonic exception only
+$\cP_{\inn}$ is exact, and at any other exception both
+inclusions are strict. This follows from $\chi=t+2u$ and
+Theorems~\ref{th:rates} and~\ref{th:threshold}.
+

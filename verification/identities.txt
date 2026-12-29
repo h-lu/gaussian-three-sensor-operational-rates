@@ -1,0 +1,15 @@
+PASS directed grid tests = 3600
+PASS directed labels that reject the reversal = 3142
+PASS dyadic recursions = 810
+PASS exact primal-dual matches = 46
+PASS five-list instances = 70
+PASS matching entries = 733
+PASS packed targets including zero coarse depth = 945
+PASS radix differences = 26378
+PASS rank-eight scale comparisons = 312
+PASS rare-bit alphabets = 45
+PASS strict radix designs = 70
+PASS terminal shifts and determinants = 3418
+PASS tournaments on four vertices = 64
+PASS transposed digit strings = 1575
+Exact finite test instances only. No asymptotic or universal inference from counts.

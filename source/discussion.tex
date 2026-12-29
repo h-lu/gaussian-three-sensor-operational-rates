@@ -1,0 +1,56 @@
+\section{Conclusions and remaining questions}\label{sec:discussion}
+
+For a fixed Gaussian support and target, the comparison of
+$A_\lambda/J$ with $C/J$ in \eqref{eq:intro} decides exactness
+of the ten outer bounds. Even at an exception the attainable
+part of each proper face of either the outer or the cut polyhedron
+is its intersection with $\cP_{\inn}$. The remaining question is
+which budgets in $\operatorname{int}(\cP_{\out})\sm\cP_{\inn}$
+are attainable. Some are, as point $P$ in Figure~\ref{fig:slice}
+shows. At the harmonic coefficients the almost sure error problem
+is fully determined. For other exceptions even that requirement
+permits gains from integer
+digit sets. Weighted sums can have an exact answer at some
+strictly balanced prices while the total cost remains undetermined.
+
+The scalar example of Figure~\ref{fig:slice} gives a concrete
+remaining problem. The arguments here yield
+\[
+ \frac53\le\liminf_{b\to\infty}\frac{L_b(\one)}b
+          \le\limsup_{b\to\infty}\frac{L_b(\one)}b
+          \le3-\log_{13}16 .
+\]
+Proposition~\ref{prop:three} gives the lower endpoint and
+\eqref{eq:digits} gives the upper one. These estimates leave both the value and the existence of the
+limit open. A bound on the number of pairs per label at
+each sensor, such as \eqref{eq:sparse}, still leaves the issue
+of realizing the three sets simultaneously with one decoder.
+
+In mixed systems joint coding uses all $r$ split summands even
+when $h=1$. The targets in \eqref{eq:twins} show that the cut
+ranks and both polyhedra can agree while only one target admits
+a saving over the inner total under mean squared error.
+For the pure difference $X-Y$ with readings
+$X,Y,X+Y$ and $(X,Y)$ nonsingular, Theorem~\ref{th:threshold}
+places the first dimension with a strict gain between $9$ and
+$6000$, inclusive. The upper endpoint comes from one choice of
+alphabet and rates. The first dimension remains open.
+
+In general a restriction to several scalar cycles need not
+split off as a direct summand. Theorem~\ref{th:catalogue} reduces
+a question about the best realization of given bounds to finite
+products, but evaluating those products remains an operational
+problem. The strict subadditivity example rules out evaluating
+them by simply adding the costs of the pieces.
+
+Two further questions concern the operational region itself.
+Do the all-precision and subsequence definitions always agree?
+Can changing the covariance on a fixed support change the
+simultaneous budgets? Proposition~\ref{prop:compare} answers
+the second question when a nonconstant common linear reading
+is present. In general it compares only weighted costs, and
+the convexity of the unrestricted region is unknown here.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+

@@ -1,0 +1,83 @@
+% The figure is drawn in TikZ. No EPS conversion or shell escape is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{amsart}
+\listfiles
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Target subspaces and operational rates for three Gaussian sensors},
+  pdfauthor={Haibo Lu},pdfsubject={Distributed computation from one Gaussian sample}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\seq}{\mathrm{seq}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diffh}{\mathsf h}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bmodu}{\bmod}
+\newcommand{\pa}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\partp}[1]{\par\noindent\textup{(#1)}\enspace}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\equalc}{\mathrel{\doteq}}
+\newcommand{\loe}{\mathrel{\lesssim}}
+\newcommand{\goe}{\mathrel{\gtrsim}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanlin}{span}
+\title[Three Gaussian sensors]{Target subspaces and operational rates for three Gaussian sensors}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\input{introduction}
+\input{rates}
+\input{simulation}
+\input{graph}
+\input{entropy}
+\input{construction}
+\input{rational}
+\input{posterior}
+\input{harmonic}
+\input{separation}
+\input{extrema}
+\input{discussion}
+\input{references}
+\end{document}

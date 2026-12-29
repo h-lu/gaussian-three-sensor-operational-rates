@@ -1,0 +1,78 @@
+\documentclass[a4paper,11pt]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={An excluded interior point of the outer polyhedron},
+ pdfauthor={Haibo Lu},pdfsubject={Supplement to Target subspaces and operational rates for three Gaussian sensors}}
+\title{An excluded interior point of the outer polyhedron}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+Let $X,Y$ be independent standard real Gaussians. For one draw with
+readings $X,Y,X+Y$ and target $X+3Y$, consider the budget
+\[
+             a=(3/4,51/100,51/100),\qquad a_\Sigma=177/100.
+\]
+Increasing the last two entries of the budget $(3/4,1/2,1/2)$
+represented by $Q$ in Figure~1 by $1/100$ each moves it strictly
+inside the outer polyhedron.
+We show that it is still unattainable. All references are to
+\emph{Target subspaces and operational rates for three Gaussian sensors}.
+
+\par\noindent\textbf{The ten inequalities.}
+Fixing two readings fixes both inputs. Fixing any one reading
+allows every target change. Thus $S_i=0$ and $S_{ij}=T=\mathbb R$
+for $i\ne j$. The support equation in Definition~2.3 requires
+$w_1=w_2=w_3$, so $K=\mathbb R(1,3)$. Hence $k=c=\mu=1$,
+$\tau=f=0$ and $Z_1=Z_2=Z_3=0$. The exceptional coefficient is $3$.
+Table~1 gives singleton, pair and doubled bounds $0,1,2$ and outer
+and inner totals $3/2,2$, respectively. For $i=1,2,3$, let $j,l$
+be the other two indices and put $\delta_i=a_j+a_l-1$. Then
+\[
+ (\delta_i)_i=(1,13,13)/50,\qquad
+ (a_\Sigma+a_i-2)_i=(13,7,7)/25,\qquad
+ a_\Sigma-3/2=27/100 .
+\]
+All ten slacks are positive. The total exceeds the unit-price lower
+bound $5/3$ of Proposition~7.6 and falls short of $2$. The endpoint
+test in \texttt{tests/classify.py} leaves this budget undecided.
+
+\par\noindent\textbf{A fixed depth suffices.}
+Suppose that along some sequence $b\to\infty$ the prefix policies
+of Definitions~2.1--2.2 achieve mean squared error at most $2^{-2b}$
+with expected lengths $R_i\le b a_i+o(b)$. Under the design law,
+the saving $s$ and the three quantities $d_i$ of (7.6) satisfy,
+by the pair inequality in (7.8),
+\[
+ \frac{s}{b}=2-\frac{\sum_i R_i}{b}\ge\frac{23}{100}-o(1),
+ \qquad
+ \frac{d_i}{b}\le\frac{R_j+R_l-b+O(1)}{b}\le\delta_i+o(1).
+\]
+For $i=1$ the integer coefficients $(-3,1,2)$ give $t=1$ and
+$R'=3$ in (7.26). At depth $n=4$, (7.27) gives
+$P_4=1+\tfrac32\binom41=7$ and $Q_4=2^{-4}=1/16$.
+Theorem~7.5, equation (7.28), now gives
+\[
+       \frac{15}{16}s\le 6d_1+\frac1{16}\min(d_2,d_3)+O_4(1).
+\]
+We divide by $b$ and substitute the lower bound for $s/b$ and
+the upper bounds for $d_i/b$. Since the depth is fixed,
+$O_4(1)/b\to0$. Along the sequence we would obtain
+\[
+ \frac{69}{320}=\frac{15}{16}\cdot\frac{23}{100}
+ \ \le\ 6\cdot\frac1{50}+\frac1{16}\cdot\frac{13}{50}=\frac{109}{800}.
+\]
+The left side exceeds the right by $127/1600$. This excludes even
+subsequential mean squared error attainment, hence all four
+conventions by Theorem~2.5(1). General interior membership remains open.
+
+\par\noindent\textbf{Reproduction and AI use.}
+The exact arithmetic is in \texttt{supplement/interior.py}.
+OpenAI Codex prepared and checked this derivation and wrote
+and ran the code.
+\end{document}

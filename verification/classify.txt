@@ -1,0 +1,7 @@
+PASS Figure 1 at Q. Pair equality excludes the point for both criteria.
+PASS inner, outside and undecided budget branches
+PASS harmonic permutations at dimensions 1, 8 and 9, including zero prices
+PASS four-variable example with exact outer total 2
+PASS zero, redundant and invalid input checks
+Exact rational table and endpoint checks only. No search over codes.
+PASS 123 catalogue inputs recovered, including unit prices, 3 exceptional systems

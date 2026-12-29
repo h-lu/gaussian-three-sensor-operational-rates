@@ -1,0 +1,8 @@
+PASS 64 input triples, 49 joint outcomes, 33 sums
+E_S upper bound 4098114378915710348724249459/800000000000000000000000000
+E_D upper bound 8050299830471645292145461337070292719/8000000000000000000000000000000000000
+PASS E_S^1000 < 2^2357 and E_D^10000 < 2^91 by two integer checks
+PASS 4 + 2H2(1/10) > 4937/1000
+Error exponent margins at rank 6000 exceed 641/1500000 and 191/1500000
+Total rate saving per h exceeds 3/4718
+Analytic exponent checks only. No finite-length decoder simulation.
