@@ -175,7 +175,7 @@ Rates.SelectTable	new	Rates/SelectTable.lean	104	8bf5e0cbf68f07f39695bdbc8df005d
 Rates.Separation	new	Rates/Separation.lean	79	6abdb64fc9d5b9c7a3a92db1113af30772998509a833febfb87bed7aa2e427f5	Rates.Classify Rates.PackOverhead	9	9	0
 Rates.Shakes	new	Rates/Shakes.lean	109	2c870d0b443d3203a57fa6240de3dd7e37c6a6c456d2e7305dbc428b3e97c11f	Rates.Splice	40	0	0
 Rates.ShiftCount	new	Rates/ShiftCount.lean	130	9b9686010ad173c34dbbdc57200797f11d8e8dc604019cd6ad70368f724346ae	Rates.Tests	0	14	0
-Rates.ShiftLaws	new	Rates/ShiftLaws.lean	42	00bbf800655fdd3c9188ef55dbfaad09381571431e470aee16e6e2527dc706a2	Rates.Shakes	2	0	0
+Rates.ShiftLaws	new	Rates/ShiftLaws.lean	44	738e3c5401307a0dcc124656a5b2d70fab60c15b1d323556d94c15cd41343655	Rates.Shakes	2	0	0
 Rates.ShiftLayout	new	Rates/ShiftLayout.lean	58	f4d7d70a726f9a7b7246756d9b55a07067ed0d5f113df05ecb9166d68e0a8ff0	Rates.Locations	5	0	0
 Rates.Shifted	new	Rates/Shifted.lean	133	f74db9ed37052815b0c7a2ab8b26c1a30c492e47b9a2d65f6bbbc344159225a3	Rates.Uncertain	40	5	0
 Rates.Slack	new	Rates/Slack.lean	104	af374802c5165ab90af1b765f5512ceceb558ec75b8f5ee679725582148ae830	Rates.Narrow	20	0	0
