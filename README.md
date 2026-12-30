@@ -4,6 +4,8 @@
 
 [Read the preprint (55 pages)](Gaussian.pdf) · [LaTeX source](manuscript.tex) · [Source and reproduction archive](artifacts/Gaussian-source.zip) · [License](LICENSE.md)
 
+[Zenodo (DOI 10.5281/zenodo.25779211)](https://doi.org/10.5281/zenodo.25779211) · [Hexagon preprint](https://hexagonmath.org/2612.12055v1)
+
 ## Problem and contributions
 
 Three sensors separately observe components of one jointly Gaussian vector. Before communication the decoder is given no sample; each sensor sends a prefix word based on its local observation and permitted private randomness. The aim is to estimate a linear target $F(X)$ using expected lengths
