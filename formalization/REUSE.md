@@ -1,0 +1,7 @@
+# Reuse and provenance
+
+The formalization translates the exact principal statements of the [55-page source version](https://github.com/h-lu/gaussian-three-sensor-operational-rates/tree/3d25fae1e3ecf0624cfe3658f4c9aa9ad211918f). The retained [NOTICE](NOTICE) records the prior comparison-stage adaptations and original upstream attribution. Its references to a frozen source directory describe the author's preserved input; the unchanged public paper license is now [PAPER-LICENSE.md](../PAPER-LICENSE.md).
+
+The proof uses 54 modules from the pinned [Apache-2.0 earlier Lean release](https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/tree/06ff37b1e91afcfd9ee11f4f2d25cb1fae5a2089/formalization). Every reused file was verified byte-for-byte against its Git blob at that commit. The [reuse inventory](REUSE-MODULES.tsv) records each module, its imports, SHA-256, and immutable source URL. The 54 modules include `Statement`, `Foundations`, and the needed `Solution.*` dependency modules. `Solution.Cuts`, `Solution.DimensionGain` and `Solution.DimensionTest` are transitive dependencies. The old `Solution.lean` principal-result entry point is not reused. The new proof entry point is the present [Solution.lean](Solution.lean).
+
+The standard pinned Lean and Mathlib package dependencies are obtained independently through the lockfile. Their licenses and original authors remain unchanged. The two additional upstream MIT notices referenced in NOTICE are reproduced [verbatim](evidence/search/mit-notices.txt); no change to external rights is intended.

@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ThreeSensors.theorem_2_5",
+    "ThreeSensors.theorem_2_6",
+    "ThreeSensors.theorem_3_7"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

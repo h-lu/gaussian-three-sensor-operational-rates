@@ -1,0 +1,3 @@
+# License scope
+
+The original article, manuscript and associated LaTeX source remain under CC BY 4.0 (see [PAPER-LICENSE.md](PAPER-LICENSE.md), the unchanged original notice). Original Lean formalization code under `formalization/` is licensed under Apache License 2.0 (see [LICENSE](LICENSE)). The 54 reused modules retain the Apache-2.0 terms and attribution of their pinned earlier release; see [NOTICE](formalization/NOTICE) and [REUSE-MODULES.tsv](formalization/REUSE-MODULES.tsv). Third-party works and dependencies retain their respective licenses. The original accompanying scientific scripts and evidence retain the terms described in the paper notice.

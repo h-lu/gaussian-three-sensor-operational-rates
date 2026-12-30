@@ -1,0 +1,269 @@
+module	origin	source	lines	sha256	imports	2.5	2.6	3.7
+Foundations	prior	Foundations.lean	131	f04bca0c02d1ec0f50f5c267cbc1e55227493e8db39013adb4b44ad927f9eb4c	Statement	1	0	0
+Rates.Adapted	new	Rates/Adapted.lean	122	78bbf3a342166edb45e350526730c3f7674e3fb96046178083910ba5a8c0c29c	Rates.Chart	0	0	11
+Rates.AllLabels	new	Rates/AllLabels.lean	91	6fc7673a9387f7d002a2d1a4e29cd5691fd0bff5bbc384ec28f741b00aa8eecb	Rates.Resolution	0	6	0
+Rates.AllLarge	new	Rates/AllLarge.lean	91	3e108c9fd908f9856433be9cf5249725eda3f3a617a3a475fc491e97ce8670c1	Rates.AllSmall	0	19	0
+Rates.AllReal	new	Rates/AllReal.lean	88	3643b72d323ae29061b15444844d2c298b3a45cf5bb319f1563cc64f491a70da	Rates.Separation	6	6	0
+Rates.AllSmall	new	Rates/AllSmall.lean	102	81cba8e345e0abc3ddfed9f28caeed04de81710110113a4a25ddd6c3521110e0	Rates.Glue	0	8	0
+Rates.Allocation	new	Rates/Allocation.lean	144	6aac9dee6a725e8d45273b2a2c349edef3c0a71dbb638bd9b8385a7a332a440f	Rates.PairCharges	16	16	16
+Rates.Allowance	new	Rates/Allowance.lean	62	2987873195bd61f397bd8cd66074e93253e54c517f9d277cfb1d29c1781b22d8	Rates.Order	8	8	8
+Rates.Alphabet	new	Rates/Alphabet.lean	86	5daf5bbb6307f256483d38a5f5d3e5aa7aa1359fb09b155f23a31cf134ffee0f	Rates.ArrayTypes	20	20	0
+Rates.ArrayTypes	new	Rates/ArrayTypes.lean	118	5292617c299c137caa6900121545de96ee6330ad59fb4e77b585941ca32018f1	Rates.MinorCount	44	44	0
+Rates.Attain	new	Rates/Attain.lean	104	427830aa2fe16984d793fea2e72c6c7f91ce6e662fb7fbcf5e829778ceb739f6	Rates.Chosen	0	0	14
+Rates.Attainment	new	Rates/Attainment.lean	108	ca8c60b0db6e8d5207e9d88551f6576b26b78e3ef42a5d08106e35b60824c9b6	Rates.Fits	12	12	12
+Rates.AverageCode	new	Rates/AverageCode.lean	100	9cad9159cd4c44e5e9969ccb84af56ae37f075a830e2daa0526bf30d15e379a2	Rates.FirstHit	2	2	0
+Rates.BadMass	new	Rates/BadMass.lean	78	1a5e139f0f79ed65969812ff8923f52a1c590e758593e0b7c96f50791f361a4a	Rates.Room	2	2	0
+Rates.BatchBound	new	Rates/BatchBound.lean	28	44a88296a573dfab424254dab35bdefde4bf62bb78bc6e894ba159ad68ad949c	Rates.ThreeLayouts	1	0	0
+Rates.BatchLaws	new	Rates/BatchLaws.lean	54	c67281bb16e38dce662593ae1e7ed88d7603d134f9855aa75e541fd28f49a73d	Rates.ShiftLaws	7	0	0
+Rates.Bins	new	Rates/Bins.lean	133	3165072ab726e4f33d05c57d59c9d1a7466dd1359cf4d1b05d7f0139148e755d	Rates.OneScale	0	27	0
+Rates.BlockLists	new	Rates/BlockLists.lean	82	0188f35c4384dd795035d1d8aa8cc9b01e7a6771c3c8c91e0a269455a6c11fe8	Rates.TwoLists	0	11	0
+Rates.Board	new	Rates/Board.lean	122	2344c7b92aa1a872eee362d71155749c07413fdfb21832070c324e64108d9020	Rates.SmallProduct	0	40	0
+Rates.Bracket	new	Rates/Bracket.lean	149	f99b85f821e9f2ada8a1af40d640d0533cfb4aad261d3f993998d7704630c002	Rates.LineTests	20	20	20
+Rates.Cancellation	new	Rates/Cancellation.lean	132	14fa44327e4bf6921121cb7cd66da15e78b5e754e08e4a35a4e6156ca669712b	Rates.Products	19	17	17
+Rates.CenterBound	new	Rates/CenterBound.lean	61	2f99967daba607a93bec8d91adec23cca7b8b2e613a7c9045de038a25939d12c	Rates.CenterWords	0	7	0
+Rates.CenterLaw	new	Rates/CenterLaw.lean	58	39f6f3cc31c0c82c46d8a8d1d481856ed670cd3c8b284e345896241c8abf8b68	Rates.CenterSeed	0	2	0
+Rates.CenterSeed	new	Rates/CenterSeed.lean	66	830e24dcda038a84217d8a40178cbdecfc392932d2191feb4aa4cfcaa7b806db	Rates.CenterBound Rates.GoodShifts	0	2	0
+Rates.CenterWords	new	Rates/CenterWords.lean	91	76b510e26de37eb09f790a2ec07aceaa1f3c02e826b513728386ef425130697b	Rates.Experiment Rates.PlayCost	0	6	0
+Rates.Channels	new	Rates/Channels.lean	88	4b712016f82206f174b35612344059cef3d5ce7a8be719fce9d25c8da4a4d603	Rates.HarmonicOrder Rates.HighFinite	0	20	0
+Rates.Chart	new	Rates/Chart.lean	125	1a8669462cac498e3e9beefd0f322d516a9db6b51c3a721f07ae045f51fe46b6	Rates.Flags	0	0	28
+Rates.ChartGeneric	new	Rates/ChartGeneric.lean	97	fbd116c74e21cd7d804a65318046d8d16a147f4826ff2f0c37f00974629b7b6c	Rates.ChartNull Rates.Strata	0	0	4
+Rates.ChartNull	new	Rates/ChartNull.lean	108	c5069844ec279e0e005b577c3a88c02e113c2cf456763624a8631cf603fcaa7b	Rates.Chart	0	0	7
+Rates.Chosen	new	Rates/Chosen.lean	121	d41caea56f5f02cb490f622af2d296b4f204429d2e90304dce912fedaef69da0	Rates.Flags Rates.RowBounds	0	0	10
+Rates.Classify	new	Rates/Classify.lean	96	20e4adce637b6a64b6ff05a7729e160a45269435e17260aa75dbd3c41d32a962	Rates.VariableDigits	8	8	0
+Rates.Cloud	new	Rates/Cloud.lean	150	ee1b6e2f1d735ba484d46b115db050f7473d33cfa1c8824d984dea4bcf3c69ed	Rates.FourRows Rates.SmallBalls Solution.Cost	45	45	45
+Rates.Cluster	new	Rates/Cluster.lean	80	407459a8bfb1f74ed517e01e9895cdf427286a4bb26168c53d2db8bb645af918	Rates.MatchCount	0	2	0
+Rates.CommonImage	new	Rates/CommonImage.lean	97	a94022855599686d483ff1827d2d7e75cbcb65e9e6c43db406b43b46cb281a87	Rates.CostBounds	14	0	0
+Rates.CompactCells	new	Rates/CompactCells.lean	127	edcf9664b89502dc0772312e5709081a69f5a09fbc175216183b5a926ca52ec6	Rates.Frames Solution.GaussianBound	4	4	4
+Rates.Completion	new	Rates/Completion.lean	117	6daff448fd1b869fe98746dfb77f7ab4425752e5c305cd9742df4946ad965ff3	Rates.Letter	26	0	0
+Rates.Condition	new	Rates/Condition.lean	95	3dfa1f508dc1f8fbfed35c24a71eb5bbd3128d619d988d75b8ba79fc3980617e	Rates.DyadicLetter	5	2	0
+Rates.Converse	new	Rates/Converse.lean	127	7096bd612213cbe4634e3b7fa9b7be92f2c7dba6f7c6496423a68cc1439151dc	Rates.Transfer Rates.Inside	5	4	4
+Rates.Coordinate	new	Rates/Coordinate.lean	129	545f48e46ac5711c6e0054fc097a1b862ceff99adaa8357edc3d0dbb6995eec0	Rates.Allocation	12	12	12
+Rates.CostBounds	new	Rates/CostBounds.lean	84	3dfe6f983e35f0cbdc2dcb5fde93e7a8ed683eb5bbd37f0f79d8028f62e47140	Rates.AllReal Rates.Sandwich Solution.PriceSequence	5	3	0
+Rates.Counting	new	Rates/Counting.lean	68	7d4bb74c5ff8b0fcf986ba1ec621f45d8390b051a8b19cba92115917b8e6f853	Rates.Five	0	20	0
+Rates.Coupled	new	Rates/Coupled.lean	54	2db39a7002f2f554b6c9aa67237026b4fc5cfdb1c2f35f2f28bc50ee5aaa0b56	Rates.PosteriorSample	2	0	0
+Rates.CycleFactor	new	Rates/CycleFactor.lean	91	2e60b0abc123f39cb657dd468559084263b98ed0fa482ba52c1f36d9d8ff0d7a	Rates.Principal Rates.SplitRank	0	12	0
+Rates.Cycles	new	Rates/Cycles.lean	132	3ee8865841d00fc701eb0a2d441c45dd3e6681664a608d39b030340f158bea8c	Rates.Primal	0	0	20
+Rates.Defs	new	Rates/Defs.lean	332	b38af1f99329950f2299a2bb3c3fb823baf9b043fcb4800a18e37b74636fa6d8	Statement	36	42	57
+Rates.DeleteAxis	new	Rates/DeleteAxis.lean	106	9308ef51db573445687bcc4015b6b93fe194dd6a4dbe4f69f69de7d5cf73173c	Rates.Retract	0	31	0
+Rates.DigitBound	new	Rates/DigitBound.lean	99	58562266015fb29a111dd0e59ca0ee21ff25bb498f3014a686085e908b3e44e8	Rates.DigitModify	0	4	0
+Rates.DigitCarries	new	Rates/DigitCarries.lean	96	798834920dd489915a09e8e1f4f4557804afdff2aa752d2281e9a0c7db0efad2	Rates.DigitMesh	0	24	0
+Rates.DigitCost	new	Rates/DigitCost.lean	63	8600c3648db3e2203d5e6bedfe1816474802a8ba406917cc8cd3d734379e36de	Rates.DigitBound Rates.DigitPacket	0	12	0
+Rates.DigitMesh	new	Rates/DigitMesh.lean	93	2f89f9a163c7853394602d1a8f836e07fe90c04a73c668d68cd2bec342553498	Rates.HighFinite Solution.Rounded	0	23	0
+Rates.DigitModify	new	Rates/DigitModify.lean	102	0dfa357638cbe4c76e01b79c24a0f28b713cc927fd62032e9c672ebb0010e975	Rates.Channels Rates.DigitRecover	0	20	0
+Rates.DigitPack	new	Rates/DigitPack.lean	90	faa8e988a684e799509f3bc0af88a913597d0ae67d0ff2651b6a7cca3a8ae184	Rates.DigitCarries	0	15	0
+Rates.DigitPacket	new	Rates/DigitPacket.lean	66	bbb62e3aecd0f37af43dbbd79e1fa9d3fe313a58e5937bb52735d56ad5d08b4a	Rates.DigitCarries	0	8	0
+Rates.DigitRecover	new	Rates/DigitRecover.lean	91	2c6024915c5606300bba899004ba9277a179b32e8beb75ff354e99b3505ad874	Rates.DigitPack	0	20	0
+Rates.DigitReports	new	Rates/DigitReports.lean	69	ab01d87d71a7355be5fdde7e00b18916e21ea9b7462264c415d245b324236e56	Rates.DigitCost	0	2	0
+Rates.Dim	new	Rates/Dim.lean	76	509392559bb59cf6faeb227a5c8b6db918d4c76e1101ebc4a85eb8b418ae8ea1	Rates.Fibers	8	11	11
+Rates.Directions	new	Rates/Directions.lean	151	d0c5297e576e50758be6e753a997bbbd6ba73e3063a0aac178e6e39a83b83d87	Rates.TargetGraph	41	41	41
+Rates.Duo	new	Rates/Duo.lean	119	de0559f3c376cd599abe80a05018892f562a8a4f605320018ea090bdd8e8820f	Rates.Physical	14	0	0
+Rates.DyadicLetter	new	Rates/DyadicLetter.lean	138	7b08b6844ad9595b02fb9c1c47a929a455bbcfe1da3738cdd0f0a6a41a68b920	Rates.Marks	19	0	0
+Rates.EntropyGrid	new	Rates/EntropyGrid.lean	110	9f4f8c81e77b707d9cfc949d153223601584741f12db933205ebdae635dee603	Solution.Rounded Solution.Fano Solution.LinearBounds	8	8	8
+Rates.EquivAllow	new	Rates/EquivAllow.lean	64	2a41da9ba629c00a54f8cdc211381e5f2d44e2fb2170c9784ed7f439091353c4	Rates.Frames	11	1	0
+Rates.Experiment	new	Rates/Experiment.lean	120	8d5dc9a3b417ca80582b1de988fd08e7f0cea2dca4da9c367aa59b522ba8325d	Rates.PlayMarks Rates.Shifted	0	34	0
+Rates.Fibers	new	Rates/Fibers.lean	141	d01a1f9592e3b851c154904fa55254bc58cf86216e150d7e928d05c8b11d552a	Rates.Defs Solution.Graph	25	28	29
+Rates.FirstHit	new	Rates/FirstHit.lean	131	b983c41a0c91e1b4c53642da6861b2862b1e6ef1e2dfc8420cae229ecaf452a7	Solution.TranslateCode	4	4	0
+Rates.Fits	new	Rates/Fits.lean	120	a42424a5e95189eb7840557518da5a730b061da87dd453c75a6d69e92255bc1d	Rates.StarChoice	15	15	15
+Rates.Five	new	Rates/Five.lean	107	e5eb132806296e203b7c91559a132d3c4bf72f1afd125e1c5cc69a8301fedd9f	Rates.TestScale	0	14	0
+Rates.Fixed	new	Rates/Fixed.lean	41	cad166cf6349894cb3b6aacc9796d2511ada14dae428fcfb949c432652ca6e8e	Rates.Attain Rates.ChartGeneric Rates.Sandwich	0	0	1
+Rates.Flags	new	Rates/Flags.lean	125	1f96995e0359ef30d07091e0cd2cdb6ea17a838dd29134dafa034c6a1afdc84d	Rates.Dim	0	0	15
+Rates.FlexiblePack	new	Rates/FlexiblePack.lean	95	20079dd7052ecc9e68847e07b83a68e4f3bfb149017a3ae88dcd3318c87f4e86	Rates.LocalBudget	0	7	0
+Rates.FourRows	new	Rates/FourRows.lean	125	6fdb61e6de244c2c5646032c424fd1dc0a14ae0b9a477a9c4b0f43af3b9243e1	Rates.Coordinate Rates.Prices	12	12	12
+Rates.Frames	new	Rates/Frames.lean	130	75b9811e99a1537de572a69c1b6e6864f8f950ae8457d6944b7542f393497084	Rates.EntropyGrid Rates.Allowance Rates.Dim Solution.Factor	33	33	33
+Rates.Generations	new	Rates/Generations.lean	81	0dc50d7b949321bed45cd7c827ff976929eecd08fb8351605cb449382d5832dc	Rates.BlockLists	0	19	0
+Rates.Glue	new	Rates/Glue.lean	50	20760d0f22f8438aa6bec3393cc1f4a88b249350eb437b70060aeca77581f622	Rates.LargeWord	0	3	0
+Rates.GoodShifts	new	Rates/GoodShifts.lean	54	e1c5779d9c67cfd708fb09832b7196869adde01da0c6df8f37e3c1be75b89f4a	Rates.Stable	0	2	0
+Rates.GraphSpaces	new	Rates/GraphSpaces.lean	139	a73fd9d41e50daf108659da9858e75a5fa71cda0920191a8fb0a6fcafa4a29af	Rates.Order Rates.Fibers	33	33	33
+Rates.Greedy	new	Rates/Greedy.lean	121	9f61ad640b31534d130aa83b2f40aef3e02a5bbba77d2a4707b5126eeffef0cb	Rates.Bracket	21	21	21
+Rates.HarmonicBasis	new	Rates/HarmonicBasis.lean	74	8e0df0c74e277508095d3bea830ef6cf7e7898c8b5e48b73e0d4ba7f28e49b4b	Rates.PrivateRank	0	4	0
+Rates.HarmonicOrder	new	Rates/HarmonicOrder.lean	98	6f1ce4a49c624eaeb599ce430baf6c7b661c94c8600e2d90e761c316d8fef3a2	Rates.Nonharmonic	0	6	0
+Rates.HarmonicPrice	new	Rates/HarmonicPrice.lean	83	ecee496b3576a9dac2e9afb959a52c7661fc795f5de885036ad1ea07b5aae64a	Rates.HarmonicTotal	0	4	0
+Rates.HarmonicTotal	new	Rates/HarmonicTotal.lean	86	be3d1c210f2b456435c80c36792edaf403e3b5f8b6c0e3b2c73e152410088adb	Rates.LogCost	0	6	0
+Rates.HighBooks	new	Rates/HighBooks.lean	86	8652c714571ba06785fb40adeda90fd4e23c141d690aa61d102c476b93629d37	Rates.HighSelect	0	19	0
+Rates.HighCollision	new	Rates/HighCollision.lean	111	468e143600853d047eeae0fc242d2be896abfd7e470884120745a830fbe7d612	Rates.HighMoment	0	21	0
+Rates.HighFinite	new	Rates/HighFinite.lean	68	925a9e3ade78720525630504a70600f12b0b4e0dd82de1ed17be70160e61c183	Rates.HighSize	0	11	0
+Rates.HighImages	new	Rates/HighImages.lean	75	9fb66ac1613d4d44a12b50adacd4c39502ac015636cc093f7dc56ee523162569	Rates.HighBooks	0	7	0
+Rates.HighLetters	new	Rates/HighLetters.lean	105	e2cdfe66d457b50297a9d9ecaad7f5b921129cb7e53d99c836b792489caa641f	Rates.Order Solution.Average	0	45	0
+Rates.HighLists	new	Rates/HighLists.lean	89	b298c8a7e4b88e0c8cfe1520b76b441b8bb43469a77fd89adcdb728fa97bbd04	Rates.HighProbe	0	13	0
+Rates.HighMoment	new	Rates/HighMoment.lean	106	e339e685afbb92149955f11f85cab83cceecd8b8fe989b1f4214ab77608cb5ab	Rates.HighWeight	0	15	0
+Rates.HighNumbers	new	Rates/HighNumbers.lean	56	52fbc049102646dac2a23f5799b4ca62c0555c0e3fdf9922a502beda4d2499ee	Rates.HighLetters	0	12	0
+Rates.HighPrecision	new	Rates/HighPrecision.lean	46	002b9de75352ac070e894a9badf5c183cbdc7918a58837440e8f874d13dbeab7	Rates.SelectDecode	0	1	0
+Rates.HighProbe	new	Rates/HighProbe.lean	97	b7fd1e87ddc0b8a9dad56b76ea2407d3fd173109243c087b451eee295a2471ff	Rates.HighImages	0	17	0
+Rates.HighProducts	new	Rates/HighProducts.lean	76	7039c9cfc0b95f3f368864209bc20f240c6652cf300aff06788ab904d645a70d	Rates.HighRivals	0	18	0
+Rates.HighReports	new	Rates/HighReports.lean	76	b8383a85eae444f4b5c49a6f9dc341c28793258b0c431bbed2dd1ff37db8bd1e	Rates.HighLists	0	20	0
+Rates.HighRisk	new	Rates/HighRisk.lean	76	bc1a0e123b52dc67ecc16bf9c07efe30e66c22c9929a11ff03f385ef6a923064	Rates.HighReports	0	4	0
+Rates.HighRivals	new	Rates/HighRivals.lean	92	e8608afda90898b4a9895d4773f965803a6d694d01e26601279af7ba573f3d14	Rates.HighCollision	0	7	0
+Rates.HighScale	new	Rates/HighScale.lean	88	20ac96aa41830bd27e362ef2ed2f0e41ff5e4bcd75b76e9563000db078b48eb3	Rates.HighRisk	0	25	0
+Rates.HighSelect	new	Rates/HighSelect.lean	78	8c76c3e177d72410cde434a6d5cca525b0612b7552729d1b5575e92c892cb22f	Rates.HighProducts	0	9	0
+Rates.HighSize	new	Rates/HighSize.lean	68	d1d1d3f9a460e6cd54440493282d922972d55755038652b1ffa36e4839a75cd6	Rates.HighScale	0	9	0
+Rates.HighTotal	new	Rates/HighTotal.lean	53	27fc4a4ab84484c36f56dc1402f4e5f396a63531ebd27766e2f4d25304bd7803	Rates.HighPrecision	0	2	0
+Rates.HighWeight	new	Rates/HighWeight.lean	95	3806d9e43f0c4254cb103a4228f5438e258bb09579525a9f2fcf9aeb90a33d9b	Rates.HighNumbers	0	22	0
+Rates.Inside	new	Rates/Inside.lean	83	94bf7432a8a9633825b035f6728e090977b81a1a18668f6383afc3c93db1c703	Rates.Prices Solution.ClosedProgram Solution.Achievability	6	6	6
+Rates.LargeNumeric	new	Rates/LargeNumeric.lean	70	34a3f94561e564cc8b418cfe6c2653d91c72d0acd4d4dfdcd4ced9a4a907db34	Rates.Tags	0	4	0
+Rates.LargeWord	new	Rates/LargeWord.lean	81	d37bc25228467b3ef9196dddc92909981854ed52821dcc601b9e6eaf49865669	Rates.LargeNumeric	0	5	0
+Rates.Layout	new	Rates/Layout.lean	110	8c99dde09a161c71c9dfce686e0c0fdd9a957ae01d2442535b54eb6afadb1d93	Rates.Motions	17	0	0
+Rates.Leaf	new	Rates/Leaf.lean	68	d5f7a84d57aaaed2e938a9ad5193819cf9401ab95d9cd68c610b67114ece8cd5	Rates.Polar	6	0	0
+Rates.Letter	new	Rates/Letter.lean	98	d3960c0da3e3d6d480ea31ef2add39739efd2f605c33b9fd4b14038117ca54bc	Rates.SlackRows Rates.Within Rates.Tree	17	0	0
+Rates.Likelihood	new	Rates/Likelihood.lean	120	e1d471018fcdf79331accc8e65461ea7212a87c84a6a8c08e796837681657b9f	Rates.Translate	3	3	0
+Rates.LineTests	new	Rates/LineTests.lean	97	86600a8af544ba10b85221ffc19c239c524c37dea667aefbf7522c1480b7873e	Rates.RowRank Rates.Majority	14	14	12
+Rates.LocalBudget	new	Rates/LocalBudget.lean	85	81b42444df92173404a4ddab7431e71a346431d710ce726feec2bc5592c4621a	Rates.ResidualRanks	0	21	0
+Rates.LocalFee	new	Rates/LocalFee.lean	75	53942ed825ee6569108d6be31a5ba56f4ff02da08371081677c1805e8cf51d98	Rates.Likelihood	5	0	0
+Rates.Locations	new	Rates/Locations.lean	80	7d5fd9f6a3967f61b2cb37dae343a8dfb2dbcbc860153686f04c652eabd2119a	Rates.BatchLaws	28	0	0
+Rates.LogCost	new	Rates/LogCost.lean	81	cb171e5f8fc152aa105819c65e24c928da86dcb9e54fe06a1fcae5017f681d45	Rates.LogScale	0	7	0
+Rates.LogScale	new	Rates/LogScale.lean	110	0269e0ec645c86086c5c027adff7562322429863a764e210e61cb59f0091bd2d	Rates.CenterLaw	0	12	0
+Rates.Majority	new	Rates/Majority.lean	125	3507acdd8c32e54f33bcf46028bfa2d9a00bcf12dd53a6717be7e31616d33e13	Rates.Fibers	20	18	23
+Rates.Marginals	new	Rates/Marginals.lean	72	e5f57dcef81e17ce42ddf0e558aecd194bf59f0540d4c3f8394a81c6244daae0	Rates.Coupled	5	0	0
+Rates.Marks	new	Rates/Marks.lean	90	98c19d2ef2a19609e074735bd2d0dd75184846077436feec303f9018c58d2557	Rates.Posterior	7	0	0
+Rates.MatchCount	new	Rates/MatchCount.lean	102	6ecb6e3edb96acdfecda42ab61f86c09dca1bc0facd5bba6821dec48c5a378c7	Rates.ShiftCount	0	8	0
+Rates.MeshPrior	new	Rates/MeshPrior.lean	127	60020afcfdce8e0931ea45659f57c14172b35940d097730d2ec25f0097c5f803	Rates.Condition	12	2	0
+Rates.MinorCount	new	Rates/MinorCount.lean	130	0eeb6ddb2444699b60d38a2dead79c562020af79d6349b05aa33e50eff4d6731	Rates.RankOneCount	16	16	0
+Rates.Moments	new	Rates/Moments.lean	119	5a0eae553c39d5478db63e508e1a7356a927eb5feb637687576882975d50910f	Solution.Generators	28	28	0
+Rates.Motions	new	Rates/Motions.lean	87	ee4da0d7ea303891a711dc62413c57696f202e7dfc079816546d6ae15de1ac52	Rates.MeshPrior	23	0	0
+Rates.Narrow	new	Rates/Narrow.lean	105	817a1014fe881833d7bdc969f2bf260bf9024d7b77c3eaedaa0181f47f150de9	Rates.SmallRanks	18	0	0
+Rates.NetSlack	new	Rates/NetSlack.lean	119	7283e64dc8ce591d695205f0b94a468b31092a31d2097de4777d904c713cdcc9	Rates.Duo	5	0	0
+Rates.Nonharmonic	new	Rates/Nonharmonic.lean	86	b7052d24e65b8d265e36414fa15b1b1d94c5d735402ce25177ebccfd3a1acc80	Rates.ScalarCode	0	4	0
+Rates.Normalized	new	Rates/Normalized.lean	95	7710e8d8bdc3bdfec749e9604f7c40a1b907cf55616bbb330704dc8b2b22e75b	Rates.TwoPivots	9	9	0
+Rates.OnePivot	new	Rates/OnePivot.lean	95	3e7e83b703bf08f095f01d8a338350e6269199d5056d2d4d9fa2025a9002f4e6	Rates.StandardMap	13	13	0
+Rates.OneScale	new	Rates/OneScale.lean	110	c0c3472e00507621bb08c65383a982ba05a00acd07aec9a1e40d1ad93bbc04a5	Rates.AllLarge	0	14	0
+Rates.Order	new	Rates/Order.lean	121	f576472bf56fffcd9ede31a3e60adbe944b9fab47a9fbc7ebe4043a9bbe3e7ff	Rates.Defs Solution.RankSpace	25	25	25
+Rates.OuterInterior	new	Rates/OuterInterior.lean	86	088380cd34f1d827e4babe4fb75e33d8a7504c85abe0ee1643dd866b80485087	Rates.Tight	8	0	0
+Rates.Pack	new	Rates/Pack.lean	86	7a4ea07ed1cc970c5a13add42c583ada1eacf15c7add98cabdd0d23138868544	Rates.AverageCode Solution.Cells Rates.RowRank	16	16	0
+Rates.PackOverhead	new	Rates/PackOverhead.lean	61	10d54a8fd4a1b6a4666644c0e5c8c36a87e386ca666e47dc067d3ab5e1f4bddc	Rates.Pack	4	4	0
+Rates.PairCharges	new	Rates/PairCharges.lean	117	9dec4ffcc4e63439e6d5352503e0431ac05fd8e854e239f88e224cbf078158ba	Rates.Restriction	12	12	12
+Rates.PairHull	new	Rates/PairHull.lean	113	875fc5a0b2a093400ad1dda73fe2833d11b8ea72a3c8a98da00e804474983673	Rates.Cancellation	25	25	25
+Rates.Panel	new	Rates/Panel.lean	126	9632bea39592842cad019e000d4486482fa0f69cdc5841af9332dbe49b820b14	Rates.Completion	23	0	0
+Rates.Parent	new	Rates/Parent.lean	123	6e37ac1209effe6c5f71e05c79f5aa5f320f01deeb5b6e8e09b4e521ff31870b	Rates.Bins	0	11	0
+Rates.PencilRank	new	Rates/PencilRank.lean	141	3c650c5f292d17142598fac0883bb84f0954506127ef101f0cd9e44a6673b751	Rates.Slice Rates.Dim	16	16	16
+Rates.Physical	new	Rates/Physical.lean	127	b8de7903224e81d5de0280a6e8b12b22e0f109250210e1cea9214a9fab98260e	Rates.Panel	9	0	0
+Rates.Play	new	Rates/Play.lean	89	2bfdd23f542b6ead99f3f0fb5736182db0c2345b129359560574918d649e57a1	Rates.ScaledTarget	0	20	0
+Rates.PlayCost	new	Rates/PlayCost.lean	103	0d923e8fbaab3c81d8d5b4ed9cfe4ee2191c866d0cfe0a7add4a5d0572e033f7	Rates.PlayMarks Rates.Cloud	0	9	0
+Rates.PlayMarks	new	Rates/PlayMarks.lean	107	90dcc0d1fbcac09fb4177db7efb31312f1cdd5b3d45b18bf0b988befc290aaaf	Rates.Play	0	5	0
+Rates.Polar	new	Rates/Polar.lean	100	c15fd4f2852aebae272839e228eef12ca579c32ee4a57f30bfc1040d8e597c72	Solution.EntropyTriangle	14	0	0
+Rates.Posterior	new	Rates/Posterior.lean	114	26448ecfe58a4a4ffe9edce2add30cdb5219745a92fc91789bb468670eaae070	Rates.NetSlack	10	0	0
+Rates.PosteriorSample	new	Rates/PosteriorSample.lean	86	f3866aea18b423a861ad36e08360568cd8bd3398c7e880c3f54904c6a02ff972	Rates.Layout	4	0	0
+Rates.PrefixRanks	new	Rates/PrefixRanks.lean	99	85ce1e119b88b61d57aaf3cc0e84a59a01ea27d6e93ed03b69faaac07b4da7c9	Rates.Prefixes	19	19	19
+Rates.Prefixes	new	Rates/Prefixes.lean	113	47a3f96777deb15c4e9985c3ea89051a498e55c2b2e462fbe92aa36b5b0e3364	Rates.Greedy	14	14	14
+Rates.Prices	new	Rates/Prices.lean	113	81e7f94c224e5da2b9cd463049590806b9db9c72c67c74d6b47b8a2a2ad360d9	Rates.Attainment	16	13	13
+Rates.Primal	new	Rates/Primal.lean	131	4189eb9f21150c3bff1caf953c651be1abccbee6e9ff4e1b186f1abb84e63368	Rates.SplitRank	0	0	23
+Rates.Principal	new	Rates/Principal.lean	43	1c69e9f543a897f0023b9e3638c6d02029c28ed1905a8f5f4511ad489ff57e3d	Rates.Strict	1	0	0
+Rates.Prior	new	Rates/Prior.lean	128	649e590187e96087217bb8406e9bbbd9ed9ea6049f91f4eca3a667105dbc78bd	Rates.Frames	9	9	9
+Rates.Private	new	Rates/Private.lean	95	43f10367380ef132347e557ba1949042ea5d9f73330d24fe69beb9b4467d70ef	Rates.HarmonicOrder	0	10	0
+Rates.PrivateRank	new	Rates/PrivateRank.lean	110	134117a83f50b8e8de60fdbae1a037795fe51d80ae59b84d5b47959faf4b9876	Rates.Private	0	11	0
+Rates.Products	new	Rates/Products.lean	158	4f894c2c1ee74b4edfbfefe8d2411c975db868e784ce1ab59e778784271e67ea	Rates.RowRank Solution.Factor	46	46	46
+Rates.ProperFaces	new	Rates/ProperFaces.lean	62	8ddd7ce908f4e04d7544ff7b0ab3b6e75ab0200c35bd401413f2d4a286f490b7	Rates.OuterInterior	3	0	0
+Rates.Radix	new	Rates/Radix.lean	135	5092d30f7d7c6c42e82495caf1b2e4dc3bbd521622578c95dbe1ddb922011878	Rates.FlexiblePack	0	27	0
+Rates.RadixSeparation	new	Rates/RadixSeparation.lean	71	6bcb4a676a6d3fc1e9783f125bab0579975e11401195df0f547fe5dd3914b74d	Rates.RadixWidth	0	11	0
+Rates.RadixWidth	new	Rates/RadixWidth.lean	77	029ac54f4a2b47d5cb87a80a27fd2c9fa0df109cbd3c2be0d4a9df316ae93005	Rates.RadixWords	0	13	0
+Rates.RadixWords	new	Rates/RadixWords.lean	85	620118ab2a23cd13e99f2d69a2a35fa2d5c40e5511209b627fce47c467e34276	Rates.Radix	0	14	0
+Rates.RankOneCount	new	Rates/RankOneCount.lean	128	e31cfca467ef4b02cc3541fc8a10384a99f07436d0b5f68baa3e02f03cda566a	Rates.Moments	10	10	0
+Rates.Reconstruct	new	Rates/Reconstruct.lean	102	f0c914376267d39f61c6004bc0400c78c5e8538c3b08008f04794e2c396b0e19	Rates.Prior	6	6	6
+Rates.ResidualRanks	new	Rates/ResidualRanks.lean	126	e87aeb30aa25561b125a850a2927f0679502c5ff103518c09a6c5b9dfba229e1	Rates.DeleteAxis	0	17	0
+Rates.Resolution	new	Rates/Resolution.lean	70	82ccd7c391c9780e534f69217420d5017280545fb168ec381dba6c81a3748451	Rates.Generations	0	5	0
+Rates.Restriction	new	Rates/Restriction.lean	94	c2b8cc507ab4eea8e9d0c6a16d36639e654600c2e5dbc9983d0e9e117fcf0e18	Rates.Run	12	12	12
+Rates.Retract	new	Rates/Retract.lean	106	89055a402fc5b6f5b9038ef829069db9ab382c480741bc95b0d998b851156ae5	Rates.CycleFactor	0	7	0
+Rates.Rise	new	Rates/Rise.lean	96	71c80d4fa5f132d0c81c2fd0d3018bdb0ef1e531a48e6e618e9b37f52661c34a	Rates.Products Rates.Reconstruct	12	12	12
+Rates.Room	new	Rates/Room.lean	96	4775fd92c6deb7b1a80fbf633a87bbcddf0a0ea8dcfc1784a6af30370fb3ce25	Rates.Alphabet	6	6	0
+Rates.RowBounds	new	Rates/RowBounds.lean	174	8fe8a337a4a40ae6240816260a5d986ebef8a3303881acd760b9848a4dd00323	Rates.Cycles	0	0	26
+Rates.RowRank	new	Rates/RowRank.lean	131	6066e1d2dda2b5d20847bb1a5142bd37887f88a1d82e3875b3d179ecdd620cab	Rates.PencilRank	28	28	28
+Rates.Run	new	Rates/Run.lean	126	b5d88de8ca9f1bcd45a3f1d74fc2e42aeeff43c52ce21429d82892620292f554	Rates.PairHull Rates.Rise	35	35	35
+Rates.Sample	new	Rates/Sample.lean	113	c25bc7aec09d9d1f345303350103deaefac50a5099f2aa0c1d12d5b176b5b0ce	Rates.CompactCells	3	3	3
+Rates.Sandwich	new	Rates/Sandwich.lean	47	35b574db3e41c383fcc0077d7da019657c90a5b16da38daf7a3fc70e6037024c	Rates.Converse	4	1	3
+Rates.ScalarCode	new	Rates/ScalarCode.lean	90	ff09767616305fc8459c014b96dc98b5935d651b83f8076cd2e855583ff90738	Rates.RadixSeparation	0	2	0
+Rates.ScaledTarget	new	Rates/ScaledTarget.lean	79	15a7134e37f4c15b41d27fb0e9ec391f2b79f08f5b1edd37f8123badbd2e0cc4	Rates.Stimuli	0	18	0
+Rates.SelectDecode	new	Rates/SelectDecode.lean	104	0092be430230b28ab7cc79ddf3106a2e28b4e2658de32240d7f3512243b7b050	Rates.DigitReports	0	13	0
+Rates.SelectTable	new	Rates/SelectTable.lean	104	8bf5e0cbf68f07f39695bdbc8df005dee97fb406c6e8881fe9c2438da9cf906f	Rates.BadMass	4	4	0
+Rates.Separation	new	Rates/Separation.lean	79	6abdb64fc9d5b9c7a3a92db1113af30772998509a833febfb87bed7aa2e427f5	Rates.Classify Rates.PackOverhead	9	9	0
+Rates.Shakes	new	Rates/Shakes.lean	109	2c870d0b443d3203a57fa6240de3dd7e37c6a6c456d2e7305dbc428b3e97c11f	Rates.Splice	40	0	0
+Rates.ShiftCount	new	Rates/ShiftCount.lean	130	9b9686010ad173c34dbbdc57200797f11d8e8dc604019cd6ad70368f724346ae	Rates.Tests	0	14	0
+Rates.ShiftLaws	new	Rates/ShiftLaws.lean	42	00bbf800655fdd3c9188ef55dbfaad09381571431e470aee16e6e2527dc706a2	Rates.Shakes	2	0	0
+Rates.ShiftLayout	new	Rates/ShiftLayout.lean	58	f4d7d70a726f9a7b7246756d9b55a07067ed0d5f113df05ecb9166d68e0a8ff0	Rates.Locations	5	0	0
+Rates.Shifted	new	Rates/Shifted.lean	133	f74db9ed37052815b0c7a2ab8b26c1a30c492e47b9a2d65f6bbbc344159225a3	Rates.Uncertain	40	5	0
+Rates.Slack	new	Rates/Slack.lean	104	af374802c5165ab90af1b765f5512ceceb558ec75b8f5ee679725582148ae830	Rates.Narrow	20	0	0
+Rates.SlackRows	new	Rates/SlackRows.lean	73	74782623ee83763179a1d62fd225d8cec1659b91494904442fc78c35e9b69391	Rates.Slack	5	0	0
+Rates.Slice	new	Rates/Slice.lean	104	90b74923ddd000aa7275e4b4aa2d551ad60ab2f026d1ae99add325961f3cdd60	Rates.Directions	11	11	11
+Rates.SmallBalls	new	Rates/SmallBalls.lean	102	c0eb3e2fdb9d3871274d0cd473b6c98feb726dd4d0ea7523d7c3dfafb35ce37d	Rates.Sample	6	6	6
+Rates.SmallProduct	new	Rates/SmallProduct.lean	104	a83a7efc4ad7a60dc9aff64822d086c3b9c4300919825d4bf99b0e98db41457c	Rates.Tournament	0	12	0
+Rates.SmallRanks	new	Rates/SmallRanks.lean	65	83e1df22cffedacb03ebe3c1002323299c506b16bbcb9510b060845e8b073e6a	Rates.CommonImage	12	0	0
+Rates.Splice	new	Rates/Splice.lean	101	a08e5ee3aac347445bfe48e0d9feb297f7be5414152642c1b66361d781615b88	Rates.Shifted	13	0	0
+Rates.SplitRank	new	Rates/SplitRank.lean	92	292d54c6ce152bac5ffb7058a0eb6cd5d4bfd1dcdcee5a71e4bf9a80703946c4	Rates.Dim Rates.Majority	0	13	11
+Rates.Stable	new	Rates/Stable.lean	81	389b04a37f42c26308b3f7689d8ad65b0151ce55eb7f45ce13c1fc441c391b2e	Rates.LocalFee	18	15	0
+Rates.StandardMap	new	Rates/StandardMap.lean	159	14f24528549d1bc578586490408eb4fab1e429995bd38f57872181560a0ac5e0	Rates.SelectTable Rates.Fits Solution.Frame	21	21	0
+Rates.StarChoice	new	Rates/StarChoice.lean	145	f000b9319d9c358074c754f1538437ae741e5b763ec08aa56bc8a943061851c3	Rates.PrefixRanks	19	19	19
+Rates.Stimuli	new	Rates/Stimuli.lean	96	cc22f1d69078f37286d6d3763d0c916440a1aeb18457147f5fe21f00fb44c545	Rates.AllLabels	0	26	0
+Rates.Strata	new	Rates/Strata.lean	78	6619bb55ce3b38d09285fd7623865846be32996c34f83d0b8d5c7bd9d0dfa66b	Rates.Adapted Rates.RowBounds	0	0	11
+Rates.Strict	new	Rates/Strict.lean	58	5452fe48eaa538f83b89378253ec6d59c5649443c2e6a19a01619bbe4aa13644	Rates.ProperFaces	2	0	0
+Rates.Tags	new	Rates/Tags.lean	82	598ad0faa42712c7e09c9d53d069d3f43b09d33aed2e4bbd489ad80aa12c6aec	Rates.Cluster	0	9	0
+Rates.TargetGraph	new	Rates/TargetGraph.lean	150	37334e3533fd5555eb383b7cf8c26f755bca80db63312e3bce08a41f3e7419de	Rates.GraphSpaces	16	16	16
+Rates.Test	new	Rates/Test.lean	77	036ba73bd04b56d257e0f6689d5a4dc286df0d1efd10505a2dd65e836cffb729	Rates.TinyMoves	6	0	0
+Rates.TestBasis	new	Rates/TestBasis.lean	86	c5780083f9a41d1675c2fc4b290bf74e112ff38bd8d903bfa499c10fd60699a1	Rates.HarmonicBasis	0	27	0
+Rates.TestLimit	new	Rates/TestLimit.lean	86	63cc9cda9528c8597be70442488b831882b605e3e23d514cd3109fa2c1bd9b8c	Rates.TestSeed	3	0	0
+Rates.TestScale	new	Rates/TestScale.lean	85	367e6fef534be430fecb1a3a9236c3c99e1952d662f4ad2666cdaa25c570b0d1	Rates.TestBasis	0	20	0
+Rates.TestSeed	new	Rates/TestSeed.lean	58	3cf0e25983635866c3ce96591faca71c989516a7960cd93c5c6c7921651b7841	Rates.Test	1	0	0
+Rates.Tests	new	Rates/Tests.lean	147	59557868c2f6faace8666237b72b35f2770df5cce5537061d710d0e7b82e6995	Rates.Board	0	23	0
+Rates.ThreeLayouts	new	Rates/ThreeLayouts.lean	56	54d0bc235705e3073210606a0dbc5869bffcb4b7310a0b35bf3e570988d7f9a9	Rates.ShiftLayout	9	0	0
+Rates.Tight	new	Rates/Tight.lean	125	136da6d923e8d1411a87e29e45b9965efcefd2ab2d4d782b399bda637bb85c87	Rates.TestLimit Rates.CostBounds	12	1	0
+Rates.TinyMoves	new	Rates/TinyMoves.lean	53	0d965858b083eaeda4e0a448e0e1c5c51b597d97694e56284ad2ef69717e7bc2	Rates.Stable	1	0	0
+Rates.Tournament	new	Rates/Tournament.lean	117	965df91639217691251929cf17467dc22907b82b3981de635a0ef68923030e92	Rates.Counting	0	6	0
+Rates.Transfer	new	Rates/Transfer.lean	103	9afda45059ee7a3c225ac385a7f6f0076cc0d36085893507862970f2bc50cf2b	Rates.Cloud	5	5	5
+Rates.Translate	new	Rates/Translate.lean	74	b631d3f7db8a8819d3102672d0e47c5d8d8f8fe36a005ad2f1ddd53d475d334a	Rates.BatchBound	2	2	0
+Rates.Tree	new	Rates/Tree.lean	89	bc30ca5fd2acfd30f95ef652382aab63a47499b80e46bc627b8391a1e6411cf7	Rates.TreeStep	7	0	0
+Rates.TreeStep	new	Rates/TreeStep.lean	96	331767b7abb43ae072f995216b2c535ebe901fefb4cf9210e43db60fa5188b1d	Rates.Leaf	17	0	0
+Rates.TwoLists	new	Rates/TwoLists.lean	94	109b1f58328c4797dd0b2e8531fcb636118b14dbfb389daab2575d719266f68f	Rates.Parent	0	7	0
+Rates.TwoPivots	new	Rates/TwoPivots.lean	84	9507089e353b4e4ce48f0aad817d5dc64155f175f123d0288f35570ec906f38c	Rates.OnePivot	4	4	0
+Rates.Uncertain	new	Rates/Uncertain.lean	108	ba752071a64913f3b1c1c1916403b9978d6920fc4de59a418cd2698e5d80d059	Rates.Marginals Rates.Transfer	15	0	0
+Rates.VariableDigits	new	Rates/VariableDigits.lean	102	827ffc70dbb2ae84e8119949b14e6d896034aea46a975b5410edc0ac20a729bc	Rates.Normalized Solution.OffsetSize	17	17	0
+Rates.Within	new	Rates/Within.lean	71	5d8d9b8fa30521b6772449f9d1cfa3d3b98fda82f40b2074020027c8f5ce1515	Rates.EquivAllow Rates.Reconstruct	9	0	0
+Solution	new	Solution.lean	30	867f03cd27b05c0a57203379e56d32b71db38e1b8bdd865f8f7ce9c314dee230	Rates.Principal Rates.HarmonicPrice Rates.HighTotal Rates.Fixed	0	1	0
+Solution.Achievability	prior	Solution/Achievability.lean	83	0dea5532300080c26538220554670705aa7ede7ae282c80d11aad9fb186f807f	Solution.BitWidth	5	5	5
+Solution.Average	prior	Solution/Average.lean	69	f84a6655740112aaef68d55a99ef742179d4334afb31a7145a6fa7cc528cd129	Solution.Kraft	15	18	10
+Solution.BitWidth	prior	Solution/BitWidth.lean	82	a96b467942f9644c7a0b3aea0e9163e2d5842dfe21f3edfd6e7b1a3b309b82ab	Solution.OffsetSize	9	9	9
+Solution.Blocks	prior	Solution/Blocks.lean	83	da6b33b41a89703191a8924c8219bbeea744aa0e4e9038bd7af8983a4e7b34fe	Solution.Program	4	4	4
+Solution.Cells	prior	Solution/Cells.lean	81	b70c8b37b126e51b5c7e7296a45a539068675acc4d0e77aec9e8a4e84fbc1252	Solution.Frame	5	5	5
+Solution.ChooseGenerators	prior	Solution/ChooseGenerators.lean	40	5867a27008996f90ceef533d51a501caf8eb4e1e81602c0b3eb711fa29c926c6	Solution.Generators	2	2	2
+Solution.ClosedProgram	prior	Solution/ClosedProgram.lean	95	03beca1f072c9a89d8234fe110cf81a3e150b49d2f9186942683e4576816f9aa	Solution.Program	14	14	14
+Solution.Coefficients	prior	Solution/Coefficients.lean	133	600cd9e2ffe8ab1fded260a16b7ee2e689fa5188f65e2245bb6bb5ff4df4952e	Solution.Program	30	30	30
+Solution.Cost	prior	Solution/Cost.lean	156	03d2901ebd487a4f028f04d5ec015ae3945e89bb7f1a023ed96604d189e16848	Solution.Quantizer	24	6	4
+Solution.Cover	prior	Solution/Cover.lean	70	a042462d4cf568f08e27ddd0ea165c77c3749e29d4862edf1e311d572afb79d0	Solution.Quantizer	2	2	2
+Solution.Cuts	prior	Solution/Cuts.lean	157	caff2189dba1ba5dfedbc92089062431765d4a15428950981955f9ae55c89723	Solution.Cost Solution.Pencil	0	0	0
+Solution.Density	prior	Solution/Density.lean	75	ae028d68bf7bf6ae830a0ffa87ffb2792790fa532c44a3d29ca320e9f243b23e	Solution.Gaussian	2	2	0
+Solution.Digits	prior	Solution/Digits.lean	105	530ed1cadcaa0890d4c0eb603cd0b8c3c596c4db2013c63654630e05a3d76ef9	Solution.ChooseGenerators	29	29	29
+Solution.Dimension	prior	Solution/Dimension.lean	127	83b1d01b6e83f4267e41f6a00f60bec42472bcf7116e41c3598ddf8e1d1a4dc6	Solution.Blocks	13	13	13
+Solution.DimensionGain	prior	Solution/DimensionGain.lean	101	72cbe833ed8bea90a5ba718ae2a265bb3130e3ccc8d931351f62b9a506ce0f82	Solution.Dimension	0	0	0
+Solution.DimensionTest	prior	Solution/DimensionTest.lean	62	af9d8e74ddf3e67ee468d681147829b3c704c705228462caadc00fb5142240a5	Solution.DimensionGain	0	0	0
+Solution.Draw	prior	Solution/Draw.lean	123	303dd8be90d853cb5831c8d594f8fb46937b124863ce059f909b3bfb39741b40	Solution.ProductEntropy	27	0	0
+Solution.EntropyGain	prior	Solution/EntropyGain.lean	115	d5130334f185a1abbb705c7998aa78e689547d85bcfbfe2654c778db2ae4a679	Solution.Draw	10	0	0
+Solution.EntropyRules	prior	Solution/EntropyRules.lean	78	9ca4f33439b3f4c6dd4071b91902106b3062fd0535192bcaf9796dd6572c2791	Solution.PartitionTest	12	12	12
+Solution.EntropyTriangle	prior	Solution/EntropyTriangle.lean	75	1de75e3626bdbcaa56db9e42bdb4249f598d8d17a5a4ea94eb576e4a57dbefc4	Solution.EntropyGain	2	0	0
+Solution.Experiment	prior	Solution/Experiment.lean	105	47308022c3b2a56006e300eb9895bfc38bf796ab08212f30e431289bc2bcced6	Foundations	15	15	13
+Solution.Factor	prior	Solution/Factor.lean	60	2ae4082957fcdf1d0717b254955baedb64289bde6fa8f0695bbd821f474def29	Solution.Graph	3	4	3
+Solution.Fano	prior	Solution/Fano.lean	95	d4ac87fab5edd7138a720d1a285d5583011ba01ec70903c6a618e5affc47907e	Solution.EntropyRules	4	6	4
+Solution.FiberEntropy	prior	Solution/FiberEntropy.lean	101	6d4154cb336e73e7ffa9238b07e398eaed2f67473fae33bcde4929c2100e30f6	Solution.Average	30	30	27
+Solution.FiniteSelection	prior	Solution/FiniteSelection.lean	83	b6017a3fbc213352458fdd667f45cb2b591aaa61b6d1d33c9562538b69213d32	Solution.Separation	7	7	7
+Solution.Frame	prior	Solution/Frame.lean	71	2d8dae9006d85a2d0969437fa27fdd1f14b6f2c813691bb4217ae460ea5a54af	Solution.LocalOffsets Solution.TranslateCode	23	23	23
+Solution.Gaussian	prior	Solution/Gaussian.lean	87	4f3a420f9c3972678ac71ac4a8ea580b01ef1cfaf28b5e74b2089d00ab10e755	Solution.Support	10	10	10
+Solution.GaussianBound	prior	Solution/GaussianBound.lean	143	1069121d0ca48328f06e05139d448ad06a5856c0f3efbc0f90fd5126f01f617a	Solution.Density	13	13	13
+Solution.Generators	prior	Solution/Generators.lean	103	6a4a9153ced061a6784609ed9e0f119cf5f2e43e32b68fe1ac58913fb29099b4	Solution.UnionBound Solution.Factor Solution.SelectMaps	19	19	19
+Solution.Graph	prior	Solution/Graph.lean	171	d6a55e174abd2aca7b554db465be2d42db4e1e55c4ebc730700a308078ae5a24	Foundations	18	15	15
+Solution.GroupCount	prior	Solution/GroupCount.lean	88	5e4cda642ef039c702dc73d58018f57709f2d48ba921c78f829ee17985f15a47	Solution.Coefficients	12	12	12
+Solution.Kraft	prior	Solution/Kraft.lean	100	632f3fa172d9ea6dccc349d77c479bd1ab40a360b6f23a4fdc97e43b440eb922	Solution.Experiment	5	5	5
+Solution.LinearBounds	prior	Solution/LinearBounds.lean	39	53a0f6d5f0a6726bb2f887b45eb9ebecf6b4a059cb1a5dc9439cfbef0b79c561	Solution.Mesh	6	6	6
+Solution.LocalOffsets	prior	Solution/LocalOffsets.lean	101	76305c1c91126c0bacd6db9da3fddbce81301a728e43b8c8a43fdd3af04d8c82	Solution.Digits	18	18	18
+Solution.Mesh	prior	Solution/Mesh.lean	124	8b77cf525a11c9599d3621ee996d0c101b78f0c74b8d1261d4d5733e21dfccab	Solution.Graph	9	8	2
+Solution.OffsetSize	prior	Solution/OffsetSize.lean	76	b05e11e534f776a78e0fa3808211432f3e1dffd2631a63b828978f20e2618fed	Solution.Cells	11	11	11
+Solution.PartitionTest	prior	Solution/PartitionTest.lean	110	c3466e002eba3460f32b25cab9f4162213becbea38bf402d3b5eb3e506d09509	Solution.FiberEntropy	5	5	5
+Solution.Pencil	prior	Solution/Pencil.lean	209	b7503645d972c147a0eb602b10af0174fff97a3cdb3afb5e49d1f23d9cd46435	Solution.Graph	35	35	35
+Solution.Prefix	prior	Solution/Prefix.lean	173	b889d17d5fdb22bf1eabb80d42946599dcd3bc98b117dec39549043e16f527b5	Solution.Experiment	38	38	31
+Solution.PriceSequence	prior	Solution/PriceSequence.lean	105	1654f312c886210a68641abe936ea17de74a1c3b7af0f9ba62bd5bd5c98927a2	Solution.Sequence Solution.Cuts	3	0	0
+Solution.ProductEntropy	prior	Solution/ProductEntropy.lean	97	0a3c2fc5c6d182ae0b0b72c9fee6e142a2b00b4e0069b5b820454850503947cc	Solution.Fano	15	12	0
+Solution.Program	prior	Solution/Program.lean	113	d74861ff28790da771ea4e23be1e99fcdbb3b46ae4edca01d23cfc8dcae57db0	Solution.Pencil	19	19	19
+Solution.Quantizer	prior	Solution/Quantizer.lean	175	aea0f776fc9485f453e6b7d2d2e2c177e5e9805baef19805997fc23f576817fb	Solution.Prefix Solution.Rates	19	18	7
+Solution.RankSpace	prior	Solution/RankSpace.lean	79	5a0e2c264c288893e0a9014d6b08ce8fbcca011f3337c754b97b34331a2db92c	Solution.DimensionTest	8	8	8
+Solution.Rates	prior	Solution/Rates.lean	147	1287f71619c603001858d6729ca7c094819a7771869e2c6744a2a188b7fc4b02	Solution.Experiment	14	14	14
+Solution.Rounded	prior	Solution/Rounded.lean	88	e975d985b1ad7b887c86f8e9fd21f7fc3d04f863b8ce664f78a89a7cc25dc8bf	Solution.Cover Solution.Mesh	22	22	22
+Solution.SelectMaps	prior	Solution/SelectMaps.lean	65	2fd100cc779c6324a0ea537b2cadf4abaee52f5db4a2bed2a2276a5108b36df7	Solution.FiniteSelection	6	6	6
+Solution.Separation	prior	Solution/Separation.lean	89	1ece7295a4792e932b2c134ac6746a7f3c56a143fd6dc162240e9b3ec5e49198	Solution.LinearBounds	8	8	8
+Solution.Sequence	prior	Solution/Sequence.lean	111	a690bcf28ca6b16864fcfb7193060b0570db7efe3413e6c978f37e575ccb0d39	Solution.Cost	20	0	0
+Solution.Support	prior	Solution/Support.lean	120	e9fccaf734fddddf9eee8eb9838f20c1f5fce1be4cb8384d78bfecc3b116113d	Solution.Experiment	4	4	4
+Solution.TranslateCode	prior	Solution/TranslateCode.lean	72	ef2f38308a3d00f40a9e0b147ad5887906b50606f923c9002ab53c4870106f1a	Solution.Rounded	2	2	2
+Solution.UnionBound	prior	Solution/UnionBound.lean	79	43a9044033bc8b0a3953d8d961a13ccb548556cede3974ba050e98f10e939153	Solution.GroupCount	9	9	9
+Statement	prior	Statement.lean	360	71264d48f18d59e70bb62368ab063f8bf04c63456a40909ee4706f9557a467ff		68	65	64

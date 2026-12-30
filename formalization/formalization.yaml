@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: Target subspaces and operational rates for three Gaussian sensors
+  description: >-
+    Exact Lean formalization of the three principal results for three separate
+    prefix encoders of a jointly Gaussian sample. The targets include all four
+    mean-square or almost-sure operational regions, the two rate polyhedra and
+    exact boundaries, the harmonic exception and sufficient mean-square rank
+    conditions, and the exact gap range and codimension in fixed observations.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [cs.IT]
+  msc2020: [94A29]
+sources:
+  - title: Target subspaces and operational rates for three Gaussian sensors
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    id: https://doi.org/10.5281/zenodo.25779211
+    location: https://github.com/h-lu/gaussian-three-sensor-operational-rates/blob/3d25fae1e3ecf0624cfe3658f4c9aa9ad211918f/Gaussian.pdf
+    license: CC-BY-4.0
+    note: Theorems 2.5 and 2.6 (p. 7) and 3.7 (p. 12) of the 55-page edition, source PDF SHA-256 fd527ded80cf02bb0ed8fa8ce98daa3b82507166ecb9d88951f9b0949418fb8c.
+  - title: When are cuts sharp for three Gaussian sensors?
+    authors: [Haibo Lu]
+    type: paper
+    relationship: background
+    location: https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/tree/311b076306ad1cca72585e61ca03b5ca3a4ea901
+    license: CC-BY-4.0
+related_formalizations:
+  - id: https://github.com/h-lu/three-gaussian-sensor-cut-sharpness/tree/06ff37b1e91afcfd9ee11f4f2d25cb1fae5a2089/formalization
+    relationship: builds-on
+    note: 54 source modules reused byte-for-byte under Apache-2.0, with the pinned source inventory and original notice. The older principal conclusions are not imported.
+status:
+  scope: >-
+    Three precise principal theorems; Challenge has three intentional
+    comparison-side placeholders. Each proof-side result is closed under
+    the three standard axioms in the local check.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: ThreeSensors.theorem_2_5, file: Rates/Principal.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: ThreeSensors.theorem_2_6, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: ThreeSensors.theorem_3_7, file: Rates/Fixed.lean, sorry_count: 0, comparator_config: comparator.json}
+alignment:
+  namespace: ThreeSensors
+  statements:
+    - {source: Theorem 2.5, lean: ThreeSensors.theorem_2_5, module: Rates.Principal, status: proved}
+    - {source: Theorem 2.6, lean: ThreeSensors.theorem_2_6, module: Solution, status: proved}
+    - {source: Theorem 3.7, lean: ThreeSensors.theorem_3_7, module: Rates.Fixed, status: proved}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription, mathematical formalization, and verification.
+review:
+  status: Independent semantic audits and local Lean proof checks completed
+  notes: >-
+    The reviewed Challenge is unchanged. All three closed target types were
+    equal in the original local readback, with the exact three permitted axioms.
+    The separately tracked official workflow is authoritative for protected
+    comparison and independent kernel verification. Registry status is separate.
