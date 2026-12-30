@@ -51,7 +51,7 @@ At an exception the two uniform almost-sure regions equal the inner polyhedron i
 For fixed readings and target rank $k$ the exact possible values of the gap are
 
 $$
-2(m_{\mathrm{in}}-m_{\mathrm{out}})\in\{0,1,\ldots,\min(a_{\mathrm{cyc}},k,n-k)\}.
+2(m_{\mathrm{in}}-m_{\mathrm{out}})=h,\qquad h=0,1,\ldots,\min(a_{\mathrm{cyc}},k,n-k).
 $$
 
 Every positive gap occurs at each prescribed rational noncoordinate coefficient. The targets with gap at least $h_0\ge1$ lie in a countable union of submanifolds of codimension at least
