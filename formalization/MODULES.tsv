@@ -43,7 +43,7 @@ Rates.Counting	new	Rates/Counting.lean	68	7d4bb74c5ff8b0fcf986ba1ec621f45d8390b0
 Rates.Coupled	new	Rates/Coupled.lean	54	2db39a7002f2f554b6c9aa67237026b4fc5cfdb1c2f35f2f28bc50ee5aaa0b56	Rates.PosteriorSample	2	0	0
 Rates.CycleFactor	new	Rates/CycleFactor.lean	91	2e60b0abc123f39cb657dd468559084263b98ed0fa482ba52c1f36d9d8ff0d7a	Rates.Principal Rates.SplitRank	0	12	0
 Rates.Cycles	new	Rates/Cycles.lean	132	3ee8865841d00fc701eb0a2d441c45dd3e6681664a608d39b030340f158bea8c	Rates.Primal	0	0	20
-Rates.Defs	new	Rates/Defs.lean	332	b38af1f99329950f2299a2bb3c3fb823baf9b043fcb4800a18e37b74636fa6d8	Statement	36	42	57
+Rates.Defs	new	Rates/Defs.lean	337	4109e58fa14eed656e0f626887be1bce50dd7e1d2c1a8220a11ebbc458fe7801	Statement	33	39	54
 Rates.DeleteAxis	new	Rates/DeleteAxis.lean	106	9308ef51db573445687bcc4015b6b93fe194dd6a4dbe4f69f69de7d5cf73173c	Rates.Retract	0	31	0
 Rates.DigitBound	new	Rates/DigitBound.lean	99	58562266015fb29a111dd0e59ca0ee21ff25bb498f3014a686085e908b3e44e8	Rates.DigitModify	0	4	0
 Rates.DigitCarries	new	Rates/DigitCarries.lean	96	798834920dd489915a09e8e1f4f4557804afdff2aa752d2281e9a0c7db0efad2	Rates.DigitMesh	0	24	0

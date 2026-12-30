@@ -30,6 +30,11 @@ open MeasureTheory ProbabilityTheory InformationTheory Filter Asymptotics Module
 open scoped unitInterval ENNReal Topology
 
 namespace ThreeSensors
+
+-- Reuse the same proofs for real 2, Fin 3 literals and composition of real
+-- linear maps as in Challenge. Lean's auxiliary proof cache stops at imports.
+attribute [local instance high] Model.MSE._proof_1 Model.mixedPairs._proof_1 Model.U._proof_1
+
 namespace Model
 variable (M : Model)
 
