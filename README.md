@@ -1,8 +1,12 @@
 # Target subspaces and operational rates for three Gaussian sensors
 
+[![Lean formal verification](https://github.com/h-lu/gaussian-three-sensor-operational-rates/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/gaussian-three-sensor-operational-rates/actions/runs/52778929517)
+
+**Formalization scope:** Theorems 2.5, 2.6 and 3.7: all three exact reviewed targets passed official verification; the full general attainable-region classification is not claimed. [official run](https://github.com/h-lu/gaussian-three-sensor-operational-rates/actions/runs/52778929517).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
-[![Lean formal verification](https://github.com/h-lu/gaussian-three-sensor-operational-rates/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/gaussian-three-sensor-operational-rates/actions/workflows/lean.yml)
+
 
 [Read the preprint (55 pages)](Gaussian.pdf) · [LaTeX source](manuscript.tex) · [Source and reproduction archive](artifacts/Gaussian-source.zip) · [Paper license](PAPER-LICENSE.md)
 
